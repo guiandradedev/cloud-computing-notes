@@ -1,4 +1,10 @@
-# minhas duvidas
+# Terraform
+
+## Materiais
+
+- Slides: [Terraform.pptx](<./Terraform.pptx>)
+
+## Minhas dúvidas
 - o q nao pode commitar do estado?
 - como lidar com kubernetes
 - como lidar com secrets

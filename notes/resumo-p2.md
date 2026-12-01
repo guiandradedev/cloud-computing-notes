@@ -109,27 +109,6 @@ Montado a partir das notas (`notes/aula-14` a `aula-22`) e dos PDFs em `material
   - **Gantt** mostra o cronograma (não é exclusivo do Waterfall).
   - **Caminho crítico**.
 
-## Aula 20: Técnicas de consultoria e de apresentação
-- **Consultoria:**
-  - Objetivo: transformar necessidades do cliente em requisitos verificáveis.
-  - Levantamento: preparar → mapear stakeholders → coletar → analisar → validar → registrar.
-  - Stakeholders: patrocinador, usuários, arquitetura, segurança, finanças (BOM).
-  - Técnicas de coleta: entrevista, questionário, workshop, observação passiva, documentos, métricas e logs.
-  - Entrevista: explorar → aprofundar → quantificar → confirmar.
-  - Perguntas abertas. Evitar perguntas induzidas, vagas ou prematuras.
-  - **Escuta ativa**.
-  - Converter fala vaga em requisito verificável (ex.: "não pode parar" vira "≥ 99,9%").
-  - Classificar em funcional, não funcional e restrição.
-  - Critério de aceite, conflitos entre áreas, matriz de rastreabilidade.
-- **Apresentação:**
-  - Adaptar a fala à audiência.
-  - Ensaiar com *dry run* em 3 rodadas.
-  - Preparar abertura e conclusão.
-  - Contato visual, postura, voz.
-  - Plano para quando der branco.
-  - Narrativa: problema → raciocínio → conclusão.
-  - Controle do tempo.
-
 ## Aula 21: Segurança em nuvem
 - **Pilares:** confidencialidade, integridade e disponibilidade, mais **autenticidade e não repúdio**.
   - Exemplo do professor: uma foto colada no RG torna o documento autêntico mas não íntegro.

@@ -2,6 +2,11 @@
 
 Automatizando a configuração de várias máquinas com Vagrant + Ansible
 
+## Materiais
+
+- Slides: [Ansible.pdf](<./Ansible.pdf>)
+- Código da demo: [Ansible Demo.zip](<./Ansible Demo.zip>)
+
 ## Problema
 
 Configurar várias máquinas manualmente é trabalhoso e propenso a erros. Precisamos de uma forma de automatizar esse processo.
