@@ -1,8 +1,44 @@
 # Cloud Computing
 
-Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem
+Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem, com o conteúdo das duas provas.
+
+## Sumário
+
+- [P1](#cloud-computing---p1)
+  - [Introdução](#introdução)
+  - [Funções e Tipos de Serviços](#funções-e-tipos-de-serviços)
+  - [Tipos de Núvem](#tipos-de-núvem)
+  - [Responsabilidade Compartilhada](#responsabilidade-compartilhada)
+  - [Cloud Maturity Model](#cloud-maturity-model)
+  - [Bases Tecnológicas](#bases-tecnológicas)
+  - [Lista para P1](#lista-para-p1)
+- [P2](#cloud-computing---p2)
+  - [Armazenamento de Dados](#armazenamento-de-dados)
+  - [Automação em Nuvem](#automação-em-nuvem)
+  - [Mecanismos Especializados](#mecanismos-especializados)
+  - [DevOps e CI/CD](#devops-e-cicd)
+  - [Gerência de Projetos](#gerência-de-projetos)
+  - [Técnicas de Consultoria](#técnicas-de-consultoria)
+  - [Segurança em Nuvem](#segurança-em-nuvem)
+  - [Governança em Nuvem](#governança-em-nuvem)
+  - [Seminários](#seminários)
+  - [Resumo para P2](#resumo-para-p2)
+
+# Cloud Computing - P1
+
+Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem (aulas 2 a 13)
 
 > **Observação**: caso tenha `[...]` em algum tópico, isso implica que eu não terminei a anotação, sendo necessário olhar os slides diretamente.
+
+## Sumário P1
+
+- [Introdução](#introdução)
+- [Funções e Tipos de Serviços](#funções-e-tipos-de-serviços)
+- [Tipos de Núvem](#tipos-de-núvem)
+- [Responsabilidade Compartilhada](#responsabilidade-compartilhada)
+- [Cloud Maturity Model](#cloud-maturity-model)
+- [Bases Tecnológicas](#bases-tecnológicas)
+- [Lista para P1](#lista-para-p1)
 
 # Introdução
 
@@ -2411,3 +2447,2366 @@ Analise o incidente e explique:
     - explique como o VNI identifica a rede lógica;
     - explique como o EVPN distribui informações de MAC/IP;
     - e justifique por que essa abordagem reduz a dependência de Flood and Learn.
+
+
+
+# Cloud Computing - P2
+
+Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem (aulas 14 a 22 e seminários)
+
+> **Observação**: caso tenha `[...]` em algum tópico, isso implica que eu não terminei a anotação, sendo necessário olhar os slides diretamente.
+
+## Sumário P2
+
+- [Armazenamento de Dados](#armazenamento-de-dados)
+- [Automação em Nuvem](#automação-em-nuvem)
+- [Mecanismos Especializados](#mecanismos-especializados)
+- [DevOps e CI/CD](#devops-e-cicd)
+- [Gerência de Projetos](#gerência-de-projetos)
+- [Técnicas de Consultoria](#técnicas-de-consultoria)
+- [Segurança em Nuvem](#segurança-em-nuvem)
+- [Governança em Nuvem](#governança-em-nuvem)
+- [Seminários](#seminários)
+- [Resumo para P2](#resumo-para-p2)
+
+# Armazenamento de Dados
+
+## Armazenamento de Dados
+
+### Introdução ao Armazenamento em Nuvem
+
+- **Definição**: armazenamento em nuvem é a entrega de capacidade de armazenamento sob demanda por meio da internet, gerenciado por um provedor de cloud.
+- **Modelos de Ofertas**: principais categorias incluem File Storage, Block Storage e Object Storage.
+- **Importância na decisão**: a escolha da oferta depende de fatores como desempenho, escalabilidade, custo, segurança e tipo de dados a serem armazenados.
+
+### Tipos de Ofertas de Armazenamento em Nuvem
+
+- **File storage**: Armazenamento baseado em arquivos, comumente usado para documentos e compartilhamento de arquivos.
+> hierarquia de pastas de arquivos, usado quando precisa de acesso ao ambiente de forma compartilhada -> varias maquinas e usuarios acessando simultaneamente. hierarquia de diretorios nativas. Usa o protocolo NFS para acessar discos remotamente
+- **Block storage**: Armazenamento no nível de blocos, altamente eficiente para bancos de dados e sistemas operacionais.
+> acesso a disco como um block device, da endereço e acessa diretamente o bloco, sem precisar buscar indexação pois ja tem o indice. Usado quando precisa de performance, nível de I/O alto
+- **Object storage**: Armazenamento de grandes volumes de dados não estruturados, como mídia, backups e dados de sensores.
+> Não precisa de hierarquia na hora de fornecer os dados. Alto volume de armazenamento sem precisar estar amarrado em uma estrutura
+
+**Especialidade de Block Storage**:
+- Database Storage: Inclui armazenamento relacional (SQL) e não relacional (NoSQL) para dados estruturados e semi-estruturados.
+
+> SQLite não permite acesso simultaneo pois ele é um arquivo. Para acesso simultaneo, até mesmo em threads, é necessário implementar na mão formas de sincronização para evitar condição de corrida.
+
+*Fonte do slide: thecloudgirl.dev/storage2/types-of-storage*
+
+#### Object Storage
+
+##### Características
+
+- **Definição**: organiza dados como objetos que incluem os próprios dados, metadados, e um identificador único.
+- **Casos de uso**: excelente para armazenar grandes volumes de dados não estruturados como fotos, vídeos, backups e logs de aplicações. Exemplo: Youtube
+- **Escalabilidade**: altamente escalável com suporte a petabytes de dados, e adequado para grandes volumes de dados e objetos que normalmente são manipulados como unidades completas.
+- **Interfaces**: acessado via APIs RESTful e protocolos HTTP, sendo amplamente utilizado por serviços como Amazon S3
+
+##### Segurança e Performance
+
+- **Segurança**: oferece controle de acesso granular a objetos, criptografia e suporte a versionamento para recuperação de dados.
+- **Performance**: excelente para grandes volumes de dados e alto throughput, porém geralmente possui maior latência que Block Storage e não é adequado a aplicações que precisam modificar pequenos blocos de um arquivo de forma aleatória.
+- **Recomendações**: ideal para backups, arquivamento e armazenamento de mídia, onde a escalabilidade e o custo-benefício são mais importantes do que o desempenho de transações.
+
+#### Block Storage
+
+##### Características
+
+- **Definição**: o armazenamento é apresentado ao sistema operacional como um dispositivo de blocos. Os dados são lidos e gravados utilizando endereços de bloco.
+- **Casos de uso**: ideal para bancos de dados, servidores virtuais e aplicações empresariais de alto desempenho.
+- **Desempenho**: normalmente oferece menor latência e alto IOPS para workloads de acesso aleatório, sendo muito utilizado em bancos de dados e discos de VMs.
+- **Tecnologias comuns**: iSCSI e Fibre Channel são populares para fornecer conectividade de alta velocidade.
+
+> Acesso a disco puro baseado em endereçamento de disco, onde pode formatar e criar uma estrutura de filesystem direto
+
+##### Segurança e performance
+
+- **Segurança**: suporta criptografia em trânsito e em repouso, além de controles de acesso baseados em identidade.
+- **Performance**: adequado para workloads que exigem baixa latência e operações frequentes de leitura/escrita aleatória, como bancos de dados transacionais.
+- **Recomendações**: ideal para cenários de alta performance, onde a baixa latência e alta confiabilidade são essenciais, como em bancos de dados ou aplicativos de missão crítica.
+
+#### File Storage
+
+##### Características
+
+- **Definição**: armazena dados como arquivos organizados em hierarquias de pastas.
+- **Casos de uso**: ideal para compartilhamento de arquivos, documentos corporativos, imagens e mídia.
+- **Interfaces de acesso**: protocolos como NFS (Network File System) e SMB (Server Message Block).
+- **Desempenho**: adequado para compartilhamento e acesso simultâneo por múltiplos clientes. O desempenho depende da implementação, protocolo, rede e workload; normalmente apresenta maior overhead que o acesso direto a blocos.
+
+> A principal diferença entre file e block é o acesso a compartilhado. Ambos permitem acessar e escrever parte dos arquivos, tenta controlar acesso compartilhado
+
+##### Segurança e performance
+
+- **Segurança**: suporta controle de permissões de acesso, integração com Active Directory e criptografia de arquivos.
+    > Não é tão especializado/granular como o Object Storage, mas tem o suficiente.
+- **Performance**: depende da rede, protocolo, implementação e workload; soluções modernas podem oferecer alto desempenho.
+- **Recomendações**: indicado quando múltiplos clientes precisam acessar uma estrutura compartilhada de arquivos e diretórios
+
+> Exemplo de uso: uma única máquina com /home exportado para a rede, de forma que ao acessar qualquer outra máquina vai tentar montar o que ta disponível no usuário da máquina principal. Isso vai funcionar até mesmo se o usuário entrar em mais de um dispositivo.
+
+#### Database Storage - Relacional e Não-Relacional
+
+- **SQL**: geralmente utilizado quando há modelo relacional, consultas estruturadas e necessidade de transações complexas.
+- **NoSQL**: oferece diferentes modelos de dados, como documento, chave-valor, colunar e grafo, sendo frequentemente utilizado em arquiteturas distribuídas e aplicações que exigem grande escalabilidade.
+- **Recomendações**: a escolha entre SQL e NoSQL depende do modelo de dados, padrões de consulta, requisitos transacionais, consistência, disponibilidade e escalabilidade da aplicação.
+
+#### Comparação de Performance entre Tipos de Armazenamento
+
+- **Object Storage**: otimizado para armazenamento massivo de dados com baixa necessidade de alteração.
+- **Block Storage**: melhor performance para leitura e gravação frequente, com baixa latência.
+- **File Storage**: desempenho limitado para grandes volumes de dados ou transações de alta velocidade.
+- **Database Services**: o desempenho e a escalabilidade dependem da arquitetura do banco, mecanismo de armazenamento, modelo de consistência, índices, replicação e distribuição dos dados.
+
+### Considerações sobre Segurança
+
+- **Criptografia de dados**: essencial para proteger dados em repouso e em trânsito. Verificar se o provedor oferece suporte a criptografia nativa.
+- **Gerenciamento de acessos**: implementação de políticas de acesso baseadas em identidade e controle granular sobre quem pode ler, escrever ou modificar dados.
+- **Conformidade**: garantir que o serviço atenda a regulamentações como LGPD, GDPR e outras exigências de proteção de dados.
+
+### Custos Associados
+
+- **Object Storage**: normalmente oferece baixo custo por GB para grandes volumes, mas requests e transferência de dados podem impactar o custo.
+- **Block Storage**: custo depende de capacidade, IOPS e throughput provisionados.
+- **File Storage**: custo depende de capacidade, performance, tier e serviço utilizado.
+- **Fatores que impactam o custo**: capacidade de armazenamento, número de transações, replicação de dados e necessidade de segurança adicional.
+
+### Fatores a Considerar na Escolha do Tipo de Armazenamento
+
+- **Natureza dos dados**: dados estruturados (bancos de dados), não estruturados (mídia, backups) ou semi-estruturados (logs, sensores).
+- **Frequência de acesso**: armazenamento de alto desempenho (block storage) é indicado para dados frequentemente acessados e modificados.
+- **Escalabilidade**: Object Storage é ideal para dados que precisam ser armazenados em larga escala com poucos limites.
+- **Latência e desempenho**: aplicações sensíveis ao tempo exigem block storage, enquanto arquivos e objetos podem tolerar maior latência.
+
+### Resumo das diferenças
+
+(Tabela-resumo no slide, só como imagem.)
+
+| | Object | Block | File |
+|---|---|---|---|
+| Organização | Objetos (dados + metadados + ID), sem hierarquia | Blocos endereçados | Hierarquia de pastas |
+| Acesso | API REST/HTTP (ex.: S3) | iSCSI, Fibre Channel (como disco local) | NFS, SMB |
+| Desempenho | Alto throughput, maior latência | Menor latência, alto IOPS | Depende da rede/protocolo; mais overhead |
+| Uso típico | Backup, mídia, arquivamento, logs | Banco de dados, disco de VM | Compartilhamento entre múltiplos clientes |
+| Custo | Baixo por GB (requests e transferência pesam) | Capacidade + IOPS + throughput | Capacidade + performance + tier |
+
+### Atividade
+
+- Pesquise qual tipo de storage é comumente utilizado como disco persistente de VMs. Para containers, explique quais tipos de storage podem ser utilizados para persistência e por que a escolha depende da aplicação.
+- Do ponto de vista do usuário, qual modelo de armazenamento o Google Drive mais se aproxima? Esse modelo de acesso revela necessariamente como os dados são armazenados internamente pelo provedor? Justifique.
+
+
+# Automação em Nuvem
+
+## Automação em Nuvem
+
+- O aumento da adoção de nuvem e ambientes complexos de TI gerou a necessidade de automação eficiente.
+- A orchestration e ferramentas como Ansible e Terraform desempenham papéis cruciais na simplificação de operações e no gerenciamento de infraestruturas.
+
+> Gerenciamento de instâncias em execução; gerenciamento de rede (e.g. SDN)
+> Perigoso quebrar sistemas em produção, deve tomar cuidado
+
+> Três frentes de automação em nuvem:
+> - orquestração: usar automação para gerenciamento e coordenacao de recursos para dinamicamente gerenciar o ambiente (Kubernetes define o ambiente desejado e ele cria com base nisso)
+> - configuração: considerando um ambiente instalado e executando, usar modalidades de configuração para garantir que os ambientes estão com as configurações adequadas. Permite automatizar manutenção, gerenciamento e configuração de múltiplos ambientes, deixando as máquinas "no mesmo nível"
+> > Em ambos os casos acima parte da premissa que o ambiente ja ta instalado e executando
+> - provisionamento: considerando ambiente fisico pronto, criar a infraestrutura virtual de forma automatizada (e.g. Terraform e Ansible)
+> - testes automatizados, por exemplo RobotFramework
+
+### Orchestration
+
+- Processo de coordenação e automação de múltiplas tarefas inter-relacionadas em sistemas complexos;
+- Vai além da automação simples, organizando fluxos de trabalho para provisionamento, configuração e gerenciamento;
+- Essencial para operações em larga escala e para automação de infraestrutura em nuvem.
+  
+#### Objetivos
+
+- Coordenação de recursos: gerenciar e sincronizar a interação entre diversos componentes distribuidos;
+- Automação escalável: permitir a automação de processos repetitivos, reduzindo a intervenção manual e erros humanos;
+- Monitoramento e ajuste: prover monitoramento continuo do sistema e realizar ajustes automáticos conforme a necessidade;
+- Abstração de complexidade: simplificar a interação com múltiplos serviços, permitindo aos usuários focarem no resultado final.
+    - Por exemplo o SDN, o usuário não precisa lidar diretamente com código Cisco em cada um dos dispositivos, permitindo facilitar o processo
+    - No entanto, o ponto não é **se vai dar problema** e passa a ser **quando vai dar problema** e o usuário precisa saber debuggar. Abstração gera dependência no fornecedor, se houver falha depende da espera para resolver.
+
+#### Características
+
+- **Integração de ferramentas**: compatibilidade com várias tecnologias (rede, armazenamento, VMs, containers).
+- **Escalabilidade dinâmica**: ajustes automáticos de escala de acordo com a demanda.
+- **Automação de fim a fim**: desde o provisionamento até a manutenção contínua.
+- **Autocorreção**: capacidade de reagir a falhas ou problemas detectados no ambiente.
+
+#### Exemplo: Kubernetes
+
+**Descrição**:
+- Plataforma de orchestration para gerenciamento de containers.
+- Foco em automatizar a implantação, escalabilidade e gerenciamento de aplicações em containers.
+
+**Características principais**:
+- Load balancing e redistribuição automática de carga entre containers.
+- Monitoramento da saúde dos containers e reinício automático em caso de falha.
+- Escalabilidade automática baseada em utilização de CPU/memória.
+
+##### Integração de Kubernetes com outros produtos de automação para cloud
+
+**Kubernetes com OpenDaylight (SDN)**:
+1. **Instalação do plugin CNI**: configurar no Kubernetes um plugin CNI compatível com o OpenDaylight, como OVS/OVN (Open Virtual Network). Esse plugin gerencia a conectividade de rede entre os pods e se comunica com o controlador OpenDaylight.
+2. **Integração com OpenDaylight**: o OpenDaylight pode ser configurado para monitorar o cluster Kubernetes e receber informações sobre novos pods, serviços e namespaces. Ele provisiona automaticamente os switches virtuais (via OVS) e o roteamento necessários para suportar as comunicações dos pods.
+3. **Políticas de rede SDN**: o OpenDaylight pode aplicar políticas de rede com base nos requisitos da aplicação, como isolar o tráfego entre pods de diferentes namespaces ou definir prioridades de tráfego.
+
+**Kubernetes com HAProxy (balanceamento de carga)**:
+- Configurar o HAProxy como **Ingress Controller** no Kubernetes (HAProxy Ingress Controller).
+- Isso permite que o Kubernetes gerencie automaticamente o balanceamento de carga usando as regras definidas no Ingress. O HAProxy Ingress Controller é um serviço que atua como ponto de entrada para tráfego HTTP e HTTPS e distribui o tráfego para os serviços Kubernetes.
+- Como funciona:
+  - O Ingress Controller usa HAProxy para balancear o tráfego que entra no cluster Kubernetes.
+  - Ele aplica as regras definidas nos recursos Ingress do Kubernetes para rotear o tráfego com base em URLs, hosts ou outras regras.
+
+### Configuração
+
+#### Ansible
+
+> Especializado em configuração, ele pode fazer provisionamento mas não é pra isso
+> Especializado em configuração/gerenciamento de servidores e rede
+
+- Simples de usar: configuração e automação com **playbooks** yaml, que são de fácil leitura e edição; 
+- Sem necessidade de Agente: executa tarefas remotamente via SSH, sem exigir instalação de software adicional nos servidores;
+  - Não precisa ter agente separado para windows, linux, etc. Cria a interação abstraida no Ansible e ele converte para operações nativas;
+- Modularidade: oferece uma vasta bilioteca de módulos para integração com diversos sistemas (nuvem, containers, bancos de dados)
+- Idempotencia: garante que um playbook sempre deixará o sistema no estado desejado, mesmo que executado varias vezes.
+
+##### Idempotência
+
+Refere-se a propriedade de uma operação em que executar a mesma ação várias vezes produz o mesmo resultado que executa-la uma única vez. 
+Isso significa que, independente de quantas vezes a operação seja repetida, o estado final do sistema não será alterado após a primeira execução bem sucedida.
+Exemplos:
+- Trancar a porta de um carro com controle remoto não altera o estado após apertar varias vezes o botão se ele já estiver travado. Independente da quantidade de vezes que apertar, ele não altera o estado até pressionar o botão de abrir.
+  - Se o carro estiver destrancado, pressionar o botão de travamento fará com que suas portas sejam trancadas.
+  - Se pressionar novamente o mesmo botão, as portas continuarão trancadas, sem nenhuma alteração no estado do veículo.
+
+###### Idempotência em sistemas de computação
+
+Em sistemas de computação, idempotência é uma característica desejada em várias operações, especialmente em sistemas distribuídos e automação, pois ajuda a evitar efeitos indesejados se uma operação for executada várias vezes devido a falhas ou reenvios.
+
+###### Exemplos de idempotência
+
+- **APIs REST**:
+  1. O método HTTP **GET** é idempotente: solicitar o mesmo recurso várias vezes não altera o estado do recurso.
+  2. O método HTTP **PUT** é idempotente: você pode enviar a mesma atualização várias vezes para modificar um recurso, e o resultado será sempre o mesmo.
+- **Banco de dados**:
+  - Executar uma query UPDATE que define um valor específico (`UPDATE usuarios SET nome='Maria' WHERE id=1`) é idempotente, pois o valor será o mesmo independentemente de quantas vezes a query seja executada.
+
+###### Idempotência no Ansible
+
+**Automação com Ansible**: quando você define um playbook no ansible, ele executa tarefas de maneira idempotente. Por exemplo, ao usar o Ansible para instalar um pacote:
+- se o pacote ja tiver instalado, ele não tentará instalar novamente;
+- se o pacote não estiver instalado, ele o instalará. Repetir a execução do mesmo playbook não terá efeito adicional após a primeira execução bem-sucedida, garantindo que o estado final seja o mesmo.
+
+###### Conceito de "estado desejado"
+
+O conceito de estado desejado no Ansible significa que você descreve o estado final que deseja para seu sistema, e o Ansible faz tudo o que for necessário para garantir que o sistema atinja esse estado. Em vez de dizer ao Ansible **como** executar uma tarefa passo a passo, você diz **o que** quer no final. O Ansible então verifica o estado atual e só faz as mudanças necessárias para alinhar o sistema com o estado desejado.
+
+##### Exemplo de playbook
+
+> Instalação de apache
+>
+> become: yes -> preciso virar root? sim
+> instância o módulo apt para instalação de pacote. Ele usa o state para ver se o pacote apache ta instalado, se não, instala
+
+O slide mostra um playbook de configuração de servidor com a pergunta **"Esta configuração contém um erro. Qual?"** (o código está só como imagem no slide).
+
+##### Outros módulos muito utilizados
+
+- **Yum**: gerencia pacotes em sistemas baseados em Red Hat e CentOS (ou qualquer distribuição que use o gerenciador de pacotes YUM).
+- **Template**: copia arquivos que contêm variáveis Jinja2, substituindo as variáveis pelo valor real antes de enviar o arquivo para o host de destino.
+- **User**: gerencia contas de usuários nos hosts, permitindo a criação, modificação e remoção de usuários.
+- **Git**: permite clonar ou atualizar repositórios git nos hosts de destino
+- **docker_container**: permite gerenciar containers Docker diretamente a partir de um playbook
+
+##### Provisionamento de infraestrutura com Ansible
+
+Ansible também pode ser utilizado em integração com provedores de nuvem como AWS, Azure e GCP para provisionar e configurar VMs automaticamente (o slide mostra um exemplo de provisionamento na AWS).
+
+### Provisionamento
+
+#### Terraform
+
+> Provisionamento de nuvem
+
+- Terraform é uma ferramente opensource de IaC (Infraestrutura como código) desenvovida pela HashiCorp (mesmo dono do Vagrant);
+- Objetivo: automatizar o provisionamento e gerenciamento de infraestrutura usando um modelo declarativo;
+- Multi-Cloud: funciona com provedores como AWS, Azure, GCP além de soluções locais (VMWare, OpenStack).
+  - Não da pra pegar o mesmo arquivo e usar em todos por particularidades, mas as modificações não são complexas como recriar em outra cloud.
+
+##### Infraestrutura como Código (IaC)
+
+IaC é o processo de gerenciar e provisionar a infraestrutura por meio de código declarativo, em vez de interfaces manuais.
+
+**Vantagens do IaC**:
+- **Automação**: elimina processos manuais repetitivos.
+- **Repetibilidade**: garante consistência em todas as execuções.
+- **Versionamento**: facilita rastrear mudanças e reverter se necessário.
+
+**Terraform se destaca no IaC por**:
+- Suporte a multi-cloud.
+- Controle de estado para acompanhar o ciclo de vida dos recursos.
+
+##### Características
+
+- **Configuração (`.tf`)**: descreve recursos e infraestrutura usando HCL (HashiCorp Configuration Language).
+- **Provedores**: plugins que interagem com APIs de serviços como AWS, Azure, etc.
+- **Estado (`terraform.tfstate`)**: mantém o estado atual dos recursos, garantindo que futuras execuções sincronizem o estado desejado com o real.
+- **Módulos**: blocos de código reutilizáveis para padronizar configurações.
+
+##### Fluxo de trabalho
+
+- Escrever configuração em arquivos `.tf`
+- `terraform init`
+  - inicializar o diretório de trabalho e baixa os provedores necessários
+- `terraform plan`
+  - gera um plano mostrando o que será criado, modificado ou destruido;
+- `terraform apply`
+  - aplica as mudanças e provisiona os recursos
+- `terraform destroy`
+  - remove os recursos provisionados, se necessário
+
+##### Estado declarativo e idempotência
+
+- **Estado declarativo**: você descreve o que quer (estado desejado), e o Terraform executa apenas as ações necessárias para alcançar esse estado.
+- **Idempotência**: executar o mesmo código várias vezes não gera efeitos colaterais desnecessários. Se o recurso já está no estado desejado, nada é alterado.
+- **Exemplo**: se uma instância EC2 já existe, o Terraform não a recriará. Se apenas o tipo da instância mudar, ele fará a atualização específica.
+
+##### Exemplo prático: rede, instância EC2 e storage com Terraform
+
+Este exemplo cria:
+1. Uma VPC e uma sub-rede pública.
+2. Uma instância EC2 conectada à sub-rede.
+3. Um volume EBS e o anexa à instância EC2.
+
+```hcl
+# Provedor AWS
+provider "aws" {
+  region = "us-west-2"
+}
+
+# Criando a VPC
+resource "aws_vpc" "main_vpc" {
+  cidr_block = "10.0.0.0/16"
+  tags = { Name = "MainVPC" }
+}
+
+# Criando uma Sub-rede
+resource "aws_subnet" "public_subnet" {
+  vpc_id     = aws_vpc.main_vpc.id
+  cidr_block = "10.0.1.0/24"
+  tags = { Name = "PublicSubnet" }
+}
+
+# Criando um Security Group para SSH e HTTP
+resource "aws_security_group" "instance_sg" {
+  vpc_id = aws_vpc.main_vpc.id
+  ingress = [
+    {
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    },
+    {
+      from_port   = 80
+      to_port     = 80
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
+  ]
+  tags = { Name = "InstanceSecurityGroup" }
+}
+
+# Criando uma Instância EC2
+resource "aws_instance" "example_instance" {
+  ami                    = "ami-0c55b159cbfafe1f0"
+  instance_type          = "t2.micro"
+  subnet_id              = aws_subnet.public_subnet.id
+  vpc_security_group_ids = [aws_security_group.instance_sg.id]
+  tags = { Name = "ExampleInstance" }
+}
+
+# Criando um Volume EBS
+resource "aws_ebs_volume" "example_volume" {
+  availability_zone = "us-west-2a"
+  size              = 10
+  tags = { Name = "ExampleVolume" }
+}
+
+# Anexando o Volume à Instância
+resource "aws_volume_attachment" "attach_volume" {
+  device_name = "/dev/sdh"
+  volume_id   = aws_ebs_volume.example_volume.id
+  instance_id = aws_instance.example_instance.id
+}
+```
+
+##### Vantagens e cuidados no Terraform
+
+- **Vantagens**:
+  - Automação completa: configuração e provisionamento automáticos.
+  - Multi-Cloud: suporte para diferentes provedores em um único código.
+  - Idempotência: evita alterações desnecessárias.
+- **Cuidados**:
+  - Gerenciamento de estado: o estado (`terraform.tfstate`) precisa ser bem controlado em equipes colaborativas.
+  - Custo: recursos mal gerenciados podem gerar custos elevados.
+  - Dependências: defina corretamente a ordem dos recursos.
+
+##### Gerenciamento de estado no Terraform
+
+- **Arquivo de estado (`terraform.tfstate`)**: mantém informações sobre os recursos provisionados. Essencial para sincronizar o estado da infraestrutura real com as configurações do Terraform.
+- **Armazenamento remoto**: armazenar o estado remotamente (S3, Azure Blob, etc.) para ambientes colaborativos.
+- **Bloqueio de estado**: evita que múltiplos usuários modifiquem o estado simultaneamente, prevenindo conflitos.
+
+### Ansible vs Terraform
+
+- **Foco**:
+  - Ansible é mais voltado para automação de configuração e gerenciamento de servidores.
+  - Terraform se concentra no provisionamento de infraestrutura como código (IaC).
+- **Abordagem**:
+  - Ansible usa arquivos YAML e opera de maneira imperativa (segundo o slide).
+  - Terraform utiliza HCL e segue um modelo declarativo.
+- **Ciclo de vida**:
+  - Terraform tem foco em todo o ciclo de vida de recursos, enquanto Ansible se especializa em configuração e operações pós-provisionamento.
+
+### Benefícios da automação em nuvem
+
+- **Redução de erros manuais**: ao automatizar processos repetitivos, diminui a chance de falhas humanas.
+- **Eficiência operacional**: automatiza o provisionamento e manutenção de ambientes complexos, economizando tempo.
+- **Escalabilidade**: facilita a adaptação a novos requisitos de negócios, permitindo o provisionamento dinâmico de recursos.
+- **Consistência**: garante que todos os ambientes sigam as mesmas práticas e configurações.
+
+### Desafios na automação em nuvem
+
+- **Gerenciamento de estado e conflitos**: manter o estado sincronizado entre múltiplas equipes pode ser desafiador.
+- **Custo**: dependendo do nível de automação e uso de nuvem, os custos podem aumentar rapidamente.
+- **Complexidade de orquestração**: em grandes infraestruturas, a orquestração pode se tornar complexa e exigir ferramentas adicionais para gerenciamento eficaz.
+
+### Atividade
+
+- Compare o Terraform em suas capacidades com o Vagrant, que temos usado em nossas atividades no laboratório.
+
+
+# Mecanismos Especializados
+
+## Mecanismos Especializados
+
+### Introdução aos mecanismos especializados em Cloud Computing
+
+- Automação e otimização de recursos na nuvem.
+- Abordam escalabilidade, balanceamento de carga e monitoramento de desempenho.
+- Focados em garantir alta disponibilidade, desempenho e resposta rápida às demandas de tráfego.
+- Integração de serviços como parte essencial de arquiteturas de nuvem.
+
+### Automated Scaling Listener
+
+#### Terminologia de escalabilidade
+
+- **Scale Out (horizontal)**: adiciona novas instâncias ou servidores para aumentar a capacidade de processamento.
+- **Scale In (horizontal)**: remove instâncias ou servidores para reduzir a capacidade alocada.
+- **Scale Up (vertical)**: aumenta os recursos de uma instância existente, como CPU e memória.
+- **Scale Down (vertical)**: reduz os recursos de uma instância existente, liberando CPU e memória.
+
+#### Definição
+
+- Agente de serviço que monitora a comunicação entre consumidores e serviços na nuvem.
+- Responsável por ajustar automaticamente a escala de recursos de TI com base na demanda e configurações previamente definidas.
+- Colocado próximo ao firewall, controlando o volume de requisições e o processamento necessário.
+
+#### Tipos de escalabilidade/elasticidade automática
+
+- **Elasticidade reativa**: ajusta recursos após uma métrica ultrapassar um limite definido.
+- **Elasticidade preditiva**: antecipa a demanda com base em histórico e padrões de utilização.
+- **Escalabilidade programada**: altera a capacidade em horários ou períodos conhecidos.
+
+As estratégias podem ser combinadas para adaptar a capacidade às necessidades do serviço.
+
+#### Funcionalidades
+
+- **Escalabilidade automática**: aumenta ou reduz recursos automaticamente com base em parâmetros definidos.
+- **Notificação ao consumidor**: quando a carga de trabalho excede limites predefinidos ou cai abaixo de recursos alocados.
+- **Monitoramento constante**: verifica o status de trabalho para garantir que a demanda seja atendida.
+- **Decisões dinâmicas**: baseadas no volume de tráfego e carga de processamento.
+
+#### Controle de escalabilidade
+
+- **Limites mínimo e máximo**: estabelecem a faixa permitida de instâncias de serviço.
+- **Cooldown**: intervalo de estabilização que evita ações repetitivas após uma alteração.
+- **Histerese**: usa limites diferentes para aumentar e reduzir capacidade.
+- O objetivo é evitar oscilações de escala e provisionamento desnecessário.
+
+#### Exemplo de uso
+
+Três consumidores de serviço na nuvem tentam acessar simultaneamente um serviço na nuvem (1). O automated scaling listener escala e inicia a criação de três instâncias redundantes do serviço (2). Um quarto consumidor tenta usar o serviço (3). Programado para permitir apenas três instâncias, o automated scaling listener rejeita a quarta tentativa e notifica o consumidor de que o limite de carga de trabalho foi excedido (4). O administrador de recursos da nuvem do consumidor acessa o ambiente de administração remota para ajustar a configuração de provisionamento e aumentar o limite de instâncias redundantes (5).
+
+*Fonte: "Cloud Computing Concepts, Technology & Architecture"*
+
+#### Métricas para escalabilidade
+
+- **CPU e memória**: indicam a utilização dos recursos computacionais disponíveis.
+- **Requisições por segundo**: avaliam a intensidade da demanda por um serviço.
+- **Tempo de resposta**: identifica degradação de desempenho percebida pelos clientes.
+- **Filas e conexões ativas**: ajudam a dimensionar serviços assíncronos e transacionais.
+
+#### Exemplo de Automação de Escala
+
+Caso Prático de Escalabilidade:
+- **Escalonamento vertical**: aumenta ou diminui os recursos de um servidor virtual sem interromper o serviço.
+- **Escalonamento horizontal**: aumenta o número de instâncias de um serviço em resposta ao aumento de demanda.
+- **Exemplo**: um servidor tem sua capacidade aumentada automaticamente quando o uso de CPU excede 80% por 60 segundos consecutivos.
+
+#### Integração com Load Balancer
+
+- A criação de uma nova instância não significa que ela esteja pronta para receber tráfego.
+- Health checks identificam as instâncias saudáveis antes de incluí-las no balanceamento.
+- Em scale-in, as instâncias devem parar de receber novas conexões antes de sua remoção.
+- O balanceador e o mecanismo de escalabilidade precisam operar de forma coordenada.
+
+### Load Balancer
+
+**Definição**: distribui tráfego entre múltiplos servidores para otimizar recursos, aumentando o desempenho e capacidade através de escalabilidade horizontal.
+- **Objetivo**: melhorar disponibilidade, desempenho e escalabilidade.
+- Evita sobrecarga em servidores individuais.
+- **Alta disponibilidade**: redireciona tráfego em caso de falha de servidor.
+- **Escalabilidade horizontal**: facilita a adição de novos servidores.
+- **Melhoria de desempenho**: reduz o tempo de resposta.
+- Agente de runtime que distribui cargas de trabalho entre dois ou mais recursos de TI.
+- Implementado como software, hardware dedicado ou como um serviço na nuvem.
+
+#### Formas de Implementação
+
+1. **Gateway da rede**: atuação centralizada como ponto único de entrada.
+   - Controle total do tráfego, aplicando políticas avançadas (SSL termination, autenticação).
+   - Exemplos: HAProxy, NGINX, AWS ELB, Linux LVS (Heartbeat).
+2. **Layer 2 Load Balancing**: manipulação de MAC addresses.
+   - Transparência no tráfego, sem reescrita de IP.
+   - Menor latência devido à eliminação de NAT e roteamento.
+3. **Camada de aplicação (L7)**: regras baseadas em informações de aplicação (HTTP, HTTPS).
+   - Reescrita de cabeçalhos, SSL termination, roteamento de URLs.
+   - Usado para microserviços e aplicações web complexas.
+   - Exemplos: HAProxy, Envoy.
+4. **Balanceamento por DNS**: distribuição de tráfego com base na resolução de nome.
+   - Simples, mas menos eficiente em tempo real.
+   - Usado para balanceamento geográfico (GeoDNS).
+
+#### Balanceamento L4 versus L7
+
+- **Camada 4 (L4)**: toma decisões com base em endereços IP, protocolos e portas TCP/UDP.
+- **Camada 7 (L7)**: interpreta informações da aplicação, como URL, host e cabeçalhos HTTP.
+- **L4**: normalmente apresenta menor custo de processamento e menor inspeção do conteúdo.
+- **L7**: oferece regras mais detalhadas, mas exige processamento adicional.
+
+#### Balanceamento de carga por software
+
+- **Flexibilidade**: implementação sem hardware dedicado, geralmente mais barata.
+- **Exemplos**: HAProxy, NGINX, Kubernetes Ingress Controllers, Envoy.
+- **Escalabilidade**: facilmente escalável horizontalmente.
+- **Ideal para ambientes de nuvem**: permite orquestração com containers e microserviços.
+- **Alto controle**: configurações personalizadas para diferentes tipos de tráfego (HTTP, TCP).
+
+#### Balanceamento de carga inteligente baseado em carga
+
+- **Monitoramento interno**: o balanceador utiliza métricas como conexões ativas, tempo de resposta e falhas para distribuir requisições.
+- **Monitoramento externo**: agentes ou ferramentas como Zabbix fornecem métricas de CPU, memória e utilização dos servidores.
+- **Pesos dinâmicos**: a capacidade observada pode ser utilizada para ajustar automaticamente a proporção de tráfego enviada a cada servidor.
+- **Implementação**: HAProxy (agent-check e Runtime API) e NGINX (algoritmos adaptativos e integração com controladores externos).
+
+##### Exemplo de L2 LB
+
+> Intermedia o trafego externo, troca o mac destino para os dispositivos corretos, mas a resposta vai direto pro router
+
+> Direct Routing: saída é roteada diretamente sem passar por ele
+
+##### Persistência de Sessões
+
+- Session Affinity: mantém requisições de um cliente direcionadas à mesma instância
+- Pode ser implementada com cookie, **endereço IP de origem** ou **identificadores de sessão**.
+- É útil para aplicações que armazenam estado localmente em uma instância.
+- Pode gerar distribuição desigual e dificultar a substituição de instâncias.
+
+> A maioria das requisicoes passam por HTTPS (encriptados). Para resolver isso, ele deve ser o endpoint da sessão SSL para abrir o tráfego da sessão encriptada. Nesse caso ele não pode ser somente um roteador.
+
+##### Exemplo de Load Balancer L7
+
+> Redirecionamento nas sessões com base no endpoint acessado.
+> Roteamento externo em HTTPS, interno em HTTP para facilitar a comunicação
+
+##### Reverse Proxy versus Load Balancer
+
+- **Reverse proxy**: recebe requisições em nome dos servidores de aplicação.
+- **Load balancer**: distribui requisições entre múltiplas instâncias de um serviço.
+- Um mesmo produto pode realizar as duas funções, como NGINX ou HAProxy.
+- Caching, terminação TLS e controle de acesso são funções adicionais possíveis.
+
+##### Exemplo de DNS LB
+> Fazer LB via DNS é a pior opcao pois caso um servidor caia, vai demorar muito pra atualizar e vai perder as requisições. Uma vez que a maioria dos servidoers estao proximos, vira praticamente um roteamento estatico
+> Mas por geolocalização é bom: quando o acesso é da ásia vai pra um IP, se vai do EUA vai pra outro. Isso é bom pq vai pro servidor mais próximo, sendo uma resposta dinâmica e não sempre a mesma
+
+##### Tratamento de TLS no Load Balancer
+
+- **TLS termination**: o balanceador encerra a conexão criptografada do cliente.
+- **TLS passthrough**: o tráfego criptografado é encaminhado ao servidor de destino.
+- **Re-encryption**: o balanceador estabelece uma nova sessão TLS até o backend.
+- A escolha afeta inspeção de tráfego, gestão de certificados e desempenho.
+
+##### Algoritmos de LB
+
+1. **Round-Robin**: distribui conexões de forma sequencial entre os servidores.
+   - Simples, ideal para servidores com capacidade semelhante.
+2. **Weighted Round-Robin**: atribui mais tráfego a servidores com maior capacidade.
+   - Balanceamento proporcional à capacidade dos servidores.
+3. **Least Connections**: direciona novas conexões para o servidor com menos conexões ativas.
+   - Eficaz para cargas variáveis e tempos de processamento diferentes.
+4. **Least Response Time**: envia tráfego para o servidor com o menor tempo de resposta recente.
+   - Focado em melhorar a latência.
+5. **IP Hash**: o roteamento é baseado no hash do endereço IP do cliente.
+   - Mantém a consistência de sessão (útil para persistência de conexão).
+
+> RR: um de cada vez, em sequência
+> WRR: Se um servidor tem mais capacidade, atribui mais peso a ele
+> LC: vai pro servidor com menos conexões abertas
+> LRT: vai pro servidor que respondeu mais rápido recentemente
+> IPH: o mesmo IP de cliente sempre cai no mesmo servidor
+
+##### Tecnologias e produtos de balanceamento de carga
+
+1. **Hardware load balancers**:
+   - F5 Networks, Cisco, Citrix ADC (NetScaler): usados em grandes datacenters para balanceamento físico.
+   - Alta performance e controle granular do tráfego.
+2. **Soluções de software**:
+   - HAProxy, NGINX, Traefik, Envoy: populares em ambientes de cloud e microserviços.
+   - Linux Virtual Server: solução opensource de alta performance (keepalived).
+   - Flexíveis e fáceis de escalar.
+3. **Cloud load balancers**:
+   - AWS Elastic Load Balancer (ELB), Google Cloud Load Balancer, Azure Load Balancer.
+   - Serviços gerenciados para balanceamento L4/L7, integrados aos ecossistemas de nuvem.
+
+##### Exemplo de integração: Auto Scaling e Load Balancer
+
+- O aumento de requisições eleva a utilização dos servidores existentes.
+- O mecanismo de auto scaling provisiona novas instâncias de aplicação.
+- Health checks validam as instâncias antes de adicioná-las ao pool do balanceador.
+- Com a redução da demanda, ocorre drenagem de conexões e remoção controlada.
+
+### SLA Monitor
+
+#### Definição e objetivo
+
+- Mecanismo de monitoramento que verifica o cumprimento dos Acordos de Nível de Serviço (SLA).
+- Coleta dados sobre o desempenho dos serviços e verifica se estão dentro dos parâmetros de qualidade contratados.
+- **SLA Management System**: integra e analisa os dados de desempenho para gerar relatórios e métricas.
+
+#### Monitoramento sintético versus real
+
+- **Monitoramento sintético**: executa testes periódicos simulando acessos de usuários.
+- **Real User Monitoring (RUM)**: coleta medições de sessões reais da aplicação.
+- Testes sintéticos detectam falhas mesmo quando não existem usuários ativos.
+- O monitoramento real permite identificar problemas de desempenho por região e dispositivo.
+
+#### Funcionalidades
+
+- **Monitoramento de disponibilidade**: verifica se o serviço está disponível conforme os níveis de SLA.
+- **Reparos automáticos**: pode ativar processos de failover se os serviços caírem abaixo dos parâmetros do SLA.
+- **Geração de relatórios**: dados sobre tempo "up" e "down" são processados e armazenados.
+- **Detecção de falhas**: notifica automaticamente a equipe de administração se os parâmetros caírem abaixo do esperado.
+
+#### Exemplo de monitoramento de SLA
+
+- **Requisitos de SLA**: 99,95% de disponibilidade de servidores virtuais.
+- **Monitoramento**: implementação de dois monitores (Polling Agent e Monitoring Agent) para detectar falhas e falhas de responsividade.
+- **Eventos detectados**: timeout de servidor físico, inacessibilidade de servidores e restauração de conectividade.
+
+#### Importância dos SLA Monitors
+
+- **Garantia de qualidade de serviço**: cumprimento dos contratos de SLA.
+- **Ação proativa**: resolução de problemas antes que afetem os usuários.
+- **Confiabilidade**: ferramentas críticas para garantir alta disponibilidade e resposta rápida a falhas.
+
+#### Liveness, Readiness e Startup Probes
+
+- **Liveness**: verifica se a aplicação continua operando e se precisa ser reiniciada.
+- **Readiness**: determina se a instância está pronta para receber novas requisições.
+- **Startup**: concede tempo de inicialização antes da aplicação das demais verificações.
+- No Kubernetes, essas verificações permitem respostas diferentes a falhas de aplicação.
+
+### Health Checkers
+
+> LB para um serviço que deu crash, cada usuario que cai nele deu problema.
+> Para resolver isso implementa health checkers para garantir que os servidores que estão no cluster estão funcionando.
+
+#### Métodos de Verificação de Integridade
+
+- **TCP**: testa se uma conexão pode ser estabelecidada na porta configurada.
+- **HTTP/HTTPS**: verifica códigos de retorno e, opcionalmente, o conteúdo da resposta.
+- **Verificações profundas**: testam dependências como banco de dados ou filas.
+
+A escolha depende do serviço e do custo de cada verificação
+
+#### Definição e importância
+
+- **Definição**: sistemas específicos para testar a disponibilidade e integridade de um componente de um cluster horizontal para determinar quais recursos fazem parte do balanceamento de carga.
+- **Importância**: são necessários em sistemas de balanceamento de carga cujo algoritmo leva em conta dados de performance, utilização ou capacidade do ambiente.
+
+#### Configuração de health checks
+
+- **Intervalo**: define a frequência das verificações de integridade.
+- **Timeout**: limita quanto tempo o monitor aguarda a resposta da instância.
+- **Limiares de sucesso e falha**: reduzem alterações indevidas de estado.
+- Parâmetros agressivos detectam falhas rapidamente, mas podem gerar falsos positivos.
+
+#### Tipos de health checkers
+
+- **Verificação de listener**: verifica se o serviço (porta) no nó de serviço está ativo.
+- **Verificação de integridade estática**: verifica se o serviço está ativo e se o conteúdo retornado (um acesso estático) é o conteúdo esperado.
+- **Verificação de integridade dinâmica**: verifica se o serviço está ativo e se o conteúdo retornado (dinâmico) é o conteúdo esperado.
+- **Verificação de carga/performance**: ao invés de retornar um conteúdo cuja finalidade é testar a integridade do serviço, o retorno é de dados de performance/utilização do ambiente, e será utilizado como parâmetro para balanceamento.
+
+#### Falhas na detecção de integridade
+
+- Um processo pode responder na porta TCP e, ainda assim, estar incapaz de atender usuários.
+- Falhas transitórias de rede podem fazer uma instância saudável parecer indisponível.
+- Health checks superficiais não identificam todas as dependências da aplicação.
+- Verificações em excesso podem aumentar a carga do próprio serviço monitorado.
+
+#### Health Checker: Listener TCP
+
+Keepalived verifica se o Web Server aceita conexões na porta TCP 80 (VIP `192.168.1.100`, servidor real `192.168.1.20:80`).
+
+```
+# /etc/keepalived/keepalived.conf
+virtual_server 192.168.1.100 80 {
+    delay_loop 5
+    lvs_sched rr
+    lvs_method NAT
+    protocol TCP
+    real_server 192.168.1.20 80 {
+        weight 1
+        TCP_CHECK {
+            connect_port 80
+            connect_timeout 3
+        }
+    }
+}
+```
+
+- Teste a cada 5 s.
+- Verifica conexão TCP, não o conteúdo HTTP.
+- Em falha, o LVS pode retirar o servidor do pool.
+
+#### Health Checker: Integridade estática
+
+O script faz HTTP GET em `/teste.html` e compara o conteúdo recebido.
+
+Arquivo no servidor (`/teste.html`):
+
+```html
+<html><body>SERVIDOR_OK</body></html>
+```
+
+Script `/usr/local/bin/check_static.sh`:
+
+```bash
+#!/bin/bash
+URL=http://192.168.1.20/teste.html
+curl -fsS --max-time 3 "$URL" | \
+  grep -Fq 'SERVIDOR_OK'
+```
+
+Bloco no `real_server` do Keepalived:
+
+```
+MISC_CHECK {
+    misc_path "/usr/local/bin/check_static.sh"
+    misc_timeout 5
+}
+```
+
+- Exit 0: texto esperado encontrado.
+- Exit ≠ 0: acesso falhou ou conteúdo incorreto.
+- Usa o mesmo `virtual_server` do exemplo anterior. O script deve ser executável; a verificação `MISC_CHECK` substitui `TCP_CHECK`.
+
+#### Integridade dinâmica: API
+
+A API `/health` verifica se a aplicação consegue consultar seu banco de dados (Python + Flask + SQLite):
+
+```python
+from flask import Flask
+import sqlite3
+
+app = Flask(__name__)
+
+@app.get('/health')
+def health():
+    try:
+        db = sqlite3.connect(
+            'file:/var/lib/app/loja.db?mode=rw', uri=True)
+        db.execute('SELECT 1')
+        db.close()
+        return 'DB_OK', 200
+    except Exception:
+        return 'DB_ERROR', 503
+```
+
+- Resposta HTTP 200 + `DB_OK`: sucesso.
+- Resposta HTTP 503: falha na consulta.
+- Testa a aplicação e a dependência SQL.
+
+#### Integridade dinâmica: Keepalived
+
+Keepalived consulta a API e valida seu resultado por meio de script Shell (`/usr/local/bin/check_dynamic.sh`):
+
+```bash
+#!/bin/bash
+RESPOSTA=$(curl -fsS --max-time 3 \
+  http://192.168.1.20/health) || exit 1
+[ "$RESPOSTA" = "DB_OK" ]
+```
+
+Substituir `TCP_CHECK` por:
+
+```
+MISC_CHECK {
+    misc_path "/usr/local/bin/check_dynamic.sh"
+    misc_timeout 5
+}
+```
+
+- A chamada HTTP aciona uma consulta SQL.
+- Exit 0: aplicação e consulta OK.
+- Exit ≠ 0: servidor é considerado indisponível pelo check.
+- Periodicidade: `delay_loop 5`.
+- Em laboratório: `chmod +x /usr/local/bin/check_*.sh; keepalived -t; systemctl restart keepalived`.
+
+### Pay-Per-Use Monitor
+
+#### Definição e objetivo
+
+- Mede o uso de recursos (CPU, rede, armazenamento) e gera registros para faturamento dinâmico com base no consumo real.
+- Comum em modelos de pagamento sob demanda, como nuvens públicas (AWS, Azure).
+- **Exemplos de métricas**: uso de CPU por hora; armazenamento consumido em GB por mês; tráfego de rede por GB transferido.
+
+#### Metering versus Billing
+
+- **Metering**: mede e registra o consumo de recursos por usuário ou serviço.
+- **Billing**: aplica preços, contratos e regras comerciais aos dados de consumo.
+- Métricas usuais: tempo de CPU, armazenamento, volume de dados e número de requisições.
+- O faturamento depende de registros consistentes, auditáveis e associados ao consumidor.
+
+#### Implementação técnica
+
+- **Linguagens**: Python ou Go são comuns para monitoramento e manipulação de APIs de cloud. SQL/NoSQL para armazenar logs e dados de uso.
+- **Sequência de execução**:
+  1. **Início da sessão**: um serviço na nuvem é iniciado (ex.: uma instância EC2 ou VM).
+  2. **Interceptação de eventos**: o monitor captura eventos de start e stop.
+  3. **Registro de métricas**: a cada intervalo (ex.: 1 minuto), são registradas métricas como CPU e I/O.
+  4. **Armazenamento dos dados**: os dados são salvos em um banco de dados (ex.: Amazon RDS).
+  5. **Cálculo do faturamento**: scripts periodicamente somam o uso e geram um relatório final.
+
+#### Exemplos de contabilização de recursos
+
+- **Computação**: cobrança por tempo de execução e capacidade de instância utilizada.
+- **Armazenamento**: cobrança por capacidade provisionada ou consumida ao longo do tempo.
+- **Rede**: contabilização por volume de dados transferidos, conforme a política adotada.
+- **Serviços gerenciados**: cobrança por operações, mensagens ou requisições processadas.
+
+### Audit Monitor
+
+#### Definição e importância
+
+- Registra eventos e acessos ao sistema para fins de auditoria e segurança.
+- Verifica logs de login, alteração de recursos e ações administrativas.
+- **Importância**: essencial para compliance (ex.: ISO 27001); permite a rastreabilidade em casos de incidentes de segurança; detecta ações suspeitas e falhas de login.
+
+#### Logs operacionais versus logs de auditoria
+
+- **Logs operacionais**: registram erros, desempenho e comportamento dos componentes.
+- **Logs de auditoria**: registram ações, acessos e alterações relevantes para rastreabilidade.
+- Um evento de auditoria costuma identificar **quem** executou a ação, **quando** e sobre **qual recurso**.
+- Os dois tipos podem coexistir, mas atendem a objetivos e requisitos diferentes.
+
+#### Implementação técnica
+
+- **Ferramentas**: Python e Bash para coleta e agregação de logs; Elastic Stack (ELK) para análise e visualização; banco de dados (SQL ou NoSQL) para persistir eventos.
+- **Sequência de execução**:
+  1. **Interceptação de eventos**: o monitor intercepta tentativas de login e mudanças de configuração.
+  2. **Registro no banco de dados**: cada evento é salvo com timestamp, ID do usuário e resultado.
+  3. **Análise em tempo real**: ferramentas como Logstash processam os logs em tempo real.
+  4. **Alertas automatizados**: se uma condição específica for detectada (ex.: 3 falhas de login consecutivas), um alerta é enviado.
+  5. **Relatórios de auditoria**: relatórios automáticos são gerados para análise e conformidade.
+
+#### Integridade e retenção dos logs
+
+- **Controle de acesso**: restringe quem pode consultar, modificar ou excluir registros.
+- **Integridade**: mecanismos como hashes e assinaturas ajudam a evidenciar alterações.
+- **Retenção**: define por quanto tempo os registros devem permanecer armazenados.
+- Centralização e sincronização de horário facilitam correlação e investigação de eventos.
+
+### Failover System
+
+#### Definição e objetivo
+
+- Garante alta disponibilidade ao transferir automaticamente a carga para uma instância redundante em caso de falha.
+- Usado em sistemas críticos (bancos de dados, serviços web).
+- **Tipos**:
+  - **Active-Active**: todos os sistemas estão ativos e compartilham a carga.
+  - **Active-Passive**: uma instância principal opera, enquanto uma secundária fica em espera e assume quando necessário.
+
+#### Failover versus Failback
+
+- **Failover**: transferência da operação para um recurso redundante após uma falha.
+- **Failback**: retorno da operação ao recurso original após sua recuperação.
+- **Automatic failover**: executado automaticamente após a identificação de uma condição de falha.
+- **Manual failback**: retorno controlado pelo administrador para reduzir riscos operacionais.
+
+#### RTO e RPO
+
+- **RTO (Recovery Time Objective)**: tempo máximo estabelecido para restaurar um serviço após uma interrupção.
+- **RPO (Recovery Point Objective)**: quantidade máxima tolerável de perda de dados, expressa em tempo.
+- RTO: relacionado à velocidade de recuperação e retomada do serviço.
+- RPO: relacionado à frequência de replicação, sincronização ou realização de backups.
+
+#### Implementação técnica
+
+- **Ferramentas**: Python, Go ou Bash para automação e scripts de failover; HAProxy ou NGINX para balanceamento de carga; Zabbix ou Prometheus para monitoramento de falhas.
+- **Sequência de execução**:
+  - **Monitoramento contínuo**: ferramentas como Prometheus monitoram as instâncias ativas.
+  - **Detecção de falha**: se uma instância principal falhar, o sistema envia um alerta.
+  - **Acionamento do failover**: um script automatizado ativa a instância secundária.
+  - **Reconfiguração dos recursos**: o balanceador de carga (ex.: HAProxy) direciona o tráfego para a nova instância.
+  - **Restauração**: após a recuperação, o sistema pode reverter para a instância original.
+
+#### Exemplo prático: failover com NGINX e Bash
+
+```bash
+#!/bin/bash
+# failover.sh
+ping -c 1 primary-server > /dev/null
+if [ $? -ne 0 ]; then
+    echo "Primary server down! Switching to backup..."
+    sed -i 's/primary-server/backup-server/' /etc/nginx/nginx.conf
+    systemctl reload nginx
+fi
+```
+
+**Limitação**: o exemplo é simplificado e não contempla verificações de aplicação, quorum ou prevenção de split-brain.
+
+#### Dificuldades na detecção de falhas em clusters
+
+- **Split-brain**: situação em que duas instâncias assumem simultaneamente o papel de primária.
+- **Quorum**: mecanismo de votação utilizado para determinar quais nós podem continuar operando.
+- **Fencing**: isolamento de uma instância para impedir operações conflitantes.
+- **Aplicação**: essenciais em arquiteturas de alta disponibilidade com recursos ou dados compartilhados.
+
+#### Como lidar com essas limitações
+
+- **Quorum**: exige que um nó ou grupo tenha a quantidade necessária de votos para assumir ou manter o controle.
+- **Witness (testemunha)**: terceiro elemento que participa da decisão de quorum, particularmente útil em clusters de dois nós.
+- **Fencing**: mecanismo que isola um nó considerado inadequado para continuar operando. Pode incluir desligá-lo remotamente (**STONITH** – Shoot The Other Node In The Head) ou bloquear seu acesso ao storage.
+
+Quorum e fencing são mecanismos complementares: o quorum decide quem tem autorização para operar; o fencing garante que o outro nó deixe efetivamente de acessar os recursos protegidos.
+
+
+# DevOps e CI/CD
+
+## O que é DevOps?
+
+- Atualmente a definição de DevOps é complexa pois engloba inúmeras funções e conceitos.
+- Basicamente, DevOps é a interseção de "Development" e "Operations".
+  - Mas que parte de Operations não é DevOps? E que parte de Development não é DevOps?
+- Independente de qualquer variação de processo, o principal objetivo do desenvolvimento de uma aplicação é sempre entregar a aplicação pronta a seus usuários, para que eles possam utilizá-la (App → Application Release → Usuários).
+
+## Passos do Application Release
+
+> DevSecOps
+
+> Requisitos funcionais
+> Requisitos não funcionais
+
+> Quebrar a aplicação em componentes/módulos para fazer entregas
+> HLD (High Level Design), Use Cases, Artifacts (WBS -> quebra)s
+
+- Desenvolvimento de uma idéia
+- Definição de requerimentos
+- Desenvolvimento do código
+- Testes
+- Packaging
+- Entrega (deployment)
+- Operação e Monitoramento
+
+Após release inicial: 
+- Novas funcionalidades
+- Correção de bugs
+
+## Continuos Delivery
+
+Ciclo contínuo (diagrama no slide):
+
+```
+Idéia → Implementação → Testes → Packaging → Deployment → Monitoramento → (volta para Idéia)
+```
+
+## Desafios do CI/CD rápido de alta qualidade
+
+- Falha de comunicação e e colaboração entre times de desenvolvimento e operações
+  - Falta de informação
+  - Falta de documentação
+  - Bugs detectados pelo time de Operações
+- Conflito de interesses
+  - Desenvolvedores buscam implementar e liberar releases rapidamente - alguns casos podem alterar
+  - OperaçÕes não querer fazer deploy de código que possa causar problemas por bugs ou testes insuficientes e consequentemente atrasar o deploy de novos releases.
+- Segurança
+  - O novo código está livre de bugs que possam comprometer a segurança do ambiente? Os dados estão sendo preservados? Há vazamento?
+  - O ambiente está estavel?
+    - Confidencialidade
+    - Integridade
+    - Disponibilidade
+- Testes
+  - Testes de funcionalidade
+  - Testes "end to end"
+  - Testes em ambientes diferentes
+  - Testes de performance
+  - Automação dos testes?
+- Atividades Manuais
+  - Deployment manual
+  - Reconfiguração
+  - Criando rotinas de packaging (build)
+  - Configuração de permissões de acesso
+  - Documentação das atividades
+
+## DevOps visa responder aos desafios de forma consistente com automação e processos
+
+- Conceitos
+- Ferramentas
+- Boas Práticas
+
+> Replicação e repetitibilidade: desenvolver soluções replicáveis com alta qualidade
+
+## Ferramentas
+
+(O slide mostra os logos das ferramentas.)
+
+- Linux
+- Git
+- Jenkins
+- Aws
+- Docker
+- Kubernetes
+- Python
+- Ansible
+- Terraform
+- Prometheus
+
+## Boas Práticas
+
+- Boas práticas de desenvolvimento, específicas à cada linguagem ou tipo de aplicação.
+- Boas práticas internas da empresa.
+- Boas práticas para o mercado foco do desenvolvimento.
+- Boas práticas de segurança de aplicação.
+
+## Continuous Integration / Continuous Deployment
+
+(O slide mostra o diagrama do ciclo CI/CD.)
+
+## Continuous Integration, Delivery e Deployment
+
+### Continuous Integration (CI)
+
+- Integração frequente de alterações no código.
+- Build e testes automatizados.
+- Identificação antecipada de problemas.
+
+### Continuous Delivery
+
+- Automatiza as etapas necessárias para preparar uma versão para liberação.
+- Mantém o software em condições de ser publicado.
+- A liberação em produção **pode depender de aprovação manual**.
+
+### Continuous Deployment
+
+- Automatiza também a implantação em produção.
+- Alterações que passam pelas verificações estabelecidas podem ser publicadas automaticamente.
+- **Não exige aprovação manual** individual para cada publicação.
+
+## Azure DevOps
+
+- Plataforma da Microsoft que disponibiliza ferramentas para apoiar práticas DevOps e gerenciar o ciclo de desenvolvimento de software.
+- **Modalidades**:
+  - **Azure DevOps Services**: plataforma SaaS (Software as a Service).
+  - **Azure DevOps Server**: instalação em infraestrutura própria (on-premises).
+- **Principais componentes**:
+  - **Azure Boards**: gerenciamento de tarefas e projetos.
+  - **Azure Repos**: controle de versão com Git.
+  - **Azure Pipelines**: automação de build, testes e deployment (CI/CD).
+  - **Azure Test Plans**: gerenciamento e execução de testes.
+  - **Azure Artifacts**: gerenciamento de pacotes e dependências.
+
+### Azure Pipelines
+
+(Slides com capturas de tela do Azure Pipelines.)
+
+#### Azure-pipelines.yaml e Deployment Script
+
+(Slides com capturas de tela do `azure-pipelines.yaml`, do script de deployment e da resolução de problemas.)
+
+## Estratégia de Testes em Pipelines
+
+1. Testes unitários: validam componentes isolados
+2. Testes de integração: verificam a comunicação entre componentes
+3. Testes End-to-end (E2E): simulam fluxos completos de utilização da aplicação.
+    - Estratégia sugerida por branch:
+      - Feature / Pull-Request: testes unitários e testes de integração relevantes;
+      - Develop / Main: testes mais abrangentes, incluindo integração e E2E;
+      - Deployment de Produção: verificações adicionais de segurança e qualidade.
+
+A escolha dos testes depende do tempo de execução e dos requisitos do projeto
+
+### Unit tests e Integration tests
+
+Os unit tests (testes unitários) e integration tests (testes de integração) visam garantir qualidade e estabilidade contínua do software antes do deploy.
+
+**Benefícios**:
+- Detectar erros cedo no ciclo de desenvolvimento.
+- Automatizar testes para garantir reprodutibilidade.
+- Minimizar riscos de bugs em produção, aumentando a confiança no software.
+
+### Criação de Unit Tests
+
+Exemplo de um teste unitário para ser usado com pytest:
+
+```python
+from src.main import soma
+
+def test_soma():
+    assert soma(2, 3) == 5
+```
+
+Execução:
+
+```bash
+pytest tests/unit
+```
+
+Execução automática no GitHub Actions:
+
+```yaml
+- name: Executar testes unitários
+  run: pytest tests/unit
+```
+
+### Implementação de Testes de Integração
+
+Exemplo (`tests/integration/test_api.py`):
+
+```python
+import requests
+
+def test_api_response():
+    response = requests.get(
+        "http://localhost:5000/api",
+        timeout=5
+    )
+    assert response.status_code == 200
+```
+
+Execução no pipeline:
+
+```yaml
+- name: Executar testes de integração
+  run: pytest tests/integration
+```
+
+## GitHub Actions - Como Funciona
+
+Tipos de Runners:
+- GitHub-Hosted: ambientes fornecidos pelo GitHub, normalmente máquinas virtuais temporárias.
+- Self-Hosted: ambientes gerenciados pela própria organização, como servidores físicos ou máquinas virtuais.
+
+Características:
+- Cada job é executado em um runner.
+- GitHub-hosted runners normalmente utilizam ambientes limpos para cada job.
+- Self-hosted runners podem preservar arquivos e configurações entre execuções.
+
+Jobs também podem executar seus comandos dentro de containers.
+Os workflows são definidos em arquivos YAML em `.github/workflows`.
+
+### Exemplo `tests.yml` workflow
+
+```yaml
+name: Testes unitários com pytest
+
+# Quando o workflow será executado
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+# Define o job
+jobs:
+    test:
+        name: Executar testes com pytest
+        runs-on: ubuntu-latest
+        steps:
+            # Etapa 1: clonar o repo
+            - name: Checkout do código
+              uses: actions/checkout@v3
+            
+            # Etapa 2: instalar versao do python
+            - name: Configurar python
+              uses: actions/setup-python@v4
+              with:
+                python-version: '3.11'
+
+            # Etapa 3: instalar dependências
+            - name: Instalar dependências
+              run: |
+                python -m pip install --upgrade pip
+                pip install -r requirements.txt
+
+            # Etapa 4: rodar testes com pytest
+            - name: Executar testes com pytest
+              run: |
+                pytest tests/unit
+
+    # Etapa 5: faz deploy caso os testes tenham sucesso
+    deploy:
+        needs: test
+        runs-on: ubuntu-latest
+        steps:
+            - name: Executar deployment
+              run: echo "Deploy autorizado"
+```
+
+### E no caso da minha aplicação ser complexa?
+
+E se minha aplicação precisa de outros componentes para ser testada, que não fazem parte do repositório?
+
+Sim, você pode usar containers que não fazem parte da sua aplicação no seu workflow.
+
+#### Build de containers usando Docker no pipeline
+
+O comando `docker build` é executado dentro da VM. Exemplos:
+
+```yaml
+- name: Build da imagem Docker
+  run: docker build -t minha-imagem .
+
+- name: Executar container
+  run: docker run --rm minha-imagem
+```
+
+#### PostgreSQL como serviço para testes
+
+Permite rodar containers paralelos durante o workflow para auxiliar nos integration tests.
+Exemplo:
+
+```yaml
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: mydb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U user -d mydb"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Executar testes
+        run: pytest tests/integration
+```
+
+#### Usando Docker Compose para testes de integração
+
+Configurar múltiplos serviços (API, banco de dados, etc) e testar a aplicação como um todo e E2E tests.
+
+`docker-compose.yml`:
+
+```yaml
+version: '3.9'
+services:
+  app:
+    build: .
+  db:
+    image: postgres:latest
+  # ...
+```
+
+Workflow:
+
+```yaml
+name: Teste de Integração com Docker Compose
+on: [push, pull_request]
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+      - name: Instalar Docker Compose
+        run: sudo apt-get update && sudo apt-get install docker-compose -y
+      - name: Subir serviços com Docker Compose
+        run: docker-compose up -d
+      - name: Executar testes de integração
+        run: docker-compose exec app pytest tests/integration
+      - name: Derrubar serviços
+        run: docker-compose down
+```
+
+#### Vantagens de usar containers no pipeline
+
+- **Isolamento**: cada execução ocorre em um ambiente separado;
+- **Reprodutibilidade**: garantia de que o ambiente seja o mesmo em cada execução;
+- **Flexibilidade**: testes podem ser feitos em diferentes versões de serviços;
+- **Monitoramento e feedback no próprio pipeline**
+  - **Feedback rápido**: notificações automáticas em caso de falha;
+  - **Monitoramento de execução**: histórico de builds e testes;
+  - **Ajustes contínuos**: melhorias no pipeline conforme o projeto evolui.
+
+
+# Gerência de Projetos
+
+##
+
+## Para refletir...
+
+[...] imagem é boa
+
+## Waterfall
+
+- Organiza o projeto em fases predominantemente sequenciais, com planejamento e critérios de aprovação definidos.
+- É mais indicado quando requisitos e entregáveis são relativamente estáveis, os riscos são conhecidos e há necessidade de documentação e rastreabilidade.
+- O trabalho começa com a análise de requisitos e a definição do escopo; a WBS decompõe os entregáveis, e o cronograma (por exemplo, um Gantt) organiza atividades, dependências e prazos.
+- Mudanças continuam possíveis, mas exigem análise de impacto e controle formal.
+
+> Waterfall x Agile
+> Ambas são boas e tem suas vantagens, mas acreditam que tudo se encaixa em metologia ágil
+> Waterfall sao projetos de claro planejamento, analise de requisitos, stakeholders, objetivos etc. É definido no inicio e não muda. 
+> Waterfall = planeja, desenvolve e entrega. Cenários que precisa de muita interação com o cliente (requerimentos mudam) se enquadra no agil.
+
+## Antes de projetar a solução
+
+### Análise de Requisitos
+
+[...]
+
+1. **Elicitação**: entrevistas, workshops, observação, normas, sistemas existentes e identificação dos stakeholders.
+2. **Análise e priorização**: resolver ambiguidades, conflitos, viabilidade, riscos, dependências e limites de escopo.
+3. **Especificação**: documentar requisitos funcionais, não funcionais, restrições e interfaces.
+4. **Validação e aprovação**: definir. critérios de aceite, verificar constiência com stakeholders e aprovar a baseline.
+
+**Exemplo (migração para cloud): disponibilidade >= 99.9%; RPO <= 15 min; autenticação SSO; dados armazenados na região aprovada.**
+
+### Requisitos, casos de uso e critérios de aceite
+
+1. **Requisitos Funcionais** (RF): funcionalidades
+    - RF-01: o operador deve consultar o status da migração e iniciar o rollback autorizado.
+2. **Requisitos Não Funcionais** (RNF): SLA, performance
+3. **Caso de uso** (UC): cenários
+    - UC-01: Reverter migração
+      Ator: operador autorizado
+      Pré-condição: backup válido
+      Fluxo: solicita -> valida -> reverte -> registra resultado
+4. **Critério de aceite**
+    - AC-01: apenas perfis aprovados podem executar rollback.
+    - AC-02: logs registram solicitante, horário e resultado.
+    - AC-03: serviço retorna a versão anterior.
+
+### Exemplo de WBS: migração para cloud
+
+[...] adicionar fluxo
+
+**A WBS mostra "o que entregar". A ordem de execução, a duração e as dependências serão detalhadas no cronograma.**
+
+> Foco do WBS é quebrar o projeto em fases para permitir o planejamento temporal das atividades.
+
+### Do WBS ao gráfico de Gantt
+
+[...] fluxo
+
+O Gantt é uma visualização do cronograma, não uma característica exclusiva de Waterfall. O caminho crítico é a cadeia de atividades que determina a duração mínima planejada do projeto.
+
+### O que é um gráfico de Gantt?
+
+[...] adicionar imagem
+
+## Fases da Metodologia Waterfall
+
+[...]
+
+
+
+# Técnicas de Consultoria
+
+> Aula extra de técnicas de consultoria e comunicação
+
+## Técnicas de Consultoria
+
+**Entrevistas, coleta de dados e elicitação de requisitos**
+
+> Entender as dores do cliente
+
+> Arquiteto de solução: entender as dores do cliente, traduzir em requisitos e desenhar a solução.
+
+## Objetivo: transformar necessidades em requisitos
+
+- **O que o cliente diz**: "Queremos migrar para cloud."
+- **O consultor investiga**: "Por quê? Quais cargas? Quais restrições?"
+- **O projeto documenta**: Requisitos verificáveis e aprovados.
+
+Levantamento bom evita planejar uma solução tecnicamente correta para o problema errado.
+
+> Segurança em cloud: não resolve todos os problemas, em algun casos até piora, uma vez que continua tendo um SO, Hypervisor, rede, etc. que precisam ser gerenciados. A segurança em cloud é diferente da segurança on-premise. Qual é a necessidade do cliente? Qual é o problema que ele quer resolver? O que ele quer proteger? Quais são os riscos? etc.
+
+## O consultor investiga antes de recomendar
+
+- **Problema**: O que não funciona hoje? Quem é impactado?
+- **Resultado desejado**: Qual mudança de negócio justifica o investimento?
+- **Restrições**: Orçamento, prazo, segurança, contratos e operação.
+
+**Evite**: "Você precisa de Kubernetes". **Prefira**: "O que sua aplicação precisa suportar?"
+
+## O caminho do levantamento de requisitos
+
+1. **Preparar**: Contexto e agenda
+2. **Mapear**: Stakeholders
+3. **Coletar**: Fatos e necessidades
+4. **Analisar**: Conflitos e prioridades
+5. **Validar**: Confirmar entendimento 
+    - Escuta ativa -> Perguntar para confirmar entendimento
+6. **Registrar**: Critérios e aceites
+
+## Quem precisa ser ouvido? Mapeie stakeholders
+
+- **Patrocinador / negócio**: Resultados, prazo, orçamento e apetite a risco.
+- **Usuários / operação**: Processos reais, dores, horários e impactos.
+- **Arquitetura / infraestrutura**: Dependências, capacidade, integração e padrões.
+- **Segurança / compliance**: Acesso, classificação de dados e obrigações
+- **Suporte / finanças**: Sustentação, custos recorrentes e responsabilidades
+  - BOM: Build of Materials, lista de componentes e custos de cada item que precisa comprar, como hacks, servidores, etc. É papel do arquiteto de solução levantar o BOM embora não seja responsável financeiro.
+
+## Prepare a entrevista: chegue com hipóteses
+
+### Antes da conversa
+
+- Leia diagramas e inventário disponíveis.
+- Defina objetivo, agenda e participantes.
+- Prepare perguntas abertas e pontos a confirmar.
+  - Pergunta aberta: não ser direcionada, permite que o entrevistado explique o contexto e as necessidades. Exemplo: "Como você faz hoje? Quais são os problemas que você enfrenta?"
+- Decida como registrará as respostas.
+
+### Durante a conversa
+
+- Explique escopo e tempo disponíveis.
+- Peça exemplos reais e números.
+- Separe fatos, opiniões e hipóteses.
+- Registre pendências e responsáveis.
+
+## Escolhendo a técnica de coleta de dados
+
+- **Entrevista**: Profundidade e contexto individual.
+- **Questionário**: Alcançar muitas pessoas; comparar respostas.
+- **Workshop**: Alinhar áreas e resolver divergências.
+- **Observação Passiva**: Entender processos reais sem interferir.
+- **Documentos existentes**: Conhecer o ambiente e detectar lacunas.
+- **Métricas / logs**: Confirmar uso, capacidade e comportamento.
+
+## Entrevista: vá do amplo para o específico
+
+1. **Explorar**: "Como esse processo funciona hoje?"
+2. **Aprofundar** "O que ocorre nos dias de maior uso?"
+3. **Quantificar**: "Quantas transações? Em qual período?"
+4. **Confirmar**: "Entendi que o pico é às 18h. Correto?"
+
+## Perguntas abertas são melhores para descobrir
+
+| Tipo | Evite | Prefira |
+|------|-------|---------|
+| Induzida | "Você concorda que devemos usar Kubernetes"? | "O que dificulta a implantação hoje?" |
+| Vaga | "A performance é boa?" | "Qual tempo de resposta é aceitavel no pico?" |
+| Prematura | "Quantas VMs devemos criar?" | "Quais cargas, usuários e metas de capacidade?" |
+
+## Escuta ativa: devolva o entendimento ao cliente
+
+**Cliente**: "No fim do mês o sistema fica lento e a equipe para de trabalhar."
+
+**Consultor**: "Se entendi, há queda de desempenho no fechamento mensal, com impacto nas operações. Qual duração e quantas pessoas são afetadas?"
+
+Ouça → reformule com suas palavras → peça confirmação → aprofunde.
+
+## Escutar não é antecipar a solução
+
+| Atitude pouco consultiva | Atitude consultiva |
+|---|---|
+| Interromper o cliente com uma tecnologia. | Explorar causas, impactos e dependências. |
+| Tratar suposição como fato. | Distinguir opinião, evidência e premissa. |
+| Discutir arquitetura sem entender impacto. | Perguntar o que caracteriza sucesso. |
+| Registrar somente o que confirma a hipótese. | Validar com pessoas e dados diferentes. |
+
+## Observação passiva: entenda o trabalho real
+
+- **Reunião como ouvinte**: observe decisões, conflitos, linguagem e fluxo de escalonamento.
+- **Shadowing / acompanhamento**: acompanhe usuário ou operação executando tarefas e exceções.
+- **Telemetria e evidências**: cruze relatos com logs, relatórios, métricas e chamados.
+
+Comunique o objetivo, obtenha autorizações e respeite privacidade e confidencialidade.
+
+## Questionário ou workshop? Objetivos distintos
+
+| Questionário | Workshop |
+|---|---|
+| Muitos participantes ou unidades geográficas. | Múltiplas áreas com pontos de vista distintos. |
+| Perguntas padronizadas, simples e comparáveis. | Mapear processos, dependências e prioridades. |
+| Útil para mapear frequência e preferências. | Útil para resolver conflitos com facilitador. |
+| Limite: pouco espaço para explorar causas. | Limite: exige moderação e preparação. |
+
+## Da fala vaga ao requisito verificável
+
+| Fala vaga | Requisito verificável |
+|---|---|
+| "O sistema não pode parar." | Disponibilidade mensal ≥ 99,9%, com janela e exclusões definidas. |
+| "O backup precisa ser bom." | RPO ≤ 15 min e teste de restauração trimestral aprovado. |
+| "Tem que ser seguro." | Acesso administrativo exige MFA e contas nominativas. |
+
+## Classifique o que foi levantado
+
+- **Funcional**: o que o sistema deve fazer. Ex.: autenticar usuários via SSO.
+- **Não funcional**: qual qualidade/limite deve cumprir. Ex.: latência p95 ≤ 300 ms no cenário X.
+- **Restrição**: o que limita as alternativas. Ex.: dados restritos à região aprovada.
+
+Além da classificação, registre a origem, prioridade, contexto e responsável por validar.
+
+## Critério de aceite: como provar que foi atendido?
+
+- **Requisito**: RTO ≤ 2 horas para o serviço de faturamento.
+- **Cenário de teste**: simular indisponibilidade no ambiente definido.
+- **Medição**: intervalo entre declaração do incidente e serviço operacional.
+- **Evidência**: relatório com cronologia, registros e aprovação.
+- **Validação**: responsável de negócio e de operação confirmam os critérios.
+
+## Conflitos são normais: registre e negocie
+
+- **Segurança**: "Os administradores só podem acessar a plataforma por um caminho corporativo controlado."
+- **Operação**: "Precisamos acessar a plataforma rapidamente durante incidentes, de qualquer lugar."
+
+Negocie riscos, exceções, responsáveis e critérios. Não decida sozinho.
+
+## Registre origem, prioridade e rastreabilidade
+
+| ID | Requisito | Origem | Aceite |
+|---|---|---|---|
+| RF-01 | Autenticação de usuários por SSO | Segurança | Login integrado |
+| RNF-02 | RTO ≤ 2 h para faturamento | Operação | Teste de DR |
+| RES-03 | Dados na região aprovada | Compliance | Validação de localidade |
+
+**Matriz de rastreabilidade**: requisito → responsável → teste → evidência.
+
+## Simulação: o cliente pede "migrar para cloud"
+
+- **Cenário do cliente**: uma empresa quer migrar seu sistema de pedidos. Há lentidão em picos, integração com ERP legado e preocupação com indisponibilidade. O orçamento e a criticidade ainda não foram quantificados.
+- **Desafio dos consultores**: em duplas, formulem 5 perguntas para esclarecer:
+  - problema e valor para o negócio
+  - carga e dependências
+  - continuidade e segurança
+  - restrições e responsáveis
+
+## Ao terminar a coleta, o que deve existir?
+
+- **Resumo validado**: problemas, objetivos e decisões confirmados.
+- **Lista de requisitos**: IDs, descrições, critérios de aceite e prioridades.
+- **Mapa de pendências**: hipóteses, dados faltantes, conflitos e donos.
+- **Próximo passo**: validação formal e análise da solução.
+
+Uma boa coleta reduz retrabalho, mas não substitui revisões e descobertas posteriores.
+
+
+# Segurança em Nuvem
+
+## Introdução a Segurança em Nuvem
+
+**Segurança em nuvem**: políticas, processos e controles para proteger identidades, dados, aplicações e infraestrutura em serviços cloud.
+- **Desafios específicos**: APIs públicas, automação, elasticidade, ambientes multitenant e configurações compartilhadas.
+- **Objetivo**: preservar confidencialidade, integridade, disponibilidade, autenticidade e conformidade sem comprometer a operação.
+
+## Pilares da Segurança da Informação
+
+- **Confidencialidade**: garante que a informação estará acessível apenas para pessoas autorizadas.
+- **Integridade**: visa garantir que os dados não sejam corrompidos durante o tráfego entre dois pontos na rede ou quando armazenados.
+- **Disponibilidade**: os dados precisam estar seguros e disponíveis para serem acessados a qualquer momento pelos usuários autorizados.
+
+## Autenticidade e Não Repudio
+
+- **Autenticidade**: os dados são legítimos, tendo sua origem aquela que deveria ser, e não foram falsificados.
+- **Não repúdio**: a garantia de que uma pessoa ou entidade não possa negar a autoria de ações ou informações fornecidas.
+
+> Autenticidade: documento ser verdadeiro, origem real, não falsificado
+> Integridade: documento não foi alterado, corrompido, adulterado
+> Pode ser autentico e não integro, ou integro e não autentico: colar uma foto em um RG é autentico mas não integro; criar um documento falso é integro mas não autentico.
+
+## Segurança vs. Disponibilidade
+
+- **Ponto de partida**: restrições de acesso podem reduzir a conveniência para o usuário, mas não necessariamente a disponibilidade técnica.
+- **Distinção**: facilidade de acesso é diferente de disponibilidade, que é a capacidade do serviço estar operacional quando necessário.
+- **Na nuvem**: MFA pode adicionar uma etapa ao login; redundância, múltiplas zonas e proteção contra DDoS aumentam a resiliência e disponibilidade do serviço.
+- **Conclusão**: Segurança e disponibilidade devem ser projetadas em conjunto, equilibrando risco, operação e experiência do usuário.
+
+## Segurança em Nuvem
+
+### Datacenter x Nuvem: o que muda:
+
+- **Datacenter tradicional**: a organização administra diretamente instalação física, hardware, conectividade, virtualização e camadas de software.
+- **Nuvem pública**: o provedor assume parte das camadas, a divisão depende de IaaS, PaaS ou SaaS
+- **Mudança central**: recursos são criados por APIs e políticas; uma configuração incorreta pode ser replicada automaticamente.
+- **Consequência**: a segurança precisa acompanhar o provisionamento, a operação e a remoção de recursos.
+
+### Segurança de Servidores e Workloads
+
+Independente da hospedagem, workloads exigem configuração segura, atualização e monitoramento.
+- **Sistema opereacional e aplicações**: hardening, patches, privilégio mínimo, EDR e correção de vulnerabilidades.
+- **Rede e acesso**: segmentação, portas estritamente necessárias, identidade de serviço e acesso administrativo restrito.
+- **Automação**: imagens padronizadas, IaC e verificação contínua de configuração.
+
+> se preocupar com hardening
+>
+> hardening em TI: fortaceler algo, fortaceler por exemplo a infraestrutura elétrica, como nobreak, geradores, bateria etc
+> hardening em SO: aumentar o nivel de segurança (remover o que nao precisa como bibliotecas desnecessarias, desabilitar serviços, configurar firewall, etc); não usar kernel modular (atacante pode adicionar novos modulos facilmente) e sim monolitico (mais seguro, mas menos flexivel); desabilitar serviços desnecessarios; desabilitar portas desnecessarias; desabilitar contas de usuario desnecessarias; desabilitar protocolos inseguros; usar criptografia; usar autenticação forte; usar logs e monitoramento; usar backup e recuperação; usar atualizações automáticas; usar controle de acesso baseado em função (RBAC); usar políticas de segurança; usar auditoria e conformidade.
+> ataques zero-day: ataques que exploram vulnerabilidades desconhecidas, sem patch disponível; mitigação: monitoramento, detecção de anomalias, segmentação de rede, defesa em profundidade, resposta a incidentes. Ao identificar uma vulnerabilidade, o fornecedor deve liberar um patch de segurança; o administrador deve aplicar o patch o mais rápido possível, testando antes em ambiente de homologação.
+> Zero-trust: não confiar no acesso só pq ta vindo de uma fonte segura, não é pq o outro microsserviço ja validou a autenticação e autorização que eu devo confiar também. Cada etapa deve validar a identidade novamente
+> SSO (Single Sign-On): autenticação única, permite que o usuário acesse múltiplos serviços com uma única autenticação; vantagem: conveniência e redução de senhas; desvantagem: se comprometido, acesso a todos os serviços; mitigação: MFA, monitoramento, políticas de sessão. Permite barrar o tokem de acesso se houver suspeita de comprometimento, sem precisar invalidar a sessão do usuário em todos os serviços.
+>
+> Ao criar uma automação, deve criar um ID para a automação com as permissões estritas, e não usar o ID do usuário que criou a automação.
+>
+
+### Responsabilidade Compartilhada
+
+- **IaaS**: o provedor protege instalações, hardware e hypervisor; o cliente administra SO convidado, apps, dados e rede lógica.
+- **PaaS**: o provedor gerencia também componentes da plataforma; o cliente protege código, dados, acessos e configurações.
+- **SaaS**: o provedor opera a aplicação; o cliente continua responsável por usuários, dados e configurações disponíveis.
+- **Regra**: a divisão exata varia conforme o serviço e deve ser verificada na documentação do provedor.
+
+### Segurança em Hypervisors
+
+- **Camada de isolamento**: o hypervisor separa VMs que podem compartilhar o mesmo hardware físico.
+- **Nuvem pública**: a segurança e a atualização do hypervisor são, normalmente, responsabilidades do provedor.
+- **Cliente IaaS**: continua responsável pelo SO convidado, pelos dados, pelas permissões e pela configuração da VM.
+- **Ponto arquitetural**: uma falha no isolamento da camada de virtualização pode afetar múltiplos clientes.
+
+### Containers: Isolamento e Responsabilidades
+
+- **Arquitetura**: containers compartilham o kernel do host; namespaces e cgroups fornecem mecanismos de isolamento e limitação.
+- **Imagem**: usar bases confiáveis, versões controladas, varredura de vulnerabilidades e evitar segredos embutidos.
+- **Execução**: reduzir privilégios, evitar containers privilegiados e aplicar limites de recursos.
+- **Em cloud**: o provedor pode administrar os nós ou o plano de controle; a imagem e a configuração do workload continuam exigindo atenção do cliente.
+
+### Multitenancy: Isolamento de clientes
+
+- **Conceito**: tenants distintos utilizam recursos físicos ou lógicos compartilhados do mesmo provedor.
+- **Isolamento**: o provedor implementa separação entre clientes em computação, rede, armazenamento e plano de controle.
+- **Configuração do cliente**: permissões, segregação de ambientes e controles de compartilhamento continuam necessários
+- **Ponto de atenção**: isolamento entre tenants e contenção de desempenho são preocupações diferentes.
+
+> Ao acessar o outlook da PUC não pode aparecer dados do outlook da USP, mesmo que ambos estejam na mesma nuvem. O provedor deve garantir o isolamento entre tenants, mas o cliente deve configurar corretamente as permissões e controles de acesso para evitar vazamento de dados.
+> 
+> Security By Design: segurança incorporada desde o início do projeto, não como um complemento posterior. Inclui práticas como criptografia, autenticação forte, controle de acesso, monitoramento e auditoria.
+
+### Segurança no Kubernetes Gerenciado
+
+- **Serviço gerenciado**: conforme a oferta, o provedor administra partes do plano de controle e/ou dos nós.
+- **Acesso à API**: RBAC e service accounts devem ter permissões restritas.
+- **Pods**: aplicar políticas de segurança (baseline/restricted) e evitar execução privilegiada desnecessária
+- **Rede e imagens**: Network Policies, quando suportada pelo CNI, e controle de origem/versão das imagens
+- **Mensagem**: ter Kubernetes gerenciado não torna automaticamente seguros os workloads implantados.
+
+> No Minikube não precisa se preocupar tanto pois é um ambiente de estudo, mas em produção é importante entender como lidar com o cluster a nível de permissão dos containeres, namespaces, RBAC, network policies, secrets e configuração de pods. O provedor gerenciado oferece abstração e simplificação, mas a responsabilidade de segurança ainda recai sobre o cliente. Root ou rootless
+
+### Segurança em aplicações SaaS
+
+- **Provedor**: opera a aplicação, infraestrutura e os componentes sob sua gestão contratual.
+- **Cliente**: configura usuários, grupos, compartilhamento, permissões e políticas de retenção disponíveis.
+- **Integrações**: conectores e aplicações de terceiros podem receber acesso aos dados; revisar autorizações
+- **Exemplo**: mesmo em um SaaS seguro, um link de compartilhamento configurado como público pode expor dados.
+
+## Identidades na Nuvem
+
+- **Pessoas**: administradores e usuários acessam consoles, portais e aplicações; o acesso depende de identidade e política.
+- **Workloads**: VMs, funções serverless e Pods também precisam se autenticar para chamar APIs e acessar dados.
+- **Prática cloud**: preferir identidades gerenciadas ou credenciais temporárias em vez de chaves permanentes no código.
+- **Ponto crítico**: proteger a identidade é tão importante quanto proteger a rede.
+
+> IAM: Identity and Access Management, gerenciamento de identidades e acessos; controle de quem pode acessar o que, quando e como. Quem implementa o RBAC
+
+## IAM: Quem pode fazer o quê?
+
+- **Identidade**: pode representar uma pessoa, aplicação, VM ou serviço automatizado.
+- **Autorização**: policies e roles determinam ações permitidas em recursos específicos.
+- **Princípio do menor privilégio (Least Privilege)**: conceder somente as permissões necessárias, pelo período necessário.
+- **Exemplo cloud**: uma aplicação que lê objetos de um bucket não precisa criar usuários nem alterar políticas do ambiente.
+
+## Isolamento de rede em cloud
+
+- **Redes virtuais**: VPC/VNet, sub-redes e rotas criam domínios lógicos de conectividade.
+- **Controles**: security groups, ACLs e firewalls restringem portas, origens e destinos conforme a arquitetura.
+- **Exposição externa**: evitar IP público e administração aberta à Internet quando não forem necessários.
+- **Tráfego interno**: segmentar componentes da aplicação e restringir comunicações entre workloads.
+
+> dúvida: da pra fazer deploy por etapas em multitenant?
+
+## Dados, Chaves e Segredos
+
+- **Dados**: criptografia em trânsito (TLS) e em repouso em volumes, bancos e armazenamento de objetos.
+- **Chaves e segredos**: usar Key Vault para gestão de chaves ou credenciais, com políticas e auditoria.
+- **Acesso à credencial**: autorizar por identidade da aplicação ou workload, não apenas pelo endereço IP da VM.
+- **Limitação**: criptografia não compensa permissões excessivas para leitura dos próprios dados.
+
+## APIs e Plano de Controle da Nuvem
+
+- **Plano de controle**: consoles e APIs criam, removem e alteram recursos de computação, rede, armazenamento e IAM.
+- **Plano de dados**: é por onde passam as solicitações de uso e os dados das aplicações.
+- **Risco cloud**: uma credencial administrativa pode modificar rapidamente muitos recursos via automação.
+- **Controles**: IAM, credenciais temporárias, trilhas de auditoria e políticas que impeçam configurações indevidas.
+
+## Riscos na Nuvem: Conceitos Básicos
+
+- **Recurso**: uma VM, bucket, banco gerenciado, cluster, API ou identidade com permissões na plataforma.
+- **Exposição**: regras públicas, privilégios excessivos, dados compartilhados ou dependências entre serviços.
+- **Risco**: possibilidade de prejuízo considerando probabilidade, impacto e controles existentes.
+- **Exemplo**: um bucket contendo dados internos e configurado para acesso público gera risco de exposição de informações.
+
+## Configurações Críticas na Nuvem
+
+- **Storage**: objetos ou buckets tornados públicos por política incorreta de compartilhamento.
+- **Rede**: security groups e regras de entrada permitindo acesso mais amplo do que o necessário.
+- **Identidade**: roles com ações ou recursos liberados em excesso, inclusive para serviços automatizados.
+- **Automação**: templates IaC com erros que se propagam por vários ambientes em poucos minutos.
+
+## Riscos Característicos da Nuvem
+
+- **Resource exhaustion / noisy neighbor**: em ambientes compartilhados, um workload pode disputar CPU, memória ou I/O com outros; cotas e autoscaling também afetam desempenho e custo.
+- **SSRF e Metadata Service**: uma aplicação vulnerável pode ser induzida a consultar metadados internos da VM, eventualmente expondo credenciais temporárias. Proteções incluem IMDSv2 (AWS) e privilégio mínimo.
+
+## Governança e Segurança como Código
+
+- **Infrastructure as Code**: revisar templates e aplicar regras antes da criação dos recursos.
+- **Guardrails**: usar políticas organizacionais para restringir regiões, recursos e configurações permitidas.
+- **CSPM** (Cloud Security Posture Management): detectar desvios de configuração e exposições em diferentes contas e serviços.
+- **Governança**: inventário de recursos, classificação de dados, audit trails e revisão periódica.
+
+## Controles de Segurança na Nuvem
+
+- **Preventivos**: policies IAM, bloqueio de acesso público, limites organizacionais e templates aprovados.
+- **Detectivos**: logs de APIs, mudanças de configuração, alertas e postura de segurança (CSPM).
+- **Corretivos**: revogar credenciais, desfazer uma configuração inadequada e restaurar dados quando necessário.
+
+**Atenção**: o provedor oferece os mecanismos, mas boa parte deles precisa ser configurada pelo cliente.
+
+## Monitoramento e Recuperação
+
+- **Visibilidade**: centralizar logs de identidade, APIs administrativas, rede e serviços de dados.
+- **Detecção**: alertar para mudanças inesperadas de permissões, criação de acessos públicos e atividades anômalas.
+- **Contenção**: revogar credenciais, isolar recursos comprometidos e preservar registros para investigação.
+- **Recuperação**: backups testados, replicação e planos com RPO/RTO coerentes com o negócio.
+
+## Checklist de Segurança em Cloud
+
+- **Quem acessa?** IAM mínimo para usuários, aplicações e pipelines de automação.
+- **O que está público?** Revisar IPs, portas, objetos, bancos e APIs expostos.
+- **Como os dados são protegidos?** Criptografia, segredos e políticas de compartilhamento.
+- **Como detectar erros?** Auditoria de APIs, inventário, alertas e verificação de configuração.
+- **Como recuperar?** Backups, testes de restauração e definição de RPO/RTO.
+
+## Caso Prático: Bucket Público
+
+- **Cenário**: uma equipe cria armazenamento de objetos para publicar imagens de um site.
+- **Erro**: a mesma política permite leitura pública de todo o bucket, que também contém relatórios internos.
+- **Questão 1**: quais decisões de arquitetura e configuração geraram a exposição?
+- **Questão 2**: qual é a responsabilidade do provedor e qual é a responsabilidade do cliente?
+- **Questão 3**: que políticas e verificações automáticas impediriam a repetição desse erro?
+- **Questão 4**: o que fazer sobre o vazamento de dados?
+
+## Revisão
+
+1. O que muda na responsabilidade de segurança entre IaaS, PaaS e SaaS?
+2. Por que multitenancy e hypervisors tornam o isolamento um tema central na nuvem?
+3. Qual é a relação entre APIs, IAM e configurações incorretas em cloud?
+4. Quais controles evitariam a exposição acidental de um bucket com dados internos?
+
+
+# Governança em Nuvem
+
+## Governança em Nuvem
+
+## A liberdade da nuvem tem um preço
+
+- Uma equipe cria 30 VMs para um teste e esquece de desligá-las.
+- Outra libera o acesso público a um banco de dados.
+- Ninguém sabe quem é responsável por parte dos recursos.
+- Como evitar esses problemas sem exigir aprovação para tudo?
+
+## Relembrando o CMM
+
+- **Nível 3 – Defined**: processos documentados e padronizados.
+- **Nível 4 – Quantitatively Managed**: desempenho medido e controlado quantitativamente.
+
+Na nuvem: primeiro definimos padrões; depois medimos sua eficácia. Maturidade não depende de usar uma tecnologia específica.
+
+## Governança não é gerenciamento
+
+**Governança**:
+- Avalia as necessidades e os objetivos da organização.
+- Estabelece diretrizes, prioridades, políticas e limites de risco.
+- Define quem possui autoridade para tomar decisões.
+- Supervisiona os resultados e o cumprimento das diretrizes.
+
+**Gerenciamento**:
+- Planeja, implementa e opera os recursos e serviços.
+- Toma decisões dentro dos limites estabelecidos pela governança.
+- Monitora o desempenho e realiza ajustes operacionais.
+- Reporta resultados e propõe melhorias.
+
+**A governança estabelece as regras do jogo, define os resultados esperados e avalia se eles estão sendo atingidos. O gerenciamento joga o jogo, tomando decisões e utilizando os recursos disponíveis para atingir esses resultados.**
+
+## O que precisamos controlar?
+
+- **Segurança**: quem pode acessar e modificar recursos?
+  - Muito mais ponto de vulnerabilidade
+- **Custos**: quem consome, quanto gasta e por quê?
+  - Se não houver parâmetros bem definidos, o custo pode sair do controle
+- **Dados e conformidade**: onde estão e como são protegidos?
+  - LGPD e marco civil da internet
+- **Arquitetura**: quais serviços, regiões e padrões são permitidos?
+  - Arquitetura de solução: até onde pode abrir
+- **Operações**: como detectar e corrigir desvios (drift)?
+
+## Quem decide e quem executa?
+
+- **Negócio**: define prioridades e aceita riscos dentro de sua autoridade
+  - Linha de negócio, decisões voltadas ao core business da empresa, de onde ela tira dinheiro
+  - É ele quem vai lidar se houver problemas de segurança, compliance ou financeiros
+- **Segurança e compliance**: definem requisitos e verificam controles
+  - como garantir que não vai ter vazamento de dados
+- **Finanças**: acompanha orçamento e custos
+- **Plataforma e arquitetura**: implementam padrões e guardrails
+  - guardrails: limites de segurança, custos e arquitetura; mesmo que alguem cometa algum desvio, não vai conseguir ultrapassar esses limites
+- **Equipes de aplicação**: operam recursos e respondem por seu uso
+
+## Frameworks de apoio
+
+- **COBIT**: governança e gerenciamento de TI
+- **ITIL**: gerenciamento de serviços (bem importante)
+- **NIST CSF / RMF** (cybersecurity framework e risk management framework): segurança e gestão de risco
+- **ISO / IEC 27017 e 27018**: controles cloud e proteção de dados pessoais em nuvem publica, respectivamente
+  - familia ISO 27000, que trata de segurança da informação
+    - 27001: como implementar um sistema de gestão de segurança da informação (SGSI)
+    - 27005: analise de risco
+    - 27017: controles de segurança para serviços em nuvem
+    - 27018: proteção de dados pessoais em nuvem publica
+- **Cloud Adoption Framework (CAF)**: orientacao pratica para adoção e governança
+
+## Politicas, Processos e Guardrails
+
+- **Política**: bancos de produção Não podem ter acesso público
+- **Processo**: definir como provisionar, verificar e aprovar exceções
+- **Guardrail**: controle técnico que aplica ou verifica a política, como um firewall ou uma regra de IAM
+
+**Exemplo**: impedir a criação de um banco com endpoint público
+> Endpoint público: acessar o endpoint fora da rede privada, sem VPN ou proxy reverso
+> Não é interessante deixaar um banco com endpoint público, pois ele pode ser acessado de qualquer lugar, aumentando o risco de ataques e vazamento de dados. O ideal é que o banco seja acessado apenas por aplicações que estão dentro da rede privada, ou seja, que não tenham acesso público.
+> Para resolver isso utilizam políticas, processos e guardrails.
+
+**O objetivo é evitar o erro, não apenas documenta-lo.**
+
+## Previnir, detectar ou corrigir
+
+- **Preventivo**: bloquear a criação de um recurso fora do padrão
+- **Detectivo**: alertar quando um recurso viola uma política
+- **Corretivo**: remover uma regra indevida após validação
+- **Nem toda correção deve ser automática**: pode afetar a disponibilidade
+- **Exemplos**: Azure Policy, AWS Config, GCP Organization Policy, Terraform Sentinel, Open Policy Agent (OPA), Service Control Policies (SCPs)
+
+> Tentar fazer tudo.
+> A LGPD diz que se tem posse de dados pessoais, vc tem obrigacao legal (a nivel de processo legal) de proteger esses dados, mesmo que vc nao seja o dono deles. Se houver vazamento, a responsabilidade é sua.
+> Não diz que não pode ter vazamento, mas que se houver, vc é responsável. Você tem que, no mínimo, ter processos e controles para ao menos tentar evitar o vazamento. Se acontecer, você tem que ter processos e controles para mitigar o impacto e notificar os envolvidos.
+
+## Landing zones: liberdade com controle
+
+- Ambiente-base padronizado para receber aplicações e equipes.
+- Separa produção, desenvolvimento e serviços compartilhados.
+- Estabelece identidade, rede, logs, políticas e orçamento.
+- Permite provisionar contas ou assinaturas com padrões já aplicados.
+- Em multi-cloud, os objetivos são comuns; os mecanismos podem variar.
+
+## Governança como código
+
+- **IaC**: descreve a infraestrutura desejada em código versionado.
+- **Policy as Code**: descreve regras verificáveis automaticamente.
+- **Pipeline CI/CD**: verifica políticas antes de aplicar o Terraform.
+
+**Exemplo**: rejeitar uma regra de firewall que permite SSH de qualquer origem.
+
+Controles na plataforma continuam necessários para mudanças fora do pipeline.
+
+## Configuration drift: quando o real muda
+
+- Terraform define uma regra de firewall restrita à rede interna
+- Um administrador altera a regra diretamente no portal da cloud
+- A configuração real não está mais de acordo com a configuração desejada
+
+**Detectar**: comparar configuração real com a configuração desejada (ex: Terraform plan)
+**Corrigir**: restaurar o padrão ou aprovar e versionar a mudança
+
+> Security Health Checking: ferramenta que verifica se a configuração real está de acordo com a configuração desejada. Se houver divergência, é chamado de drift.
+
+## FinOps: quem paga pela nuvem?
+
+- **FinOps**: maximizar o valor agregado do consumo com responsabilidade compartilhada.
+- **Visibilidade**: tags de projeto, ambiente e responsável.
+- **Controle**: orçamentos, alertas e previsão de gastos.
+- **Otimização**: rightsizing, desligamento de ociosos e compromissos de uso.
+- A meta não é gastar o mínimo, mas gastar de forma eficiente.
+
+### FinOps na prática: VMs de laboratório
+
+- **Cenário**: 20 VMs a US$ 0,20 por hora, ligadas continuamente.
+- 24 h × 30 dias × 20 VMs: **US$ 2.880 por mês**.
+- 8 h × 22 dias úteis × 20 VMs: **US$ 704 por mês**.
+- Economia de computação: **US$ 2.176/mês (aprox. 76%)**.
+- Hipótese: cobrança por hora; discos e outros custos não incluídos.
+
+## Dados e conformidade
+
+- **Classificação**: quais dados são públicos, internos ou sensíveis?
+- **Ciclo de vida**: retenção, backup e descarte seguro.
+- **Residência**: onde os dados são armazenados e processados?
+- **Soberania**: quais jurisdições e leis incidem sobre os dados?
+- **LGPD e GDPR**: mapear fluxos, riscos, responsabilidades e evidências.
+
+## Responsabilidade compartilhada
+
+- **Provedor**: segurança da infraestrutura física e dos serviços sob sua gestão.
+- **Cliente**: dados, identidades, permissões e configurações sob seu controle.
+- **IaaS**: o cliente normalmente administra também o sistema operacional.
+- **PaaS / SaaS**: mais responsabilidades operacionais passam ao provedor.
+- Ter um provedor certificado não torna a aplicação automaticamente conforme.
+
+## Como saber se a governança funciona?
+
+- **Cobertura de tags**: recursos corretamente identificados / total.
+- **Conformidade**: recursos aderentes às políticas / avaliados.
+- **Tempo médio** para corrigir violações detectadas.
+- **Custo** por aplicação, transação ou unidade de negócio.
+- Definir responsável, meta e ação para cada indicador.
+
+## Quando a governança atrapalha?
+
+- Produção está indisponível e o pipeline bloqueia uma correção urgente.
+- Desabilitar todos os controles não é uma boa solução.
+- **Exceção**: autorização explícita, escopo e prazo limitados.
+- Registrar o risco, monitorar a mudança e revisar após o incidente.
+- Boa governança torna o caminho correto o mais fácil de seguir.
+
+## Revisão
+
+- Qual é a diferença entre governança e gerenciamento?
+- Como uma landing zone ajuda a reduzir riscos?
+- Qual é a diferença entre IaC e Policy as Code?
+- Um alerta de orçamento impede novos gastos?
+- Como tratar uma exceção de segurança em produção?
+
+## Estudo de caso – atividade complementar
+
+- Uma empresa possui três equipes e ambientes de dev e produção.
+- Há VMs ociosas, acessos excessivos e recursos sem tags.
+- Defina uma estrutura de contas, três políticas e seus guardrails.
+- Proponha dois indicadores e um processo de exceção.
+- Justifique como manter autonomia sem comprometer segurança e custos.
+
+
+# Seminários
+
+# Ansible
+
+Automatizando a configuração de várias máquinas com Vagrant + Ansible
+
+## Materiais
+
+- Slides: [Ansible.pdf](<./Ansible.pdf>)
+- Código da demo: [Ansible Demo.zip](<./Ansible Demo.zip>)
+
+## Problema
+
+Configurar várias máquinas manualmente é trabalhoso e propenso a erros. Precisamos de uma forma de automatizar esse processo.
+
+- Lento
+- Sujeito a erro
+- Sem registro, só na memória d ealguém
+- Não acompanha a cloud
+
+## Ansible: automação de TI open source
+
+Ansible é uma ferramenta de automação de TI que aplica configurações em várias máquinas a partir de arquivos YAML
+
+Caracetristicas:
+- agentless: conecta por ssh, ou seja, nao precisa de um agente instalado
+- push: o nó de controle envia as mudanças para os nós gerenciados, ao contrário do pull, onde os nós buscam as mudanças
+- declarativo: descreve o estado desejado, e o Ansible faz as mudanças necessárias para chegar nesse estado
+- idempotente: repetir a mesma operação não muda o resultado, ou seja, se a máquina já está no estado desejado, não faz nada
+
+Onde é usado: 
+- gerencia de configuracoes
+- provisionamento
+- deploy de aplicações
+- orquestração
+
+## Vagrant cria as máquinas, Ansible configura
+
+Vagrant cria a infraestrutura de vms a partir de um Vagrantfile, o ansible vai instalar e configurar o software nessas vms a partir de um playbook, garantindo um ambiente reproduzivel.
+
+## Um nó de controle, varias máquinas gerenciadas
+
+manager: 
+- tem o ansible e o python instalados
+- guarda inventario e playbooks
+- - inicia as conexoes no modelo push
+
+workers: nós gerenciados com ssh.
+
+> agentless: nada do ansible fica instalado nos nós gerenciados, apenas o ssh + python
+
+## O inventário diz quem são as máquinas
+
+O inventario é um arquivo que lista as máquinas gerenciadas, podendo ser estático ou dinâmico. O inventário pode ser um arquivo de texto simples, um script que gera a lista de máquinas, ou uma integração com uma ferramenta de gerenciamento de nuvem.
+
+- Grupos: [workers reune maquinas afins]
+- Variaveis
+
+hosts.ini
+[...]
+
+## Comando ad-hoc: uma linha, várias máquinas
+
+Quando quer executar um comando simples sem criar um playbook pode-se usar o comando ad-hoc, que é uma linha de comando que executa uma ação em várias máquinas.
+
+## O que acontece em cada execucao
+
+1 - le o inventario e descobre o nome das maquinas
+2 - conecta via ssh
+3 - copia o arquivo e manda para uma pasta temporaria
+4 - realiza a execucao
+5 - retorna o status da tarefa
+
+## O playbook descreve o que fazer em YAML
+
+[...]
+
+## Rodar duas vezes leva ao mesmo resultado
+
+Idempotencia: executar a mesma operação várias vezes produ o mesmo resultado que executá-la uma vez. Os módulos comparam o estado atual com o desejado e só mudam o que for diferente.
+
+[...]
+
+## Um playbook, a mesma configuração em todas as máquinas
+
+- Consistencia
+- Reutilizacao
+- Escala
+- IaC
+
+# Terraform
+
+## Materiais
+
+- Slides: [Terraform.pptx](<./Terraform.pptx>)
+
+## Minhas dúvidas
+- o q nao pode commitar do estado?
+- como lidar com kubernetes
+- como lidar com secrets
+- a vantagem do terraform é nao ser dependente do provider, mas tem como deixar generico? tipo, se mudar de provider, como fazer pra nao ter que mudar tudo?
+
+# Robot Framework
+
+## Materiais
+
+- Slides: [Robot Framework.pptx](<./Robot Framework.pptx>)
+- Vídeo da demo: [Robot Framework - Demo.mp4](<./Robot Framework - Demo.mp4>)
+
+# Jenkins
+
+## Materiais
+
+- Slides: [Jenkins.pptx](<./Jenkins.pptx>)
+- Vídeo da demo: [Jenkins.mp4](<./Jenkins.mp4>)
+
+# Prometheus
+
+## Materiais
+
+- Slides: [Prometheus.pdf](<./Prometheus.pdf>)
+
+# AWS Lambda
+
+## Materiais
+
+- Slides: [AWS Lambda.pptx](<./AWS Lambda.pptx>)
+- Vídeo da demo: [AWS Lambda Demo.mp4](<./AWS Lambda Demo.mp4>)
+
+# Azure Functions
+
+## Materiais
+
+- Slides: [Azure Functions.pptx](<./Azure Functions.pptx>)
+- Vídeo da demo: [Azure Functions - Demo.mp4](<./Azure Functions - Demo.mp4>)
+
+# Azure Key Vault
+
+## Materiais
+
+- Slides: [Azure keyvault.pdf](<./Azure keyvault.pdf>)
+
+# HashiCorp Vault
+
+## Materiais
+
+- Slides: [Hashicorp_Vault.pptx](<./Hashicorp_Vault.pptx>)
+- Vídeo da demo: [Hashicorp Vault - Demo.mp4](<./Hashicorp Vault - Demo.mp4>)
+
+# Resource Manager
+
+## Materiais
+
+- Slides: [Azzure Resource Manager.pptx](<./Azzure Resource Manager.pptx>)
+
+## O que é e pq gerenciar recursos é importantes
+
+Na definição do Nist
+
+# OpenStack
+
+## Materiais
+
+- Slides: [OpenStack.pptx](<./OpenStack.pptx>)
+
+# VMware NSX
+
+## Materiais
+
+- Slides: [VMware NSX.pdf](<./VMware NSX.pdf>)
+- Vídeo da demo: [VMware NSX Demo.mp4](<./VMware NSX Demo.mp4>)
+- Demo interativa: [VMware NSX Demo.html](<./VMware NSX Demo.html>)
+
+
+# Resumo para P2
+
+# Conteúdo da prova: aulas 14 a 22 + seminários
+
+Montado a partir das notas (`notes/aula-14` a `aula-22`) e dos PDFs em `materials/`, que completam os trechos `[...]` das notas. Também usa os 12 seminários em `notes/seminarios/Seminarios Cloud 2026/` (slides; os vídeos de demo não foram vistos).
+
+---
+
+## Aula 14: Armazenamento em nuvem
+*Não tem PDF dessa aula, então esta parte veio só das notas, que estão incompletas.*
+- **Três tipos de armazenamento:**
+  - **File:** organizado em pastas, compartilhado entre várias máquinas, acessado por NFS. Tem permissões e integração com AD.
+  - **Block:** o disco aparece como um *block device* e cada bloco é acessado direto pelo endereço. Tem alto I/O e serve para bancos de dados e SO. Criptografa em trânsito e em repouso.
+  - **Object:** cada objeto tem os dados, metadados e um ID único. Não tem hierarquia, é acessado por API REST/HTTP (ex.: S3) e escala até petabytes. A latência é maior que no block e não serve para alterar pedaços de um arquivo.
+- **Database storage:** SQL e NoSQL. Exemplo da aula: o SQLite não aceita acesso simultâneo.
+- **Comparação:** quando usar cada tipo, em desempenho e caso de uso.
+
+## Aula 15: Automação em nuvem
+- **Frentes de automação:** orquestração, configuração, provisionamento e testes automatizados.
+- **Orquestração:**
+  - Objetivos: coordenar recursos, automatizar em escala, monitorar e ajustar, abstrair a complexidade.
+  - Características: integração de ferramentas, escala dinâmica, automação de ponta a ponta, autocorreção.
+  - Exemplo: Kubernetes integrado com OpenDaylight (SDN, CNI, OVS/OVN) e com HAProxy como Ingress Controller.
+- **Ansible:**
+  - Usa playbooks em YAML, não precisa de agente (usa SSH), é modular e idempotente.
+  - Trabalha com **estado desejado**.
+  - Módulos principais: apt, yum, template (Jinja2), user, git, docker_container.
+- **Idempotência:**
+  - Exemplo do professor: a trava do carro.
+  - GET e PUT são idempotentes.
+  - Um `UPDATE ... SET nome='Maria'` também é idempotente.
+- **Terraform:**
+  - O que é IaC e suas vantagens: automação, repetibilidade, versionamento.
+  - Conceitos: HCL, *providers*, `terraform.tfstate` e módulos.
+  - Fluxo: `init → plan → apply → destroy`.
+  - Estado precisa ser bem cuidado: guardado remotamente (S3/Blob) e com bloqueio (*lock*).
+  - Modelo declarativo e idempotente.
+- **Ansible × Terraform:**
+  - Foco: configuração × provisionamento.
+  - Abordagem (segundo os slides): YAML imperativo × HCL declarativo.
+  - Ciclo de vida coberto por cada um.
+- **Benefícios:** menos erro manual, eficiência, escala e consistência.
+- **Desafios:** gerenciar o estado, custo e complexidade.
+- **Atividade da aula:** comparar Terraform × Vagrant.
+
+## Aula 16: Mecanismos especializados (a nota está quase vazia; o PDF é o mais longo de todos)
+- **Escala:**
+  - Termos: scale out/in (horizontal) e scale up/down (vertical).
+  - **Automated Scaling Listener:** fica perto do firewall e pode rejeitar requisições quando atinge o limite de instâncias.
+  - Tipos de elasticidade: reativa, preditiva e programada.
+  - Controles: mínimo e máximo de instâncias, **cooldown** e **histerese**.
+  - Métricas usadas: CPU/memória, requisições por segundo, tempo de resposta, filas.
+- **Load balancer:**
+  - Formas de implementação: gateway, L2 (troca o MAC, *direct routing*), L7 e DNS (GeoDNS).
+  - **L4 × L7**.
+  - **Reverse proxy × load balancer**.
+  - **TLS:** *termination*, *passthrough* e *re-encryption*.
+  - **Session affinity:** por cookie, IP ou ID de sessão. Desvantagem: a carga fica desigual.
+  - **Algoritmos:** Round-Robin, Weighted RR, Least Connections, Least Response Time, IP Hash.
+  - Exemplos: hardware (F5, Citrix), software (HAProxy, NGINX, Envoy, LVS/keepalived) e serviços cloud (ELB).
+  - Integração com auto scaling: health check antes de entrar no pool e *draining* das conexões antes de remover.
+- **SLA Monitor:**
+  - Monitoramento **sintético × RUM** (usuários reais).
+  - Funções: disponibilidade, reparo automático, relatórios.
+- **Health checkers:**
+  - Métodos: TCP, HTTP ou checagem profunda.
+  - Tipos: *listener*, integridade estática, integridade dinâmica, carga/performance.
+  - Parâmetros: intervalo, *timeout*, limiares. Parâmetros agressivos geram falsos positivos.
+  - Probes do Kubernetes: **liveness, readiness e startup**.
+  - Exemplos com keepalived: `TCP_CHECK` e `MISC_CHECK`.
+- **Pay-Per-Use Monitor:** diferença entre **metering** (medir o uso) e **billing** (cobrar).
+- **Audit Monitor:**
+  - Logs operacionais × logs de auditoria (quem fez, quando, em qual recurso).
+  - Cuidados com os logs: integridade e retenção.
+- **Failover:**
+  - Modos **Active-Active × Active-Passive**.
+  - **Failover × failback**.
+  - **RTO × RPO**.
+  - **Split-brain** e como evitar: **quorum**, **witness**, **fencing/STONITH**.
+
+## Aula 17: DevOps e CI/CD
+- **Etapas de um release:** ideia → requisitos → código → testes → empacotamento → deploy → operação e monitoramento.
+- **Desafios:**
+  - Comunicação entre Dev e Ops.
+  - Conflito de interesses entre os dois times.
+  - Segurança (CID).
+  - Testes.
+  - Atividades manuais.
+- **DevOps:** conceitos, ferramentas e boas práticas.
+- **Diferença entre os três termos (muito provável na prova):**
+  - **CI:** integra o código com frequência, com build e testes automáticos.
+  - **Continuous Delivery:** o código fica sempre pronto para publicar, mas a ida para produção pode depender de **aprovação manual**.
+  - **Continuous Deployment:** vai para produção automaticamente, sem aprovação manual.
+- **Azure DevOps:** versão Services (SaaS) × Server (on-prem). Componentes: Boards, Repos, Pipelines, Test Plans, Artifacts.
+- **Testes:**
+  - Tipos: unitário, integração e E2E.
+  - O que roda em cada branch: feature/PR, develop/main, produção.
+- **GitHub Actions:**
+  - Runners *GitHub-hosted × self-hosted*.
+  - Workflows em `.github/workflows`.
+  - Jobs com `needs:`.
+  - `services:` (ex.: Postgres) e docker-compose nos testes.
+  - Vantagens de usar containers: isolamento, reprodutibilidade, flexibilidade.
+
+## Aula 18/19: Waterfall e requisitos (`aula-18.md`)
+- **Waterfall × Ágil:** quando usar cada um.
+- **Análise de requisitos:** elicitação → análise e priorização → especificação → validação.
+- **Artefatos:** RF, RNF, caso de uso e critério de aceite (com exemplos de rollback de migração).
+- **Planejamento:**
+  - **WBS** mostra *o que* entregar.
+  - **Gantt** mostra o cronograma (não é exclusivo do Waterfall).
+  - **Caminho crítico**.
+
+## Aula 21: Segurança em nuvem
+- **Pilares:** confidencialidade, integridade e disponibilidade, mais **autenticidade e não repúdio**.
+  - Exemplo do professor: uma foto colada no RG torna o documento autêntico mas não íntegro.
+- **Segurança × disponibilidade** (exemplo: MFA).
+- **Datacenter × nuvem:** na nuvem, uma configuração errada feita por API se replica automaticamente.
+- **Workloads:**
+  - Hardening (inclui kernel monolítico × modular, comentado em aula), patches, privilégio mínimo, EDR.
+  - Zero-day, Zero-trust e SSO.
+  - Toda automação deve ter uma identidade própria, não a do usuário que a criou.
+- **Responsabilidade compartilhada** em IaaS, PaaS e SaaS.
+- **Isolamento:** hypervisor, containers (namespaces e cgroups, imagens, uso de privilégios) e multitenancy.
+- **Kubernetes gerenciado:** RBAC, service accounts, Pod Security (*Baseline/Restricted*), NetworkPolicies.
+- **SaaS:** um link público mal configurado pode vazar dados.
+- **Identidades e IAM:**
+  - Identidades de pessoas e de workloads.
+  - Preferir identidades gerenciadas e credenciais temporárias.
+  - **Least privilege**.
+- **Rede:** VPC/VNet, security groups, ACLs, evitar IP público.
+- **Dados:** TLS e criptografia em repouso, Key Vault.
+- **Plano de controle × plano de dados**.
+- **Riscos típicos:**
+  - Bucket público, regras de rede amplas demais, roles com permissão excessiva, IaC com erro.
+  - *Noisy neighbor*.
+  - **SSRF + metadata service** (proteção: IMDSv2).
+- **Controles:**
+  - CSPM.
+  - Tipos: preventivo, detectivo, corretivo.
+  - Monitoramento, contenção e recuperação (RPO/RTO).
+- **Estudo de caso do bucket público.**
+
+## Aula 22: Governança em nuvem
+- **Relação com o CMM:** níveis 3 e 4.
+- **Governança × gerenciamento:** a governança "define as regras do jogo" e o gerenciamento "joga o jogo".
+- **O que controlar:** segurança, custos, dados e compliance, arquitetura, operações.
+- **Papéis:** negócio, segurança/compliance, finanças, plataforma, times de aplicação.
+- **Frameworks:** COBIT, ITIL, NIST CSF/RMF, ISO 27001/27017/27018, CAF.
+- **Política → processo → guardrail.**
+  - Exemplo: impedir banco de dados com endpoint público.
+- **Tipos de controle:** preventivo, detectivo, corretivo. Nem toda correção deve ser automática.
+  - Ferramentas: Azure Policy, AWS Config, SCPs, OPA.
+- **Landing zones.**
+- **IaC × Policy as Code.**
+- **Configuration drift:** detectar com `terraform plan`.
+- **FinOps:**
+  - Tags, orçamentos e alertas, rightsizing.
+  - Exemplo de cálculo: 20 VMs custam US$ 2.880 ligadas direto e US$ 704 só em horário útil, economia de ~76%.
+- **Dados:** classificação, ciclo de vida, residência, soberania, LGPD/GDPR.
+- **Indicadores:** cobertura de tags, % de conformidade, tempo médio para correção, custo por unidade.
+- **Processo de exceção:** autorização explícita, escopo e prazo limitados, revisão depois.
+
+---
+
+## Seminários
+
+| Seminário | O que mais deve cair |
+|---|---|
+| **Ansible** | Agentless (SSH + Python), modelo push, nó de controle × nós gerenciados. Inventário (`hosts.ini`, grupos, grupo `all`). Comando ad-hoc (`-m`, `-a`, `-b`). Playbook (`hosts`, `become`, `tasks`). Status ok/changed/failed. Paralelismo de 5 forks. Vagrant cria as VMs e o Ansible configura. |
+| **Terraform** | Imperativo × declarativo. Resource e provider. **State**: código × state × infraestrutura real. Símbolos do plan (`+ ~ - -/+`). Grafo de dependências (`terraform graph`). Licença mudou para BSL e surgiu o OpenTofu. Comparação com Ansible, CloudFormation/Bicep e Pulumi. |
+| **AWS Lambda** | FaaS orientado a eventos. Handler(event, context). Ciclo INIT/INVOKE/SHUTDOWN e **cold start** (Provisioned Concurrency, SnapStart). Firecracker. Concorrência (1.000 por região, Reserved × Provisioned). Cobrança por requisição + GB-s. Limites: 15 min, 10 GB de memória. É stateless. Comparação com ECS e EC2. |
+| **Azure Functions** | Evento → **trigger** (exatamente 1 por função) → função → **binding** → serviço. Function App. Triggers HTTP (limite de 230 s), Timer (CRON), Blob e fila. Planos: Flex Consumption, Consumption (10 min), Premium, Dedicated. Quando usar Functions × container × VM. |
+| **Azure Key Vault** | O problema dos segredos no código: histórico do git, `.env`, *secret sprawl*. Secrets, keys e certificates. Managed identity + Entra ID. RBAC (Secrets User). Firewall e Private Endpoint. Soft delete, versionamento e um cofre por ambiente. |
+| **HashiCorp Vault** | Segredos estáticos (KV) × **dinâmicos**. Lease: renovação e revogação. Criptografia como serviço (Transit). **Seal/unseal com Shamir**. Barreira AES-256-GCM. "Tudo é path". Tokens service × batch. **Secret Zero** e AppRole (Role ID + Secret ID). Políticas em HCL com deny-by-default. Audit device. |
+| **Azure Resource Manager** | Escopos: management group → subscription → resource group → resource. **RBAC** (principal + role + scope, modelo aditivo), **Policy** (avalia o estado do recurso, não quem age, e seus *effects*), **Lock** (CanNotDelete/ReadOnly, só no plano de controle) e **Tag** (a única que **não é herdada**). Plano de controle × de dados. Bicep e templates ARM. What-if. Modo incremental × completo. Comparação com GCP, AWS e OCI. Resource manager de nuvem × gerenciador de cluster (YARN, Mesos, Borg, K8s). |
+| **Jenkins** | Controller × agents (SSH, JNLP, WebSocket). Agentes Docker e pods efêmeros no Kubernetes. Pipeline as code (Jenkinsfile). Pipeline declarativo × scriptado. Plugins. Polling × webhook. Desvantagens: *plugin hell*, consumo alto, interface datada. |
+| **Prometheus** | Modelo **pull** (scrape por HTTP) × push. Exporters (node_exporter na porta 9100, `/metrics`). Tipos de métrica: counter, gauge, histogram, summary. PromQL. Service discovery. Alertmanager e Grafana. Recording rules × alert rules. **Não serve para faturamento nem para logs.** |
+| **OpenStack** | Nuvem privada open source. Componentes: **Nova** (compute), **Neutron** (rede), **Keystone** (identidade), **Glance** (imagens), **Cinder** (block), **Swift** (objetos), **Horizon** (painel), **Placement**. Fluxo de criação de uma VM. OpenStack × AWS. Quando usar. |
+| **VMware NSX** | Virtualização de rede. Três planos: gerenciamento, controle e dados. **Overlay × underlay** (MTU ≥ 1600). **Geneve** (UDP 6081, VNI, TEP). Gateways **Tier-0** (norte-sul, BGP) × **Tier-1** (leste-oeste). **Microsegmentação com DFW** (zero trust, regras por tag). NSX VPC. *(O próprio grupo deixou um slide "Para a prova: seis ideias".)* |
+| **Robot Framework** | Testes *keyword-driven*. Arquivo `.robot` com seções Settings e Test Cases. Usa bibliotecas Python. Gera relatórios HTML/XML. Usado para testar IaC e em CI/CD. Vantagens: legibilidade. Desvantagens: lógica complexa fica verbosa, desempenho menor. |
+
+---
+
+## Onde focar
+
+- **Aula 16:** quase não está nas notas e é a que tem mais conteúdo no PDF.
+- **Aula 14:** não tem PDF. Se tiver os slides, vale conferir.
+- **Slides de "Revisão":** o professor colocou perguntas de revisão no fim das aulas 21 e 22, fortes candidatas a questão:
+  - O que muda na responsabilidade entre IaaS, PaaS e SaaS?
+  - Por que o isolamento é central na nuvem?
+  - Governança × gerenciamento.
+  - Para que serve uma landing zone?
+  - IaC × Policy as Code.
+  - Um alerta de orçamento impede novos gastos?
+  - Como tratar uma exceção de segurança em produção?
+- **Temas que se repetem entre aulas e seminários:** idempotência e estado declarativo (Ansible e Terraform), gestão de segredos (Key Vault e Vault), CI/CD (aula 17 e Jenkins) e governança (aula 22 e ARM).
+
+
