@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo Visual P2</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f6f3; --surface:#ffffff; --surface-2:#f0eee9; --border:#e2dfd8;
+  --text:#191919; --text-2:#5c5c5c; --text-3:#8a8a8a;
+  --accent:#257de0; --accent-soft:#e3eefb;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600;
+  --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; --c8:#ec4647;
+  --good:#0a7d24; --warn:#b26b00; --bad:#c62d2e;
+  --good-soft:#e5f4e8; --warn-soft:#fbf0dc; --bad-soft:#fbe6e6;
+  --code-bg:#f3f1ec;
+  --radius:12px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#121212; --surface:#1b1b1b; --surface-2:#242424; --border:#333;
+    --text:#efefef; --text-2:#b0b0b0; --text-3:#858585;
+    --accent:#338ced; --accent-soft:#1c2b3d;
+    --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05;
+    --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+    --good:#3cc35a; --warn:#e3a33a; --bad:#f07070;
+    --good-soft:#16291b; --warn-soft:#2e2414; --bad-soft:#331a1a;
+    --code-bg:#222;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#121212; --surface:#1b1b1b; --surface-2:#242424; --border:#333;
+  --text:#efefef; --text-2:#b0b0b0; --text-3:#858585;
+  --accent:#338ced; --accent-soft:#1c2b3d;
+  --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05;
+  --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+  --good:#3cc35a; --warn:#e3a33a; --bad:#f07070;
+  --good-soft:#16291b; --warn-soft:#2e2414; --bad-soft:#331a1a;
+  --code-bg:#222;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:.1em .35em;border-radius:5px}
+pre{font-family:var(--mono);font-size:.82rem;background:var(--code-bg);padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.5;margin:12px 0}
+pre code{background:none;padding:0}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px 28px 24px;border-right:1px solid var(--border)}
+nav.toc .brand{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+nav.toc .sub{color:var(--text-3);font-size:.8rem;margin-bottom:20px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li a{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--text-2);text-decoration:none;font-size:.9rem}
+nav.toc li a:hover,nav.toc li a.active{background:var(--surface-2);color:var(--text)}
+nav.toc .dot{width:8px;height:8px;border-radius:50%;flex:none}
+nav.toc .group{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin:16px 10px 6px}
+.theme-btn{margin-top:20px;font:inherit;font-size:.82rem;background:var(--surface);color:var(--text-2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer}
+main{padding:40px 48px 120px;min-width:0}
+.hero{margin-bottom:40px}
+.hero .eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:2.3rem;margin:6px 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--text-2);max-width:760px;margin:0}
+section.topic{margin:64px 0 0;scroll-margin-top:20px}
+.topic-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--border)}
+.topic-head .num{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--sc)}
+.topic-head h2{font-size:1.65rem;letter-spacing:-.01em}
+.topic-head .tag{color:var(--text-3);font-size:.85rem}
+h3{font-size:1.2rem;margin:34px 0 12px}
+h4{font-size:1rem;margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.lead{font-size:1.05rem;color:var(--text-2)}
+.grid{display:grid;gap:14px;margin:14px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.card h4{margin-top:0;display:flex;align-items:center;gap:8px}
+.card .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);font-weight:600}
+.card.accent{border-top:4px solid var(--sc,var(--accent))}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--text-2);margin:2px 4px 2px 0}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.exam{border-color:var(--c8);background:var(--bad-soft)}
+.callout.tip{border-color:var(--good);background:var(--good-soft)}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout b.t{display:block;margin-bottom:2px}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600;font-size:.82rem}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--text-3);font-size:.82rem;margin-top:8px}
+svg text{font-family:var(--sans);fill:var(--text)}
+svg .t2{fill:var(--text-2)} svg .t3{fill:var(--text-3)}
+svg .box{fill:var(--surface-2);stroke:var(--border);stroke-width:1.5}
+svg .ln{stroke:var(--text-3);stroke-width:2;fill:none}
+svg .lnd{stroke:var(--text-3);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:11px 0;font-weight:600;list-style:none}
+details summary::before{content:"▸";display:inline-block;width:18px;color:var(--text-3);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details > div{padding:0 0 12px 18px;color:var(--text-2)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0;counter-reset:s}
+.steps .s{flex:1 1 120px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative;font-size:.88rem}
+.steps .s b{display:block;font-size:.92rem}
+.steps .s::before{counter-increment:s;content:counter(s);position:absolute;top:-9px;left:10px;background:var(--sc,var(--accent));color:#fff;font-size:.7rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:14px 0}
+.vs .mid{align-self:center;font-weight:700;color:var(--text-3)}
+.sem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sem{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;border-top:4px solid var(--sc)}
+.sem h4{margin:0 0 4px;font-size:1.1rem}
+.sem .what{color:var(--text-2);font-size:.9rem;margin-bottom:8px}
+.sem ul{font-size:.9rem}
+.sem .key{margin-top:10px;font-size:.85rem;background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--text-2);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lc);margin-right:6px;vertical-align:-1px}
+.bar-tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:.8rem;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:10}
+.mark{background:linear-gradient(transparent 60%, color-mix(in srgb, var(--c4) 35%, transparent) 60%)}
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:18px 16px}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .group{width:100%;margin:8px 4px 2px}
+  main{padding:28px 16px 80px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 640px){
+  .g2,.g3,.g4,.sem-grid{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .vs .mid{justify-self:center}
+  .hero h1{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Sumário">
+  <div class="brand">Cloud Computing · P2</div>
+  <div class="sub">Aulas 14 a 22 + seminários</div>
+  <ol>
+    <li class="group">Aulas</li>
+    <li><a href="#armazenamento"><span class="dot" style="background:var(--c1)"></span>1. Armazenamento</a></li>
+    <li><a href="#automacao"><span class="dot" style="background:var(--c2)"></span>2. Automação</a></li>
+    <li><a href="#mecanismos"><span class="dot" style="background:var(--c3)"></span>3. Mecanismos especializados</a></li>
+    <li><a href="#devops"><span class="dot" style="background:var(--c4)"></span>4. DevOps e CI/CD</a></li>
+    <li><a href="#projetos"><span class="dot" style="background:var(--c5)"></span>5. Gerência de projetos</a></li>
+    <li><a href="#consultoria"><span class="dot" style="background:var(--c6)"></span>6. Técnicas de consultoria</a></li>
+    <li><a href="#seguranca"><span class="dot" style="background:var(--c7)"></span>7. Segurança</a></li>
+    <li><a href="#governanca"><span class="dot" style="background:var(--c8)"></span>8. Governança</a></li>
+    <li class="group">Seminários</li>
+    <li><a href="#seminarios"><span class="dot" style="background:var(--text-3)"></span>9. Os 12 seminários</a></li>
+    <li class="group">Fechamento</li>
+    <li><a href="#conexoes"><span class="dot" style="background:var(--text-3)"></span>10. Conexões entre temas</a></li>
+    <li><a href="#revisao"><span class="dot" style="background:var(--text-3)"></span>11. Perguntas de revisão</a></li>
+  </ol>
+  <button class="theme-btn" id="themeBtn" type="button">Alternar tema</button>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Resumo de estudo</div>
+  <h1>Computação em Nuvem: conteúdo da P2</h1>
+  <p>Este resumo junta as aulas 14 a 22 e os 12 seminários. A ordem vai da base (onde os dados ficam) até as regras (segurança e governança). Os quadros vermelhos <b>"Cai na prova"</b> marcam o que o professor destacou ou o que aparece em mais de uma aula.</p>
+</header>
+
+<figure>
+<svg viewBox="0 0 960 250" role="img" aria-label="Mapa de como os temas da P2 se conectam">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <text x="20" y="22" class="t3" font-size="12" font-weight="600">INFRAESTRUTURA</text>
+  <text x="350" y="22" class="t3" font-size="12" font-weight="600">ENTREGA</text>
+  <text x="640" y="22" class="t3" font-size="12" font-weight="600">CONTROLE</text>
+  <g font-size="14" font-weight="600">
+    <rect x="20" y="36" width="140" height="48" rx="10" fill="var(--c1)"/><text x="90" y="65" text-anchor="middle" style="fill:#fff">Armazenamento</text>
+    <rect x="180" y="36" width="140" height="48" rx="10" fill="var(--c2)"/><text x="250" y="65" text-anchor="middle" style="fill:#fff">Automação</text>
+    <rect x="20" y="110" width="300" height="48" rx="10" fill="var(--c3)"/><text x="170" y="139" text-anchor="middle" style="fill:#fff">Mecanismos (escala, LB, failover…)</text>
+    <rect x="350" y="36" width="250" height="48" rx="10" fill="var(--c4)"/><text x="475" y="65" text-anchor="middle" style="fill:#fff">DevOps e CI/CD</text>
+    <rect x="350" y="110" width="120" height="48" rx="10" fill="var(--c5)"/><text x="410" y="139" text-anchor="middle" style="fill:#fff">Projetos</text>
+    <rect x="480" y="110" width="120" height="48" rx="10" fill="var(--c6)"/><text x="540" y="139" text-anchor="middle" style="fill:#fff">Consultoria</text>
+    <rect x="640" y="36" width="300" height="48" rx="10" fill="var(--c7)"/><text x="790" y="65" text-anchor="middle" style="fill:#fff">Segurança</text>
+    <rect x="640" y="110" width="300" height="48" rx="10" fill="var(--c8)"/><text x="790" y="139" text-anchor="middle" style="fill:#fff">Governança</text>
+  </g>
+  <path class="ln" d="M322 84 L348 110" marker-end="url(#ar)"/>
+  <path class="ln" d="M602 60 L636 60" marker-end="url(#ar)"/>
+  <path class="ln" d="M790 86 L790 106" marker-end="url(#ar)"/>
+  <g font-size="12">
+    <rect x="20" y="188" width="920" height="46" rx="10" class="box"/>
+    <text x="36" y="207" class="t2" font-weight="600">Seminários (aplicam os temas acima):</text>
+    <text x="36" y="225" class="t2">Ansible · Terraform · Robot · Jenkins · Prometheus · Lambda · Azure Functions · Key Vault · Vault · ARM · OpenStack · NSX</text>
+  </g>
+</svg>
+<figcaption>Leia da esquerda para a direita: primeiro onde as coisas ficam, depois como chegam ao usuário, por fim quem pode fazer o quê.</figcaption>
+</figure>
+
+<!-- ============ 1 ARMAZENAMENTO ============ -->
+<section class="topic" id="armazenamento" style="--sc:var(--c1)">
+<div class="topic-head"><div class="num">1</div><div><h2>Armazenamento de dados</h2><div class="tag">Aula 14</div></div></div>
+
+<p class="lead">Armazenamento em nuvem é capacidade de guardar dados <b>sob demanda, pela internet</b>, gerenciada pelo provedor. A escolha depende de <b>desempenho, escala, custo, segurança e tipo de dado</b>.</p>
+
+<h3>Os três tipos principais</h3>
+<figure>
+<svg viewBox="0 0 960 230" role="img" aria-label="Comparação visual entre file, block e object storage">
+  <!-- File -->
+  <g>
+    <text x="160" y="24" text-anchor="middle" font-weight="700" font-size="16">File</text>
+    <text x="160" y="42" text-anchor="middle" class="t3" font-size="12">hierarquia de pastas</text>
+    <rect x="110" y="58" width="100" height="26" rx="5" fill="var(--c1)" opacity=".9"/><text x="160" y="76" text-anchor="middle" font-size="12" style="fill:#fff">/home</text>
+    <path class="ln" d="M160 84 V100 M100 100 H220 M100 100 V112 M220 100 V112"/>
+    <rect x="60" y="112" width="80" height="24" rx="5" class="box"/><text x="100" y="129" text-anchor="middle" font-size="12">/ana</text>
+    <rect x="180" y="112" width="80" height="24" rx="5" class="box"/><text x="220" y="129" text-anchor="middle" font-size="12">/bruno</text>
+    <path class="ln" d="M100 136 V150"/>
+    <rect x="60" y="150" width="80" height="22" rx="5" class="box"/><text x="100" y="165" text-anchor="middle" font-size="11">notas.txt</text>
+    <text x="160" y="200" text-anchor="middle" class="t2" font-size="12">NFS / SMB · várias máquinas</text>
+    <text x="160" y="216" text-anchor="middle" class="t2" font-size="12">acessam ao mesmo tempo</text>
+  </g>
+  <!-- Block -->
+  <g>
+    <text x="480" y="24" text-anchor="middle" font-weight="700" font-size="16">Block</text>
+    <text x="480" y="42" text-anchor="middle" class="t3" font-size="12">blocos com endereço</text>
+    <g font-size="10">
+      <rect x="396" y="58" width="38" height="28" rx="4" class="box"/><text x="415" y="76" text-anchor="middle">0x0</text>
+      <rect x="438" y="58" width="38" height="28" rx="4" fill="var(--c1)"/><text x="457" y="76" text-anchor="middle" style="fill:#fff">0x1</text>
+      <rect x="480" y="58" width="38" height="28" rx="4" class="box"/><text x="499" y="76" text-anchor="middle">0x2</text>
+      <rect x="522" y="58" width="38" height="28" rx="4" class="box"/><text x="541" y="76" text-anchor="middle">0x3</text>
+      <rect x="396" y="90" width="38" height="28" rx="4" class="box"/><text x="415" y="108" text-anchor="middle">0x4</text>
+      <rect x="438" y="90" width="38" height="28" rx="4" class="box"/><text x="457" y="108" text-anchor="middle">0x5</text>
+      <rect x="480" y="90" width="38" height="28" rx="4" fill="var(--c1)"/><text x="499" y="108" text-anchor="middle" style="fill:#fff">0x6</text>
+      <rect x="522" y="90" width="38" height="28" rx="4" class="box"/><text x="541" y="108" text-anchor="middle">0x7</text>
+    </g>
+    <text x="480" y="146" text-anchor="middle" class="t2" font-size="12">o SO vê um "disco" (block device)</text>
+    <text x="480" y="164" text-anchor="middle" class="t2" font-size="12">e acessa o bloco direto pelo endereço</text>
+    <text x="480" y="200" text-anchor="middle" class="t2" font-size="12">iSCSI / Fibre Channel · baixa latência</text>
+    <text x="480" y="216" text-anchor="middle" class="t2" font-size="12">alto IOPS · banco de dados e disco de VM</text>
+  </g>
+  <!-- Object -->
+  <g>
+    <text x="800" y="24" text-anchor="middle" font-weight="700" font-size="16">Object</text>
+    <text x="800" y="42" text-anchor="middle" class="t3" font-size="12">sem hierarquia ("balde")</text>
+    <path d="M710 60 L890 60 L872 170 L728 170 Z" class="box"/>
+    <g font-size="10">
+      <rect x="734" y="72" width="112" height="40" rx="6" fill="var(--c1)"/>
+      <text x="790" y="88" text-anchor="middle" style="fill:#fff">dados (video.mp4)</text>
+      <text x="790" y="104" text-anchor="middle" style="fill:#fff">+ metadados + ID</text>
+      <circle cx="760" cy="138" r="13" fill="var(--surface)" stroke="var(--border)"/>
+      <circle cx="800" cy="146" r="13" fill="var(--surface)" stroke="var(--border)"/>
+      <circle cx="840" cy="134" r="13" fill="var(--surface)" stroke="var(--border)"/>
+    </g>
+    <text x="800" y="200" text-anchor="middle" class="t2" font-size="12">API REST / HTTP (ex.: S3)</text>
+    <text x="800" y="216" text-anchor="middle" class="t2" font-size="12">escala até petabytes · objeto inteiro</text>
+  </g>
+</svg>
+</figure>
+
+<div class="grid g3">
+  <div class="card accent"><div class="k">File storage</div>
+    <ul>
+      <li>Arquivos em <b>pastas</b> (hierarquia nativa).</li>
+      <li>Acesso por <b>NFS ou SMB</b>.</li>
+      <li>Ponto forte: <b>acesso compartilhado</b>, com vários clientes ao mesmo tempo.</li>
+      <li>Permissões e integração com <b>Active Directory</b>.</li>
+      <li>Mais overhead que block. O desempenho depende de rede e protocolo.</li>
+      <li>Exemplo da aula: um <code>/home</code> exportado na rede. O usuário vê os mesmos arquivos em qualquer máquina.</li>
+    </ul>
+  </div>
+  <div class="card accent"><div class="k">Block storage</div>
+    <ul>
+      <li>Aparece para o SO como um <b>disco</b>. Dá para formatar e criar um filesystem nele.</li>
+      <li>Acesso direto pelo <b>endereço do bloco</b>, sem buscar índice.</li>
+      <li><b>Baixa latência e alto IOPS</b> em acesso aleatório.</li>
+      <li>Uso: <b>bancos de dados</b>, <b>discos de VM</b>, sistemas de missão crítica.</li>
+      <li>Criptografia em trânsito e em repouso.</li>
+    </ul>
+  </div>
+  <div class="card accent"><div class="k">Object storage</div>
+    <ul>
+      <li>Objeto = <b>dados + metadados + ID único</b>.</li>
+      <li>Acesso por <b>API REST/HTTP</b> (Amazon S3).</li>
+      <li>Para dados <b>não estruturados</b>: fotos, vídeos, backups, logs (ex.: YouTube).</li>
+      <li>Alto throughput, mas <b>latência maior</b> que block.</li>
+      <li><b>Não serve</b> para alterar pedaços pequenos de um arquivo.</li>
+      <li>Controle de acesso granular e versionamento.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout"><b class="t">Database storage (especialidade do block)</b>
+<b>SQL</b>: modelo relacional, consultas estruturadas, transações complexas. <b>NoSQL</b>: documento, chave-valor, colunar ou grafo, comum em sistemas distribuídos que precisam escalar muito. Observação da aula: o <b>SQLite é um arquivo</b> e não aceita acesso simultâneo. Para usar em várias threads, a sincronização tem que ser feita no código para evitar condição de corrida.</div>
+
+<h3>Tabela comparativa</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>Object</th><th>Block</th><th>File</th></tr>
+<tr><td>Organização</td><td>Objetos (dados + metadados + ID), sem hierarquia</td><td>Blocos endereçados</td><td>Hierarquia de pastas</td></tr>
+<tr><td>Acesso</td><td>API REST/HTTP (S3)</td><td>iSCSI, Fibre Channel (como disco local)</td><td>NFS, SMB</td></tr>
+<tr><td>Desempenho</td><td>Alto throughput, latência maior</td><td>Menor latência, alto IOPS</td><td>Depende de rede e protocolo, mais overhead</td></tr>
+<tr><td>Uso típico</td><td>Backup, mídia, arquivamento, logs</td><td>Banco de dados, disco de VM</td><td>Compartilhamento entre vários clientes</td></tr>
+<tr><td>Custo</td><td>Barato por GB, mas requests e transferência pesam</td><td>Capacidade + IOPS + throughput provisionados</td><td>Capacidade + performance + tier</td></tr>
+</table></div>
+
+<h3>Como escolher</h3>
+<figure>
+<svg viewBox="0 0 960 200" role="img" aria-label="Árvore de decisão para escolher o tipo de armazenamento">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="70" width="200" height="56" rx="10" class="box"/>
+    <text x="120" y="94" text-anchor="middle" font-weight="600">Precisa de baixa latência</text>
+    <text x="120" y="112" text-anchor="middle" font-weight="600">e escrita aleatória?</text>
+    <path class="ln" d="M220 90 L300 40" marker-end="url(#ar2)"/><text x="250" y="52" class="t3" font-size="12">sim</text>
+    <path class="ln" d="M220 106 L300 150" marker-end="url(#ar2)"/><text x="250" y="146" class="t3" font-size="12">não</text>
+    <rect x="304" y="16" width="190" height="48" rx="10" fill="var(--c1)"/><text x="399" y="45" text-anchor="middle" font-weight="700" style="fill:#fff">BLOCK</text>
+    <rect x="304" y="124" width="210" height="56" rx="10" class="box"/>
+    <text x="409" y="148" text-anchor="middle" font-weight="600">Vários clientes precisam</text>
+    <text x="409" y="166" text-anchor="middle" font-weight="600">de pastas compartilhadas?</text>
+    <path class="ln" d="M514 140 L600 100" marker-end="url(#ar2)"/><text x="546" y="110" class="t3" font-size="12">sim</text>
+    <path class="ln" d="M514 166 L600 176" marker-end="url(#ar2)"/><text x="546" y="186" class="t3" font-size="12">não</text>
+    <rect x="604" y="72" width="150" height="48" rx="10" fill="var(--c1)" opacity=".85"/><text x="679" y="101" text-anchor="middle" font-weight="700" style="fill:#fff">FILE</text>
+    <rect x="604" y="150" width="336" height="48" rx="10" fill="var(--c1)" opacity=".7"/><text x="772" y="172" text-anchor="middle" font-weight="700" style="fill:#fff">OBJECT</text><text x="772" y="189" text-anchor="middle" font-size="11" style="fill:#fff">muito volume, dado não estruturado, objeto inteiro</text>
+  </g>
+</svg>
+<figcaption>Fatores da aula: natureza do dado, frequência de acesso, escala e sensibilidade à latência.</figcaption>
+</figure>
+
+<div class="grid g2">
+  <div class="card"><h4>Segurança</h4><ul><li>Criptografia em repouso e em trânsito (ver se o provedor oferece nativa).</li><li>Acesso por identidade, com controle granular de leitura e escrita.</li><li>Conformidade: LGPD, GDPR.</li></ul></div>
+  <div class="card"><h4>Custos</h4><ul><li>Pesam: capacidade, nº de transações, replicação, segurança extra.</li><li>Object é barato por GB, mas <b>requests e saída de dados</b> encarecem.</li></ul></div>
+</div>
+
+<details><summary>Atividade da aula: respostas sugeridas</summary><div>
+<p><b>Disco persistente de VM:</b> block storage (EBS, Azure Managed Disk, Persistent Disk).</p>
+<p><b>Containers:</b> block (volume com um único escritor, ex.: banco), file (volume compartilhado, ReadWriteMany via NFS) ou object (a aplicação acessa via API). A escolha depende de quantos leem e escrevem ao mesmo tempo, da latência que a aplicação tolera e do padrão de acesso.</p>
+<p><b>Google Drive:</b> para o usuário, parece <b>file storage</b> (pastas e arquivos). Mas o modelo de acesso <b>não revela</b> como o provedor guarda os dados por dentro. Provavelmente é object storage distribuído por trás da interface.</p>
+</div></details>
+</section>
+
+<!-- ============ 2 AUTOMAÇÃO ============ -->
+<section class="topic" id="automacao" style="--sc:var(--c2)">
+<div class="topic-head"><div class="num">2</div><div><h2>Automação em nuvem</h2><div class="tag">Aula 15 · base para os seminários de Ansible, Terraform e Robot</div></div></div>
+
+<p class="lead">Ambientes de nuvem são grandes e mudam o tempo todo, então fazer tudo à mão não escala. Automação reduz erro humano, mas exige cuidado: um erro automatizado <b>quebra produção em escala</b>.</p>
+
+<h3>As frentes da automação</h3>
+<div class="grid g4">
+  <div class="card accent"><div class="k">Orquestração</div><p>Coordena recursos dinamicamente. Você declara o ambiente desejado e o sistema cria e mantém. Ex.: <b>Kubernetes</b>.</p></div>
+  <div class="card accent"><div class="k">Configuração</div><p>Com o ambiente já rodando, garante que todas as máquinas fiquem "no mesmo nível". Ex.: <b>Ansible</b>.</p></div>
+  <div class="card accent"><div class="k">Provisionamento</div><p>Com o hardware pronto, cria a infraestrutura virtual (VMs, redes, discos). Ex.: <b>Terraform</b>.</p></div>
+  <div class="card accent"><div class="k">Testes automatizados</div><p>Valida que tudo funciona depois de cada mudança. Ex.: <b>Robot Framework</b>.</p></div>
+</div>
+
+<h3>Orquestração</h3>
+<div class="grid g2">
+  <div class="card"><h4>Objetivos</h4><ul>
+    <li><b>Coordenar recursos</b> distribuídos.</li>
+    <li><b>Automatizar em escala</b>, com menos intervenção manual.</li>
+    <li><b>Monitorar e ajustar</b> automaticamente.</li>
+    <li><b>Abstrair a complexidade</b>, como no SDN, em que ninguém configura switch por switch.</li></ul></div>
+  <div class="card"><h4>Características</h4><ul>
+    <li>Integra várias ferramentas (rede, storage, VMs, containers).</li>
+    <li>Escala dinâmica.</li>
+    <li>Automação de ponta a ponta.</li>
+    <li><b>Autocorreção</b>: reage a falhas.</li></ul></div>
+</div>
+<div class="callout warn"><b class="t">Lado ruim da abstração</b>A pergunta deixa de ser "se vai dar problema" e passa a ser "quando". Quem opera precisa saber depurar, e a abstração gera <b>dependência do fornecedor</b>.</div>
+<p><b>Exemplos de integração com Kubernetes:</b> com o <b>OpenDaylight</b> (SDN), um plugin CNI (OVS/OVN) liga os pods à rede e o controlador aplica políticas, como isolar namespaces. Com o <b>HAProxy</b> como <b>Ingress Controller</b>, o tráfego HTTP/HTTPS é roteado por URL ou host conforme as regras do Ingress.</p>
+
+<h3>Idempotência: o conceito central</h3>
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 190" role="img" aria-label="Exemplo da trava do carro para idempotência">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <rect x="20" y="60" width="140" height="60" rx="12" class="box"/><text x="90" y="88" text-anchor="middle" font-weight="700">Destrancado</text><text x="90" y="106" text-anchor="middle" class="t3" font-size="12">estado inicial</text>
+  <rect x="280" y="60" width="140" height="60" rx="12" fill="var(--c2)"/><text x="350" y="95" text-anchor="middle" font-weight="700" style="fill:#fff">Trancado</text>
+  <path class="ln" d="M160 90 L276 90" marker-end="url(#ar3)"/><text x="218" y="80" text-anchor="middle" font-size="12" class="t2">🔒 apertar</text>
+  <path class="ln" d="M330 60 C 310 10, 390 10, 370 58" marker-end="url(#ar3)"/>
+  <text x="350" y="22" text-anchor="middle" font-size="12" class="t2">🔒 apertar de novo</text>
+  <text x="220" y="160" text-anchor="middle" font-size="13" class="t2">Apertar 1 ou 10 vezes dá no mesmo estado.</text>
+</svg>
+</figure>
+<div class="card">
+<p><b>Definição:</b> executar a mesma operação várias vezes produz <b>o mesmo resultado</b> que executar uma vez.</p>
+<ul>
+  <li>HTTP <b>GET</b> e <b>PUT</b> são idempotentes. POST não é: cada chamada cria um recurso.</li>
+  <li><code>UPDATE usuarios SET nome='Maria' WHERE id=1</code> é idempotente. Já <code>SET saldo = saldo + 10</code> não é.</li>
+  <li>No Ansible: se o pacote já está instalado, ele não instala de novo.</li>
+</ul>
+<p><b>Estado desejado:</b> você diz <b>o que</b> quer no final, não <b>como</b> chegar lá. A ferramenta compara com o estado atual e muda só a diferença.</p>
+</div>
+</div>
+
+<h3>Ansible: configuração</h3>
+<div class="grid g2">
+<div class="card">
+<ul>
+  <li><b>Playbooks em YAML</b>, fáceis de ler.</li>
+  <li><b>Agentless</b>: usa SSH, sem instalar nada nos nós. A mesma abstração serve para Linux e Windows.</li>
+  <li><b>Modular</b>: módulos para nuvem, containers, bancos.</li>
+  <li><b>Idempotente</b>.</li>
+  <li>Especializado em configuração. Até provisiona, mas não foi feito para isso.</li>
+</ul>
+<p><b>Módulos comuns:</b> <span class="pill">apt</span><span class="pill">yum</span><span class="pill">template (Jinja2)</span><span class="pill">user</span><span class="pill">git</span><span class="pill">docker_container</span><span class="pill">service</span><span class="pill">copy</span></p>
+</div>
+<pre><code>- name: Configurar servidores web
+  hosts: workers        # grupo do inventário
+  become: true          # vira root (sudo)
+  tasks:
+    - name: Instalar Apache
+      apt:
+        name: apache2
+        state: present  # estado desejado
+    - name: Iniciar Apache
+      service:
+        name: apache2
+        state: started
+        enabled: true</code></pre>
+</div>
+
+<h3>Terraform: provisionamento (IaC)</h3>
+<p><b>Infraestrutura como Código (IaC)</b>: gerenciar infraestrutura com código declarativo em vez de cliques no console. Vantagens: <b>automação, repetibilidade, versionamento</b>. O Terraform é da HashiCorp (a mesma do Vagrant), usa <b>HCL</b> e é <b>multi-cloud</b>. O mesmo arquivo não roda igual em todas as nuvens, mas adaptar é bem mais simples que recriar tudo.</p>
+
+<figure>
+<svg viewBox="0 0 960 120" role="img" aria-label="Fluxo do Terraform: escrever, init, plan, apply, destroy">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <g font-size="13">
+    <rect x="10" y="22" width="160" height="56" rx="10" class="box"/><text x="90" y="46" text-anchor="middle" font-weight="700">escrever .tf</text><text x="90" y="64" text-anchor="middle" class="t3" font-size="11">HCL</text>
+    <rect x="200" y="22" width="160" height="56" rx="10" fill="var(--c2)"/><text x="280" y="46" text-anchor="middle" font-weight="700" style="fill:#fff">init</text><text x="280" y="64" text-anchor="middle" font-size="11" style="fill:#fff">baixa os providers</text>
+    <rect x="390" y="22" width="160" height="56" rx="10" fill="var(--c2)"/><text x="470" y="46" text-anchor="middle" font-weight="700" style="fill:#fff">plan</text><text x="470" y="64" text-anchor="middle" font-size="11" style="fill:#fff">mostra, sem mudar</text>
+    <rect x="580" y="22" width="160" height="56" rx="10" fill="var(--c2)"/><text x="660" y="46" text-anchor="middle" font-weight="700" style="fill:#fff">apply</text><text x="660" y="64" text-anchor="middle" font-size="11" style="fill:#fff">aplica (pede "yes")</text>
+    <rect x="770" y="22" width="170" height="56" rx="10" class="box"/><text x="855" y="46" text-anchor="middle" font-weight="700">destroy</text><text x="855" y="64" text-anchor="middle" class="t3" font-size="11">remove tudo</text>
+    <path class="ln" d="M170 50 H196" marker-end="url(#ar4)"/><path class="ln" d="M360 50 H386" marker-end="url(#ar4)"/><path class="ln" d="M550 50 H576" marker-end="url(#ar4)"/><path class="lnd" d="M740 50 H766" marker-end="url(#ar4)"/>
+    <text x="470" y="104" text-anchor="middle" class="t2" font-size="12">Símbolos do plan:  + criar   ~ alterar   − destruir   −/+ destruir e recriar</text>
+  </g>
+</svg>
+</figure>
+
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Código, state e infraestrutura real no Terraform">
+  <g font-size="13">
+    <rect x="20" y="20" width="120" height="64" rx="10" class="box"/><text x="80" y="46" text-anchor="middle" font-weight="700">Código .tf</text><text x="80" y="66" text-anchor="middle" class="t3" font-size="11">o que você quer</text>
+    <rect x="160" y="20" width="120" height="64" rx="10" fill="var(--c2)"/><text x="220" y="46" text-anchor="middle" font-weight="700" style="fill:#fff">State</text><text x="220" y="66" text-anchor="middle" font-size="11" style="fill:#fff">o que ele lembra</text>
+    <rect x="300" y="20" width="120" height="64" rx="10" class="box"/><text x="360" y="46" text-anchor="middle" font-weight="700">Infra real</text><text x="360" y="66" text-anchor="middle" class="t3" font-size="11">o que existe</text>
+    <path class="ln" d="M80 84 V120 H360 V84"/><path class="ln" d="M220 84 V120"/>
+    <rect x="130" y="130" width="180" height="40" rx="10" class="box"/><text x="220" y="155" text-anchor="middle" font-weight="600">terraform plan compara</text>
+    <text x="220" y="196" text-anchor="middle" class="t2" font-size="12">apply muda só a diferença → idempotente</text>
+  </g>
+</svg>
+</figure>
+<div class="card">
+<h4>Conceitos</h4>
+<ul>
+  <li><b>Provider</b>: plugin que traduz HCL para a API de cada nuvem, como um "adaptador de tomada".</li>
+  <li><b>Resource</b>: uma peça da infraestrutura (tipo + nome).</li>
+  <li><b>State (<code>terraform.tfstate</code>)</b>: a memória do Terraform. Em equipe, fica em <b>armazenamento remoto</b> (S3, Azure Blob) com <b>lock</b> para evitar edição simultânea.</li>
+  <li><b>Módulos</b>: blocos reutilizáveis.</li>
+  <li>Exemplo da aula: VPC + sub-rede + security group + EC2 + volume EBS anexado.</li>
+</ul>
+</div>
+</div>
+
+<h3>Ansible × Terraform</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>Ansible</th><th>Terraform</th></tr>
+<tr><td>Foco</td><td>Configuração e gerenciamento de servidores</td><td>Provisionamento de infraestrutura (IaC)</td></tr>
+<tr><td>Linguagem</td><td>YAML</td><td>HCL</td></tr>
+<tr><td>Abordagem</td><td>Imperativa, segundo o slide da aula (tarefas em ordem). O seminário chama de declarativo por usar estado desejado.</td><td>Declarativa</td></tr>
+<tr><td>Estado</td><td>Não guarda state: verifica a máquina na hora</td><td>Guarda o state em arquivo</td></tr>
+<tr><td>Ciclo de vida</td><td>Pós-provisionamento</td><td>Ciclo inteiro do recurso (criar → destruir)</td></tr>
+</table></div>
+<div class="callout tip"><b class="t">Na prática, andam juntos</b>O Terraform cria o servidor e o Ansible configura o que roda dentro dele. No laboratório, o Vagrant fez o papel do Terraform (criar VMs).</div>
+
+<div class="grid g2">
+  <div class="card"><h4>Benefícios</h4><ul><li>Menos erro manual</li><li>Eficiência operacional</li><li>Escala</li><li>Consistência entre ambientes</li></ul></div>
+  <div class="card"><h4>Desafios</h4><ul><li>Gerenciar o estado entre equipes</li><li>Custo, que cresce rápido</li><li>Complexidade da orquestração em infra grande</li></ul></div>
+</div>
+</section>
+
+<!-- ============ 3 MECANISMOS ============ -->
+<section class="topic" id="mecanismos" style="--sc:var(--c3)">
+<div class="topic-head"><div class="num">3</div><div><h2>Mecanismos especializados</h2><div class="tag">Aula 16 · a aula com mais conteúdo</div></div></div>
+
+<p class="lead">São peças que dão <b>alta disponibilidade, desempenho e resposta rápida</b> à demanda: escalar, distribuir carga, vigiar SLA, checar saúde, medir uso, auditar e trocar para o reserva quando algo cai.</p>
+
+<div class="grid g4">
+  <div class="card"><b>Automated Scaling Listener</b><br><span class="t3" style="color:var(--text-3);font-size:.85rem">escala sozinho</span></div>
+  <div class="card"><b>Load Balancer</b><br><span style="color:var(--text-3);font-size:.85rem">distribui carga</span></div>
+  <div class="card"><b>SLA Monitor + Health Checker</b><br><span style="color:var(--text-3);font-size:.85rem">vigia e testa</span></div>
+  <div class="card"><b>Pay-per-use · Audit · Failover</b><br><span style="color:var(--text-3);font-size:.85rem">cobra, registra, recupera</span></div>
+</div>
+
+<h3>Escalabilidade</h3>
+<figure>
+<svg viewBox="0 0 960 170" role="img" aria-label="Escala horizontal versus vertical">
+  <text x="230" y="22" text-anchor="middle" font-weight="700">Horizontal: scale out / in</text>
+  <g>
+    <rect x="80" y="50" width="56" height="70" rx="8" fill="var(--c3)"/>
+    <rect x="150" y="50" width="56" height="70" rx="8" fill="var(--c3)"/>
+    <rect x="220" y="50" width="56" height="70" rx="8" fill="var(--c3)" opacity=".55"/>
+    <rect x="290" y="50" width="56" height="70" rx="8" fill="none" stroke="var(--c3)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="318" y="92" text-anchor="middle" font-size="22" class="t3">+</text>
+    <text x="230" y="150" text-anchor="middle" class="t2" font-size="12">mais instâncias (out) ou menos (in)</text>
+  </g>
+  <line x1="480" y1="30" x2="480" y2="150" stroke="var(--border)"/>
+  <text x="720" y="22" text-anchor="middle" font-weight="700">Vertical: scale up / down</text>
+  <g>
+    <rect x="610" y="90" width="60" height="30" rx="8" fill="var(--c3)" opacity=".55"/>
+    <text x="640" y="110" text-anchor="middle" font-size="11" style="fill:#fff">2 vCPU</text>
+    <path class="ln" d="M690 105 H740"/><path d="M740 99 L752 105 L740 111 z" fill="var(--text-3)"/>
+    <rect x="770" y="40" width="80" height="80" rx="8" fill="var(--c3)"/>
+    <text x="810" y="85" text-anchor="middle" font-size="12" style="fill:#fff">8 vCPU</text>
+    <text x="720" y="150" text-anchor="middle" class="t2" font-size="12">mais CPU/RAM na mesma instância (up) ou menos (down)</text>
+  </g>
+</svg>
+</figure>
+
+<div class="grid g2">
+<div class="card">
+<h4>Automated Scaling Listener</h4>
+<p>Agente que <b>monitora a comunicação</b> entre consumidores e serviços e ajusta a escala sozinho. Fica <b>perto do firewall</b>.</p>
+<p><b>Exemplo do livro:</b> 3 consumidores geram 3 instâncias. O 4º chega, mas o limite é 3, então o listener <b>rejeita e avisa</b> que o limite foi excedido. O administrador aumenta o limite.</p>
+<p><b>Métricas:</b> CPU/memória, requisições por segundo, tempo de resposta, filas e conexões. Exemplo: escalar quando a CPU passa de 80% por 60 s seguidos.</p>
+</div>
+<div class="card">
+<h4>Tipos de elasticidade</h4>
+<ul>
+  <li><b>Reativa</b>: age depois que a métrica passa do limite.</li>
+  <li><b>Preditiva</b>: antecipa pelo histórico.</li>
+  <li><b>Programada</b>: horários conhecidos (ex.: Black Friday, horário comercial).</li>
+</ul>
+<h4>Controles contra oscilação</h4>
+<ul>
+  <li><b>Mínimo e máximo</b> de instâncias.</li>
+  <li><b>Cooldown</b>: tempo de espera depois de uma ação.</li>
+  <li><b>Histerese</b>: limite para subir ≠ limite para descer.</li>
+</ul>
+</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 960 230" role="img" aria-label="Diagrama de histerese e cooldown: a CPU sobe acima de 80 por cento e dispara scale out; só desce quando fica abaixo de 40 por cento">
+  <line x1="60" y1="190" x2="940" y2="190" stroke="var(--border)"/>
+  <line x1="60" y1="20" x2="60" y2="190" stroke="var(--border)"/>
+  <text x="50" y="194" text-anchor="end" class="t3" font-size="11">0%</text>
+  <line x1="60" y1="54" x2="940" y2="54" stroke="var(--c8)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="935" y="48" text-anchor="end" font-size="12" class="t2">limite de subida: 80%</text>
+  <line x1="60" y1="122" x2="940" y2="122" stroke="var(--c1)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="935" y="140" text-anchor="end" font-size="12" class="t2">limite de descida: 40%</text>
+  <rect x="300" y="24" width="120" height="166" fill="var(--c4)" opacity=".14"/>
+  <text x="360" y="38" text-anchor="middle" font-size="11" class="t2">cooldown</text>
+  <polyline fill="none" stroke="var(--c3)" stroke-width="2.5" stroke-linejoin="round"
+    points="60,150 140,135 220,90 290,46 330,70 380,96 440,88 520,100 600,110 680,104 740,126 800,148 880,160 940,158"/>
+  <circle cx="290" cy="46" r="5" fill="var(--c3)" stroke="var(--surface)" stroke-width="2"/>
+  <text x="290" y="34" text-anchor="middle" font-size="11" font-weight="600">scale out</text>
+  <circle cx="752" cy="130" r="5" fill="var(--c3)" stroke="var(--surface)" stroke-width="2"/>
+  <text x="752" y="166" text-anchor="middle" font-size="11" font-weight="600">scale in</text>
+  <text x="560" y="86" text-anchor="middle" font-size="11" class="t3">entre 40% e 80%: nada muda (histerese)</text>
+  <text x="500" y="214" text-anchor="middle" font-size="12" class="t3">tempo →   (diagrama ilustrativo, uso de CPU)</text>
+</svg>
+<figcaption>Com um limite só, a carga oscilaria em volta dele e o sistema ficaria criando e destruindo instâncias o tempo todo. Histerese e cooldown evitam isso.</figcaption>
+</figure>
+
+<div class="callout"><b class="t">Integração com o load balancer</b>Instância nova ainda <b>não está pronta</b>. O health check aprova antes de ela entrar no pool. No scale-in, faz-se o <b>draining</b>: a instância para de receber conexões novas e só depois é removida.</div>
+
+<h3>Load Balancer</h3>
+<p>Agente de runtime que <b>distribui carga</b> entre dois ou mais recursos. Traz disponibilidade (desvia de servidor que caiu), escala horizontal e menor tempo de resposta. Pode ser hardware, software ou serviço da nuvem.</p>
+
+<div class="grid g4">
+  <div class="card accent"><div class="k">1 · Gateway</div><p>Ponto único de entrada. Controle total: SSL termination, autenticação. HAProxy, NGINX, ELB, LVS.</p></div>
+  <div class="card accent"><div class="k">2 · Layer 2</div><p>Troca o <b>MAC</b> de destino, sem reescrever o IP e sem NAT. <b>Direct routing</b>: a resposta vai direto ao roteador, sem passar pelo LB.</p></div>
+  <div class="card accent"><div class="k">3 · Layer 7</div><p>Decide por URL, host e cabeçalho. Reescreve cabeçalhos. Bom para microsserviços. HAProxy, Envoy.</p></div>
+  <div class="card accent"><div class="k">4 · DNS</div><p>Simples, mas <b>o pior para failover</b>: o cache demora a atualizar. Bom para <b>GeoDNS</b> (Ásia vai para um IP, EUA para outro).</p></div>
+</div>
+
+<div class="vs">
+  <div class="card"><h4 style="margin-top:0">L4 (transporte)</h4>Decide por <b>IP, protocolo e porta</b> TCP/UDP. Processa menos e não inspeciona o conteúdo.</div>
+  <div class="mid">vs</div>
+  <div class="card"><h4 style="margin-top:0">L7 (aplicação)</h4>Lê <b>URL, host, cabeçalhos HTTP</b>. Regras mais ricas, mas custa mais processamento.</div>
+</div>
+
+<p><b>Reverse proxy × load balancer:</b> o proxy reverso <b>recebe em nome</b> dos servidores. O LB <b>distribui</b> entre instâncias. Um mesmo produto (NGINX, HAProxy) pode fazer os dois, além de cache, TLS e controle de acesso.</p>
+
+<h4>Tratamento de TLS</h4>
+<figure>
+<svg viewBox="0 0 960 190" role="img" aria-label="Três modos de TLS no load balancer: termination, passthrough e re-encryption">
+  <g font-size="12">
+    <text x="20" y="40" font-weight="700">Termination</text>
+    <rect x="160" y="22" width="90" height="30" rx="6" class="box"/><text x="205" y="42" text-anchor="middle">Cliente</text>
+    <line x1="250" y1="37" x2="450" y2="37" stroke="var(--c7)" stroke-width="3"/><text x="350" y="30" text-anchor="middle" class="t2">🔒 TLS</text>
+    <rect x="450" y="22" width="90" height="30" rx="6" fill="var(--c3)"/><text x="495" y="42" text-anchor="middle" style="fill:#fff">LB</text>
+    <line x1="540" y1="37" x2="740" y2="37" class="lnd"/><text x="640" y="30" text-anchor="middle" class="t2">HTTP aberto</text>
+    <rect x="740" y="22" width="90" height="30" rx="6" class="box"/><text x="785" y="42" text-anchor="middle">Backend</text>
+    <text x="845" y="42" class="t3">LB lê tudo</text>
+
+    <text x="20" y="100" font-weight="700">Passthrough</text>
+    <rect x="160" y="82" width="90" height="30" rx="6" class="box"/><text x="205" y="102" text-anchor="middle">Cliente</text>
+    <line x1="250" y1="97" x2="740" y2="97" stroke="var(--c7)" stroke-width="3"/><text x="350" y="90" text-anchor="middle" class="t2">🔒 TLS direto até o backend</text>
+    <rect x="450" y="82" width="90" height="30" rx="6" fill="var(--c3)" opacity=".6"/><text x="495" y="102" text-anchor="middle" style="fill:#fff">LB (L4)</text>
+    <rect x="740" y="82" width="90" height="30" rx="6" class="box"/><text x="785" y="102" text-anchor="middle">Backend</text>
+    <text x="845" y="102" class="t3">LB não lê</text>
+
+    <text x="20" y="160" font-weight="700">Re-encryption</text>
+    <rect x="160" y="142" width="90" height="30" rx="6" class="box"/><text x="205" y="162" text-anchor="middle">Cliente</text>
+    <line x1="250" y1="157" x2="450" y2="157" stroke="var(--c7)" stroke-width="3"/><text x="350" y="150" text-anchor="middle" class="t2">🔒 TLS 1</text>
+    <rect x="450" y="142" width="90" height="30" rx="6" fill="var(--c3)"/><text x="495" y="162" text-anchor="middle" style="fill:#fff">LB</text>
+    <line x1="540" y1="157" x2="740" y2="157" stroke="var(--c7)" stroke-width="3"/><text x="640" y="150" text-anchor="middle" class="t2">🔒 TLS 2</text>
+    <rect x="740" y="142" width="90" height="30" rx="6" class="box"/><text x="785" y="162" text-anchor="middle">Backend</text>
+    <text x="845" y="162" class="t3">lê e protege</text>
+  </g>
+</svg>
+<figcaption>A escolha afeta a inspeção de tráfego, onde ficam os certificados e o desempenho. Para rotear em L7 com HTTPS, o LB precisa abrir a sessão TLS (termination ou re-encryption).</figcaption>
+</figure>
+
+<div class="grid g2">
+<div class="card">
+<h4>Algoritmos</h4>
+<div class="table-wrap" style="margin:0;border:none"><table>
+<tr><td>Round-Robin</td><td>Um de cada vez, em sequência. Para servidores iguais.</td></tr>
+<tr><td>Weighted RR</td><td>Mais peso para quem tem mais capacidade.</td></tr>
+<tr><td>Least Connections</td><td>Vai para o servidor com menos conexões abertas.</td></tr>
+<tr><td>Least Response Time</td><td>Vai para quem respondeu mais rápido recentemente.</td></tr>
+<tr><td>IP Hash</td><td>Mesmo IP de cliente cai sempre no mesmo servidor (mantém a sessão).</td></tr>
+</table></div>
+</div>
+<div class="card">
+<h4>Persistência de sessão (session affinity)</h4>
+<p>Mantém o cliente na mesma instância, via <b>cookie, IP de origem ou ID de sessão</b>. Útil quando o estado fica guardado na instância.</p>
+<p><b>Desvantagem:</b> a carga fica desigual e trocar instâncias fica mais difícil.</p>
+<h4>Balanceamento inteligente</h4>
+<p>Pesos dinâmicos a partir de métricas internas (conexões, tempo de resposta) e externas (Zabbix: CPU, RAM). HAProxy agent-check.</p>
+<h4>Produtos</h4>
+<p><span class="pill">Hardware: F5, Citrix, Cisco</span><span class="pill">Software: HAProxy, NGINX, Envoy, Traefik, LVS/keepalived</span><span class="pill">Cloud: ELB, Azure LB, GCP LB</span></p>
+</div>
+</div>
+
+<h3>SLA Monitor</h3>
+<div class="grid g2">
+<div class="card">
+<p>Verifica se o serviço cumpre o <b>Acordo de Nível de Serviço</b>. O SLA Management System gera relatórios. Funções: monitorar disponibilidade, <b>reparo automático</b> (aciona failover), relatórios de uptime e downtime, notificar a equipe.</p>
+<p>Exemplo: SLA de 99,95% com Polling Agent e Monitoring Agent detectando timeout e restauração.</p>
+</div>
+<div class="vs" style="margin:0">
+  <div class="card"><h4 style="margin-top:0">Sintético</h4>Testes periódicos que <b>simulam</b> usuários. Pega falha mesmo sem ninguém usando.</div>
+  <div class="mid">vs</div>
+  <div class="card"><h4 style="margin-top:0">RUM</h4>Real User Monitoring: mede <b>sessões reais</b>. Mostra problema por região e dispositivo.</div>
+</div>
+</div>
+
+<h3>Health Checkers</h3>
+<p>Sem health check, o LB manda usuário para um servidor que travou. O health checker testa cada nó do cluster e decide <b>quem fica no balanceamento</b>.</p>
+<div class="grid g4">
+  <div class="card accent"><div class="k">Listener</div><p>A porta está aberta? (<code>TCP_CHECK</code>)</p></div>
+  <div class="card accent"><div class="k">Integridade estática</div><p>Um arquivo fixo (<code>/teste.html</code>) volta com o conteúdo certo? (<code>MISC_CHECK</code> + curl/grep)</p></div>
+  <div class="card accent"><div class="k">Integridade dinâmica</div><p>A API <code>/health</code> consulta o banco e responde <code>DB_OK</code>? Testa as dependências.</p></div>
+  <div class="card accent"><div class="k">Carga / performance</div><p>Devolve métricas de uso, que viram pesos no balanceamento.</p></div>
+</div>
+<div class="grid g2">
+<div class="card"><h4>Parâmetros</h4><ul><li><b>Intervalo</b> (ex.: <code>delay_loop 5</code>)</li><li><b>Timeout</b></li><li><b>Limiares</b> de sucesso e falha</li></ul><p>Parâmetros agressivos detectam rápido, mas geram <b>falsos positivos</b>. Checar demais também pesa no serviço.</p></div>
+<div class="card"><h4>Por que falham</h4><ul><li>A porta TCP responde, mas a aplicação não atende.</li><li>Uma falha de rede passageira faz um nó saudável parecer morto.</li><li>Check superficial não vê as dependências.</li></ul></div>
+</div>
+<div class="callout exam"><b class="t">Cai na prova: probes do Kubernetes</b>
+<b>Liveness</b>: está vivo? Se não, <b>reinicia</b>. · <b>Readiness</b>: está pronto para receber tráfego? Se não, <b>sai do Service</b> sem reiniciar. · <b>Startup</b>: dá tempo para a aplicação subir antes das outras probes.</div>
+
+<h3>Pay-Per-Use Monitor e Audit Monitor</h3>
+<div class="grid g2">
+<div class="card accent">
+<h4>Pay-Per-Use</h4>
+<p>Mede o consumo (CPU/hora, GB/mês, GB transferido, requisições) para <b>cobrar pelo uso real</b>.</p>
+<div class="vs" style="margin:8px 0">
+  <div class="card" style="padding:10px"><b>Metering</b><br>mede e registra o consumo</div>
+  <div class="mid">→</div>
+  <div class="card" style="padding:10px"><b>Billing</b><br>aplica preço e contrato</div>
+</div>
+<p>Fluxo: início da sessão → captura start/stop → métricas a cada intervalo → grava no banco → script soma e gera a fatura.</p>
+</div>
+<div class="card accent">
+<h4>Audit Monitor</h4>
+<p>Registra logins, alterações e ações administrativas para <b>compliance</b> (ISO 27001) e investigação.</p>
+<div class="table-wrap" style="margin:8px 0"><table>
+<tr><th>Log operacional</th><th>Log de auditoria</th></tr>
+<tr><td style="font-weight:400">erros, desempenho, comportamento</td><td>quem fez, <b>quando</b>, em <b>qual recurso</b></td></tr>
+</table></div>
+<p>Cuidados: controle de acesso aos logs, <b>integridade</b> (hash, assinatura), <b>retenção</b>, relógio sincronizado. Exemplo de alerta: 3 falhas de login seguidas. Ferramentas: ELK.</p>
+</div>
+</div>
+
+<h3>Failover System</h3>
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 200" role="img" aria-label="Active-active versus active-passive">
+  <text x="110" y="22" text-anchor="middle" font-weight="700" font-size="14">Active-Active</text>
+  <rect x="40" y="40" width="60" height="50" rx="8" fill="var(--c3)"/><text x="70" y="70" text-anchor="middle" font-size="12" style="fill:#fff">A</text>
+  <rect x="120" y="40" width="60" height="50" rx="8" fill="var(--c3)"/><text x="150" y="70" text-anchor="middle" font-size="12" style="fill:#fff">B</text>
+  <text x="110" y="116" text-anchor="middle" class="t2" font-size="12">os dois atendem e</text>
+  <text x="110" y="132" text-anchor="middle" class="t2" font-size="12">dividem a carga</text>
+  <line x1="220" y1="20" x2="220" y2="145" stroke="var(--border)"/>
+  <text x="330" y="22" text-anchor="middle" font-weight="700" font-size="14">Active-Passive</text>
+  <rect x="260" y="40" width="60" height="50" rx="8" fill="var(--c3)"/><text x="290" y="70" text-anchor="middle" font-size="12" style="fill:#fff">ativo</text>
+  <rect x="340" y="40" width="60" height="50" rx="8" fill="none" stroke="var(--c3)" stroke-width="2" stroke-dasharray="5 4"/><text x="370" y="70" text-anchor="middle" font-size="12">espera</text>
+  <text x="330" y="116" text-anchor="middle" class="t2" font-size="12">o reserva só assume</text>
+  <text x="330" y="132" text-anchor="middle" class="t2" font-size="12">quando o ativo cai</text>
+  <text x="220" y="180" text-anchor="middle" class="t3" font-size="12">Failover: vai para o reserva · Failback: volta ao original</text>
+</svg>
+</figure>
+<div class="card">
+<ul>
+  <li><b>Failover</b>: troca para o recurso redundante, de preferência automática.</li>
+  <li><b>Failback</b>: volta ao original depois que ele se recupera, muitas vezes manual para reduzir risco.</li>
+  <li>Ferramentas: Prometheus/Zabbix (detectar), script (acionar), HAProxy/NGINX (redirecionar).</li>
+  <li>O script de exemplo (<code>ping</code> + <code>sed</code> no nginx.conf) é simples demais: não checa a aplicação nem evita split-brain.</li>
+</ul>
+</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 960 150" role="img" aria-label="Linha do tempo de RPO e RTO em volta de um desastre">
+  <line x1="40" y1="70" x2="920" y2="70" stroke="var(--text-3)" stroke-width="2"/>
+  <circle cx="220" cy="70" r="7" fill="var(--c1)"/><text x="220" y="50" text-anchor="middle" font-size="12" font-weight="600">último backup</text>
+  <circle cx="480" cy="70" r="9" fill="var(--c8)"/><text x="480" y="50" text-anchor="middle" font-size="12" font-weight="700">💥 desastre</text>
+  <circle cx="780" cy="70" r="7" fill="var(--c6)"/><text x="780" y="50" text-anchor="middle" font-size="12" font-weight="600">serviço de volta</text>
+  <rect x="220" y="86" width="260" height="22" rx="5" fill="var(--c1)" opacity=".85"/><text x="350" y="102" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">RPO: dados perdidos</text>
+  <rect x="480" y="86" width="300" height="22" rx="5" fill="var(--c6)" opacity=".85"/><text x="630" y="102" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">RTO: tempo parado</text>
+  <text x="350" y="132" text-anchor="middle" class="t2" font-size="12">depende da frequência de backup/replicação</text>
+  <text x="630" y="132" text-anchor="middle" class="t2" font-size="12">depende da velocidade de recuperação</text>
+</svg>
+<figcaption><b>RPO</b> (Recovery Point Objective) olha para trás: quanto dado posso perder. <b>RTO</b> (Recovery Time Objective) olha para frente: quanto tempo posso ficar fora do ar.</figcaption>
+</figure>
+
+<div class="callout exam"><b class="t">Cai na prova: split-brain</b>
+Os dois nós acham que são o primário e escrevem ao mesmo tempo, o que corrompe os dados. Como evitar:
+<ul>
+<li><b>Quorum</b>: votação. Só opera quem tem maioria.</li>
+<li><b>Witness (testemunha)</b>: terceiro voto, essencial em clusters de 2 nós.</li>
+<li><b>Fencing</b>: isola o nó suspeito, desligando-o (<b>STONITH</b>: Shoot The Other Node In The Head) ou cortando o acesso ao storage.</li>
+</ul>
+O quorum <b>decide</b> quem pode operar. O fencing <b>garante</b> que o outro pare de fato.</div>
+</section>
+
+<!-- ============ 4 DEVOPS ============ -->
+<section class="topic" id="devops" style="--sc:var(--c4)">
+<div class="topic-head"><div class="num">4</div><div><h2>DevOps e CI/CD</h2><div class="tag">Aula 17 · ligada ao seminário de Jenkins</div></div></div>
+
+<p class="lead">DevOps é a interseção de <b>Development</b> e <b>Operations</b>: conceitos, ferramentas e boas práticas para entregar software <b>rápido e com qualidade</b>, de forma replicável.</p>
+
+<h3>Passos de um release</h3>
+<div class="steps" style="--sc:var(--c4)">
+  <div class="s"><b>Ideia</b></div>
+  <div class="s"><b>Requisitos</b>RF e RNF</div>
+  <div class="s"><b>Código</b></div>
+  <div class="s"><b>Testes</b></div>
+  <div class="s"><b>Packaging</b>build</div>
+  <div class="s"><b>Deploy</b></div>
+  <div class="s"><b>Operação e monitoramento</b></div>
+</div>
+<p>Depois do primeiro release, o ciclo recomeça com novas funcionalidades e correções de bugs.</p>
+
+<h3>Desafios que o DevOps ataca</h3>
+<div class="grid g3">
+  <div class="card"><h4>Comunicação</h4>Falta informação e documentação. Bugs só aparecem na mão de Operações.</div>
+  <div class="card"><h4>Conflito de interesses</h4>Dev quer lançar rápido. Ops não quer quebrar produção.</div>
+  <div class="card"><h4>Segurança (CID)</h4>O código novo vaza dados? O ambiente continua estável?</div>
+  <div class="card"><h4>Testes</h4>Funcionais, E2E, em vários ambientes, de performance. Estão automatizados?</div>
+  <div class="card"><h4>Atividades manuais</h4>Deploy, reconfiguração, build, permissões e documentação feitos à mão.</div>
+  <div class="card"><h4>Ferramentas citadas</h4>Linux, Git, Jenkins, AWS, Docker, Kubernetes, Python, Ansible, Terraform, Prometheus.</div>
+</div>
+
+<h3>CI × Continuous Delivery × Continuous Deployment</h3>
+<figure>
+<svg viewBox="0 0 960 230" role="img" aria-label="Pipeline mostrando onde termina CI, Continuous Delivery e Continuous Deployment">
+  <g font-size="13">
+    <rect x="20" y="60" width="120" height="44" rx="8" class="box"/><text x="80" y="87" text-anchor="middle" font-weight="600">commit</text>
+    <rect x="160" y="60" width="120" height="44" rx="8" class="box"/><text x="220" y="87" text-anchor="middle" font-weight="600">build</text>
+    <rect x="300" y="60" width="120" height="44" rx="8" class="box"/><text x="360" y="87" text-anchor="middle" font-weight="600">testes</text>
+    <rect x="440" y="60" width="140" height="44" rx="8" class="box"/><text x="510" y="87" text-anchor="middle" font-weight="600">homologação</text>
+    <polygon points="660,58 700,82 660,106 620,82" fill="var(--c4)"/><text x="660" y="87" text-anchor="middle" font-weight="700" style="fill:#fff">?</text>
+    <rect x="740" y="60" width="200" height="44" rx="8" fill="var(--c6)"/><text x="840" y="87" text-anchor="middle" font-weight="700" style="fill:#fff">produção</text>
+    <path class="ln" d="M140 82 H156 M280 82 H296 M420 82 H436 M580 82 H616 M700 82 H736"/>
+    <text x="660" y="130" text-anchor="middle" class="t2" font-size="12">aprovação humana</text>
+  </g>
+  <g font-size="12" font-weight="700">
+    <rect x="20" y="20" width="400" height="24" rx="5" fill="var(--c1)"/><text x="220" y="37" text-anchor="middle" style="fill:#fff">Continuous Integration</text>
+    <rect x="20" y="150" width="680" height="24" rx="5" fill="var(--c4)"/><text x="360" y="167" text-anchor="middle" style="fill:#fff">Continuous Delivery: pronto para publicar, mas alguém aperta o botão</text>
+    <rect x="20" y="186" width="920" height="24" rx="5" fill="var(--c6)"/><text x="480" y="203" text-anchor="middle" style="fill:#fff">Continuous Deployment: passou nos testes, vai direto para produção</text>
+  </g>
+</svg>
+</figure>
+<div class="callout exam"><b class="t">Cai na prova</b>A diferença entre Delivery e Deployment está em <b>um passo</b>: a <b>aprovação manual antes da produção</b>. Delivery pode ter essa aprovação. Deployment não tem.</div>
+
+<h3>Estratégia de testes</h3>
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 220" role="img" aria-label="Pirâmide de testes: unitários na base, integração no meio, E2E no topo">
+  <polygon points="220,20 290,80 150,80" fill="var(--c8)" opacity=".85"/><text x="220" y="68" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">E2E</text>
+  <polygon points="150,84 290,84 350,140 90,140" fill="var(--c4)" opacity=".9"/><text x="220" y="118" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">Integração</text>
+  <polygon points="90,144 350,144 410,200 30,200" fill="var(--c6)"/><text x="220" y="178" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">Unitários</text>
+  <text x="420" y="40" text-anchor="end" class="t3" font-size="11">mais lentos</text>
+  <text x="420" y="214" text-anchor="end" class="t3" font-size="11">mais rápidos e numerosos</text>
+</svg>
+</figure>
+<div class="card">
+<ul>
+  <li><b>Unitário</b>: componente isolado (<code>assert soma(2,3) == 5</code>).</li>
+  <li><b>Integração</b>: comunicação entre componentes (API responde 200).</li>
+  <li><b>E2E</b>: fluxo completo do usuário.</li>
+</ul>
+<h4>O que roda em cada branch</h4>
+<ul>
+  <li><b>Feature / PR</b>: unitários + integração relevantes.</li>
+  <li><b>Develop / main</b>: mais abrangente, incluindo E2E.</li>
+  <li><b>Produção</b>: checagens extras de segurança e qualidade.</li>
+</ul>
+</div>
+</div>
+
+<h3>Ferramentas de pipeline</h3>
+<div class="grid g2">
+<div class="card">
+<h4>GitHub Actions</h4>
+<ul>
+  <li>Workflows em YAML em <code>.github/workflows</code>.</li>
+  <li><b>Runners</b>: <i>GitHub-hosted</i> (VM limpa a cada job) × <i>self-hosted</i> (da empresa, pode guardar estado entre execuções).</li>
+  <li>Jobs dependentes com <code>needs:</code> (deploy só depois dos testes).</li>
+  <li><code>services:</code> sobe um Postgres ao lado para os testes de integração. Docker Compose sobe a aplicação inteira para E2E.</li>
+  <li>Containers no pipeline: <b>isolamento, reprodutibilidade, flexibilidade</b> e feedback rápido.</li>
+</ul>
+</div>
+<div class="card">
+<h4>Azure DevOps</h4>
+<p><b>Services</b> (SaaS) × <b>Server</b> (on-premises).</p>
+<ul>
+  <li><b>Boards</b>: tarefas e projetos</li>
+  <li><b>Repos</b>: Git</li>
+  <li><b>Pipelines</b>: CI/CD</li>
+  <li><b>Test Plans</b>: testes</li>
+  <li><b>Artifacts</b>: pacotes e dependências</li>
+</ul>
+</div>
+</div>
+<pre><code>on: { push: { branches: [main] }, pull_request: {} }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+      - run: pip install -r requirements.txt
+      - run: pytest tests/unit
+  deploy:
+    needs: test          # só roda se "test" passar
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy autorizado"</code></pre>
+</section>
+
+<!-- ============ 5 PROJETOS ============ -->
+<section class="topic" id="projetos" style="--sc:var(--c5)">
+<div class="topic-head"><div class="num">5</div><div><h2>Gerência de projetos</h2><div class="tag">Aulas 18/19 · Waterfall e requisitos</div></div></div>
+
+<div class="vs">
+  <div class="card accent"><h4 style="margin-top:0">Waterfall</h4>
+    <ul><li>Fases <b>sequenciais</b>: planeja, desenvolve, entrega.</li>
+    <li>Para requisitos <b>estáveis</b>, riscos conhecidos e muita necessidade de documentação e rastreabilidade.</li>
+    <li>Mudar é possível, mas exige análise de impacto e controle formal.</li></ul></div>
+  <div class="mid">vs</div>
+  <div class="card accent"><h4 style="margin-top:0">Ágil</h4>
+    <ul><li>Ciclos curtos e iterativos.</li>
+    <li>Para quando os requisitos <b>mudam</b> e há muita interação com o cliente.</li>
+    <li>Ambos têm vantagens. Nem tudo cabe no ágil.</li></ul></div>
+</div>
+
+<h3>Análise de requisitos</h3>
+<div class="steps" style="--sc:var(--c5)">
+  <div class="s"><b>Elicitação</b>entrevistas, workshops, observação, normas, sistemas existentes, stakeholders</div>
+  <div class="s"><b>Análise e priorização</b>ambiguidades, conflitos, viabilidade, riscos, escopo</div>
+  <div class="s"><b>Especificação</b>RF, RNF, restrições, interfaces</div>
+  <div class="s"><b>Validação</b>critérios de aceite, aprovação da baseline</div>
+</div>
+
+<div class="grid g4">
+  <div class="card accent"><div class="k">RF · funcional</div><p>O que o sistema faz.<br><i>RF-01: o operador consulta o status e inicia o rollback autorizado.</i></p></div>
+  <div class="card accent"><div class="k">RNF · não funcional</div><p>Qualidade e limites: SLA, performance.<br><i>Disponibilidade ≥ 99,9%, RPO ≤ 15 min.</i></p></div>
+  <div class="card accent"><div class="k">UC · caso de uso</div><p>Cenário com ator, pré-condição e fluxo.<br><i>UC-01: reverter migração. Solicita → valida → reverte → registra.</i></p></div>
+  <div class="card accent"><div class="k">AC · critério de aceite</div><p>Como provar que foi atendido.<br><i>AC-01: só perfis aprovados fazem rollback. AC-02: o log registra quem e quando.</i></p></div>
+</div>
+
+<h3>Planejamento: WBS → Gantt → caminho crítico</h3>
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Exemplo de WBS de migração para cloud">
+  <rect x="140" y="12" width="160" height="34" rx="8" fill="var(--c5)"/><text x="220" y="34" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">Migração para cloud</text>
+  <path class="ln" d="M220 46 V62 M60 62 H380 M60 62 V76 M167 62 V76 M273 62 V76 M380 62 V76"/>
+  <g font-size="11">
+    <rect x="12" y="76" width="96" height="30" rx="6" class="box"/><text x="60" y="95" text-anchor="middle">Levantamento</text>
+    <rect x="119" y="76" width="96" height="30" rx="6" class="box"/><text x="167" y="95" text-anchor="middle">Arquitetura</text>
+    <rect x="225" y="76" width="96" height="30" rx="6" class="box"/><text x="273" y="95" text-anchor="middle">Migração</text>
+    <rect x="332" y="76" width="96" height="30" rx="6" class="box"/><text x="380" y="95" text-anchor="middle">Validação</text>
+    <path class="ln" d="M273 106 V120 M245 120 H301 M245 120 V130 M301 120 V130"/>
+    <rect x="200" y="130" width="90" height="26" rx="6" class="box"/><text x="245" y="147" text-anchor="middle">Dados</text>
+    <rect x="296" y="130" width="70" height="26" rx="6" class="box"/><text x="331" y="147" text-anchor="middle">Apps</text>
+  </g>
+  <text x="220" y="190" text-anchor="middle" class="t2" font-size="12">WBS = <tspan font-weight="700">o que</tspan> entregar (decomposição)</text>
+</svg>
+</figure>
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Gráfico de Gantt simplificado com caminho crítico destacado">
+  <g font-size="11">
+    <text x="10" y="40" class="t2">Levantamento</text><rect x="110" y="28" width="70" height="16" rx="4" fill="var(--c8)"/>
+    <text x="10" y="70" class="t2">Arquitetura</text><rect x="180" y="58" width="80" height="16" rx="4" fill="var(--c8)"/>
+    <text x="10" y="100" class="t2">Treinamento</text><rect x="180" y="88" width="50" height="16" rx="4" fill="var(--text-3)" opacity=".5"/>
+    <text x="10" y="130" class="t2">Migração</text><rect x="260" y="118" width="100" height="16" rx="4" fill="var(--c8)"/>
+    <text x="10" y="160" class="t2">Validação</text><rect x="360" y="148" width="60" height="16" rx="4" fill="var(--c8)"/>
+    <line x1="110" y1="176" x2="430" y2="176" stroke="var(--border)"/>
+    <text x="270" y="194" text-anchor="middle" class="t3">tempo →</text>
+  </g>
+</svg>
+<div class="legend"><span style="--lc:var(--c8)">caminho crítico</span><span style="--lc:var(--text-3)">tem folga</span></div>
+</figure>
+</div>
+<p><b>Gantt</b> = visualização do cronograma (ordem, duração, dependências). <b>Não é exclusivo do Waterfall.</b> <b>Caminho crítico</b> = a cadeia de atividades que define a <b>duração mínima</b> do projeto. Se uma delas atrasa, o projeto todo atrasa.</p>
+</section>
+
+<!-- ============ 6 CONSULTORIA ============ -->
+<section class="topic" id="consultoria" style="--sc:var(--c6)">
+<div class="topic-head"><div class="num">6</div><div><h2>Técnicas de consultoria</h2><div class="tag">Aula 20 · entrevistas, coleta de dados e requisitos</div></div></div>
+
+<p class="lead">Papel do arquiteto de soluções: <b>entender a dor do cliente</b>, traduzir em requisitos verificáveis e só então desenhar a solução. Um bom levantamento evita uma solução <b>tecnicamente correta para o problema errado</b>.</p>
+
+<div class="steps" style="--sc:var(--c6)">
+  <div class="s"><b>O cliente diz</b>"Queremos migrar para cloud."</div>
+  <div class="s"><b>O consultor investiga</b>"Por quê? Quais cargas? Quais restrições?"</div>
+  <div class="s"><b>O projeto documenta</b>Requisitos verificáveis e aprovados.</div>
+</div>
+<div class="callout tip"><b class="t">Regra de ouro</b>Evite "Você precisa de Kubernetes". Prefira "O que sua aplicação precisa suportar?" Investigue o <b>problema</b>, o <b>resultado desejado</b> e as <b>restrições</b> (orçamento, prazo, segurança, contratos).</div>
+
+<h3>O caminho do levantamento</h3>
+<div class="steps" style="--sc:var(--c6)">
+  <div class="s"><b>Preparar</b>contexto, agenda, hipóteses</div>
+  <div class="s"><b>Mapear</b>stakeholders</div>
+  <div class="s"><b>Coletar</b>fatos e necessidades</div>
+  <div class="s"><b>Analisar</b>conflitos e prioridades</div>
+  <div class="s"><b>Validar</b>escuta ativa</div>
+  <div class="s"><b>Registrar</b>critérios e aceite</div>
+</div>
+
+<h3>Quem ouvir</h3>
+<div class="table-wrap"><table>
+<tr><th>Stakeholder</th><th>O que traz</th></tr>
+<tr><td>Patrocinador / negócio</td><td>Resultados, prazo, orçamento, apetite a risco</td></tr>
+<tr><td>Usuários / operação</td><td>Processos reais, dores, horários, impactos</td></tr>
+<tr><td>Arquitetura / infra</td><td>Dependências, capacidade, integração, padrões</td></tr>
+<tr><td>Segurança / compliance</td><td>Acesso, classificação de dados, obrigações</td></tr>
+<tr><td>Suporte / finanças</td><td>Sustentação, custos recorrentes. <b>BOM</b> (Bill of Materials): lista de itens e custos, levantada pelo arquiteto</td></tr>
+</table></div>
+
+<h3>Técnicas de coleta</h3>
+<div class="grid g3">
+  <div class="card"><b>Entrevista</b><br>Profundidade e contexto individual.</div>
+  <div class="card"><b>Questionário</b><br>Muita gente, respostas comparáveis. Pouco espaço para explorar causas.</div>
+  <div class="card"><b>Workshop</b><br>Alinha áreas e resolve divergências. Precisa de moderador.</div>
+  <div class="card"><b>Observação passiva</b><br>Reunião como ouvinte, shadowing, telemetria. Peça autorização.</div>
+  <div class="card"><b>Documentos existentes</b><br>Conhecer o ambiente e achar lacunas.</div>
+  <div class="card"><b>Métricas / logs</b><br>Confirmar uso e capacidade com dados.</div>
+</div>
+
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Funil da entrevista: explorar, aprofundar, quantificar, confirmar">
+  <polygon points="20,14 420,14 384,58 56,58" fill="var(--c6)" opacity=".55"/><text x="220" y="41" text-anchor="middle" font-size="12" font-weight="700">Explorar: "Como funciona hoje?"</text>
+  <polygon points="58,62 382,62 346,106 94,106" fill="var(--c6)" opacity=".7"/><text x="220" y="89" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">Aprofundar: "E nos dias de pico?"</text>
+  <polygon points="96,110 344,110 308,154 132,154" fill="var(--c6)" opacity=".85"/><text x="220" y="137" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">Quantificar: "Quantas transações?"</text>
+  <polygon points="134,158 306,158 270,202 170,202" fill="var(--c6)"/><text x="220" y="185" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">Confirmar: "Pico às 18h?"</text>
+</svg>
+</figure>
+<div class="card">
+<h4>Escuta ativa</h4>
+<p>Ouvir → <b>reformular</b> com suas palavras → pedir confirmação → aprofundar.</p>
+<p><i>Cliente: "No fim do mês o sistema fica lento."<br>Consultor: "Se entendi, o desempenho cai no fechamento mensal. Quanto tempo dura e quantas pessoas são afetadas?"</i></p>
+<p>Separe <b>fato, opinião e hipótese</b>. Não interrompa com tecnologia. Valide com pessoas e dados diferentes.</p>
+</div>
+</div>
+
+<h3>Perguntas e requisitos</h3>
+<div class="table-wrap"><table>
+<tr><th>Tipo de pergunta ruim</th><th>Evite</th><th>Prefira</th></tr>
+<tr><td>Induzida</td><td>"Concorda que devemos usar Kubernetes?"</td><td>"O que dificulta a implantação hoje?"</td></tr>
+<tr><td>Vaga</td><td>"A performance é boa?"</td><td>"Qual tempo de resposta é aceitável no pico?"</td></tr>
+<tr><td>Prematura</td><td>"Quantas VMs devemos criar?"</td><td>"Quais cargas, usuários e metas de capacidade?"</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Fala vaga</th><th>Requisito verificável</th></tr>
+<tr><td>"O sistema não pode parar."</td><td>Disponibilidade mensal ≥ 99,9%, com janela e exclusões definidas</td></tr>
+<tr><td>"O backup precisa ser bom."</td><td>RPO ≤ 15 min e teste de restauração trimestral aprovado</td></tr>
+<tr><td>"Tem que ser seguro."</td><td>Acesso administrativo exige MFA e contas nominativas</td></tr>
+</table></div>
+
+<div class="grid g3">
+  <div class="card accent"><div class="k">Funcional</div>O que fazer. <i>Autenticar via SSO.</i></div>
+  <div class="card accent"><div class="k">Não funcional</div>Qualidade e limite. <i>Latência p95 ≤ 300 ms.</i></div>
+  <div class="card accent"><div class="k">Restrição</div>Limita as alternativas. <i>Dados na região aprovada.</i></div>
+</div>
+<p><b>Critério de aceite completo</b> = requisito + cenário de teste + medição + evidência + quem valida. Exemplo: RTO ≤ 2 h, provado com uma simulação de indisponibilidade e relatório. <b>Conflitos</b> (segurança quer acesso restrito, operação quer acesso rápido) são normais: registre e negocie, sem decidir sozinho. <b>Matriz de rastreabilidade</b>: requisito → responsável → teste → evidência.</p>
+<p><b>Ao fim da coleta devem existir:</b> resumo validado, lista de requisitos (IDs, aceite, prioridade), mapa de pendências e o próximo passo.</p>
+</section>
+
+<!-- ============ 7 SEGURANÇA ============ -->
+<section class="topic" id="seguranca" style="--sc:var(--c7)">
+<div class="topic-head"><div class="num">7</div><div><h2>Segurança em nuvem</h2><div class="tag">Aula 21 · ligada aos seminários de Key Vault e Vault</div></div></div>
+
+<p class="lead">Políticas, processos e controles para proteger <b>identidades, dados, aplicações e infraestrutura</b>. O que muda na nuvem: APIs públicas, automação, elasticidade e multitenancy.</p>
+
+<h3>Pilares</h3>
+<div class="grid g4">
+  <div class="card accent"><div class="k">C · Confidencialidade</div>Só quem tem autorização acessa.</div>
+  <div class="card accent"><div class="k">I · Integridade</div>Não foi alterado nem corrompido.</div>
+  <div class="card accent"><div class="k">D · Disponibilidade</div>Acessível quando preciso.</div>
+  <div class="card accent"><div class="k">+ Autenticidade e não repúdio</div>Origem legítima. O autor não pode negar a autoria.</div>
+</div>
+<div class="callout exam"><b class="t">Cai na prova: exemplo do RG</b>
+Colar outra foto num RG verdadeiro: <b>autêntico</b> (documento oficial) mas <b>não íntegro</b> (foi alterado). Criar um RG falso do zero: <b>íntegro</b> (sem adulteração) mas <b>não autêntico</b> (origem falsa).</div>
+<p><b>Segurança × disponibilidade:</b> MFA deixa o login menos <i>conveniente</i>, mas não deixa o serviço menos <i>disponível</i>. Conveniência e disponibilidade são coisas diferentes. Redundância, várias zonas e anti-DDoS <b>aumentam</b> a disponibilidade.</p>
+
+<h3>Datacenter × nuvem</h3>
+<p>No datacenter, a organização cuida de tudo. Na nuvem, o provedor assume parte, e a divisão depende do modelo. A <b>mudança central</b>: os recursos são criados por API, então <b>uma configuração errada se replica automaticamente</b>. A segurança tem que acompanhar a criação, a operação e a remoção de cada recurso.</p>
+
+<h3>Responsabilidade compartilhada</h3>
+<figure>
+<svg viewBox="0 0 960 300" role="img" aria-label="Responsabilidade compartilhada entre cliente e provedor em on-premises, IaaS, PaaS e SaaS">
+  <g font-size="12">
+    <text x="20" y="54" class="t2">Dados e acessos</text>
+    <text x="20" y="90" class="t2">Aplicação</text>
+    <text x="20" y="126" class="t2">Runtime / middleware</text>
+    <text x="20" y="162" class="t2">Sistema operacional</text>
+    <text x="20" y="198" class="t2">Virtualização</text>
+    <text x="20" y="234" class="t2">Hardware e rede física</text>
+    <text x="20" y="270" class="t2">Instalações</text>
+  </g>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="275" y="24">On-prem</text><text x="445" y="24">IaaS</text><text x="615" y="24">PaaS</text><text x="785" y="24">SaaS</text>
+  </g>
+  <rect x="200" y="36" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="72" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="108" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="144" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="180" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="216" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="200" y="252" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="370" y="36" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="370" y="72" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="370" y="108" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="370" y="144" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="370" y="180" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="370" y="216" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="370" y="252" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="540" y="36" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="540" y="72" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="540" y="108" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="540" y="144" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="540" y="180" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="540" y="216" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="540" y="252" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="36" width="150" height="32" rx="5" fill="var(--c7)"/>
+  <rect x="710" y="72" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="108" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="144" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="180" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="216" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="710" y="252" width="150" height="32" rx="5" fill="var(--surface-2)" stroke="var(--border)"/>
+</svg>
+<div class="legend"><span style="--lc:var(--c7)">cliente</span><span style="--lc:var(--surface-2)">provedor</span></div>
+<figcaption>Mesmo no SaaS, <b>dados, usuários e configurações</b> continuam com o cliente. A divisão exata varia por serviço e deve ser conferida na documentação do provedor.</figcaption>
+</figure>
+
+<h3>Camadas de isolamento</h3>
+<div class="grid g4">
+  <div class="card accent"><div class="k">Hypervisor</div>Separa VMs no mesmo hardware. É do provedor. Uma falha nele afeta <b>vários clientes</b>.</div>
+  <div class="card accent"><div class="k">Containers</div>Compartilham o kernel do host. <b>Namespaces</b> isolam, <b>cgroups</b> limitam. Use imagem confiável, sem segredos embutidos, e evite container privilegiado.</div>
+  <div class="card accent"><div class="k">Multitenancy</div>O provedor isola os tenants (o Outlook da PUC não mostra dados da USP). O cliente ainda configura as permissões. Isolamento e contenção de desempenho são coisas diferentes.</div>
+  <div class="card accent"><div class="k">Kubernetes gerenciado</div>RBAC e service accounts restritos, Pod Security (<b>baseline/restricted</b>), NetworkPolicies, imagens controladas. Ser gerenciado <b>não deixa os workloads seguros</b> sozinho.</div>
+</div>
+
+<h3>Workloads e conceitos-chave</h3>
+<div class="grid g2">
+<div class="card">
+<ul>
+  <li><b>Hardening</b>: remover o que não é usado (serviços, portas, contas, protocolos inseguros). Na aula: kernel <b>monolítico</b> é mais seguro que modular, porque um atacante não consegue carregar módulos novos.</li>
+  <li><b>Patches</b>, privilégio mínimo, <b>EDR</b>.</li>
+  <li><b>Zero-day</b>: falha sem patch. Mitiga-se com monitoramento, segmentação e defesa em profundidade.</li>
+</ul>
+</div>
+<div class="card">
+<ul>
+  <li><b>Zero-trust</b>: não confiar só porque vem de "dentro". Cada etapa valida a identidade de novo.</li>
+  <li><b>SSO</b>: um login para vários serviços. Se a conta for comprometida, tudo fica exposto, então precisa de MFA.</li>
+  <li><b>Toda automação tem identidade própria</b>, com permissões mínimas, e nunca usa a do usuário que a criou.</li>
+  <li><b>Security by design</b>: segurança desde o início do projeto.</li>
+</ul>
+</div>
+</div>
+
+<h3>Identidade, rede e dados</h3>
+<div class="grid g3">
+  <div class="card accent"><h4>IAM</h4><p>Quem pode fazer o quê. Identidades de <b>pessoas</b> e de <b>workloads</b> (VM, função, pod).</p><ul><li>Prefira <b>identidades gerenciadas</b> e credenciais temporárias, nunca chave fixa no código.</li><li><b>Least privilege</b>: uma app que lê um bucket não precisa criar usuários.</li></ul></div>
+  <div class="card accent"><h4>Rede</h4><ul><li>VPC/VNet, sub-redes, rotas.</li><li>Security groups, ACLs, firewalls.</li><li>Evite <b>IP público</b> e porta de administração aberta.</li><li>Segmente o tráfego entre workloads.</li></ul></div>
+  <div class="card accent"><h4>Dados</h4><ul><li>TLS em trânsito e criptografia em repouso.</li><li><b>Key Vault</b> para chaves e segredos.</li><li>Autorize pela identidade, não pelo IP.</li><li>Criptografia <b>não compensa</b> permissão excessiva.</li></ul></div>
+</div>
+
+<div class="vs">
+  <div class="card"><h4 style="margin-top:0">Plano de controle</h4>Consoles e APIs que <b>criam, alteram e removem</b> recursos. Uma credencial admin muda muita coisa rápido.</div>
+  <div class="mid">vs</div>
+  <div class="card"><h4 style="margin-top:0">Plano de dados</h4>Por onde passam as <b>requisições de uso</b> e os dados das aplicações.</div>
+</div>
+
+<h3>Riscos típicos</h3>
+<div class="grid g2">
+<div class="card">
+<h4>Configurações críticas</h4>
+<ul>
+  <li><b>Storage</b>: bucket público.</li>
+  <li><b>Rede</b>: regra de entrada ampla demais (0.0.0.0/0).</li>
+  <li><b>Identidade</b>: role com permissão demais.</li>
+  <li><b>Automação</b>: erro no template IaC se espalha por vários ambientes em minutos.</li>
+  <li><b>Noisy neighbor</b>: workload vizinho disputa CPU e I/O.</li>
+</ul>
+<p>Risco = probabilidade × impacto, considerando os controles existentes.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Ataque SSRF usando o serviço de metadados">
+  <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c8)"/></marker></defs>
+  <text x="220" y="20" text-anchor="middle" font-weight="700" font-size="13">SSRF + metadata service</text>
+  <rect x="10" y="70" width="90" height="40" rx="8" class="box"/><text x="55" y="95" text-anchor="middle" font-size="12">Atacante</text>
+  <rect x="160" y="70" width="110" height="40" rx="8" fill="var(--c7)"/><text x="215" y="88" text-anchor="middle" font-size="11" style="fill:#fff">App vulnerável</text><text x="215" y="102" text-anchor="middle" font-size="10" style="fill:#fff">(na VM)</text>
+  <rect x="320" y="70" width="110" height="40" rx="8" class="box"/><text x="375" y="88" text-anchor="middle" font-size="11">169.254.169.254</text><text x="375" y="102" text-anchor="middle" font-size="10" class="t3">metadados</text>
+  <path d="M100 84 H156" stroke="var(--c8)" stroke-width="2" marker-end="url(#ar5)"/><text x="128" y="66" text-anchor="middle" font-size="10" class="t2">"busque esta URL"</text>
+  <path d="M270 84 H316" stroke="var(--c8)" stroke-width="2" marker-end="url(#ar5)"/>
+  <path d="M375 112 V126 H55 V116" stroke="var(--c8)" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ar5)"/><text x="215" y="144" text-anchor="middle" font-size="10" class="t2">credenciais temporárias vazam</text>
+  <text x="220" y="172" text-anchor="middle" font-size="12" class="t2">Proteção: <tspan font-weight="700">IMDSv2</tspan> (AWS) + privilégio mínimo</text>
+  <text x="220" y="190" text-anchor="middle" font-size="11" class="t3">a role da VM só deve poder o necessário</text>
+</svg>
+</figure>
+</div>
+
+<h3>Controles e resposta</h3>
+<div class="grid g3">
+  <div class="card accent" style="--sc:var(--c1)"><div class="k">Preventivo</div>Políticas IAM, bloqueio de acesso público, templates aprovados, guardrails.</div>
+  <div class="card accent" style="--sc:var(--c4)"><div class="k">Detectivo</div>Logs de API, mudanças de configuração, alertas, <b>CSPM</b> (Cloud Security Posture Management).</div>
+  <div class="card accent" style="--sc:var(--c6)"><div class="k">Corretivo</div>Revogar credenciais, desfazer a configuração, restaurar dados.</div>
+</div>
+<p><b>Monitoramento e recuperação:</b> visibilidade (logs centralizados) → detecção (permissão nova, acesso público) → contenção (revogar, isolar, preservar evidência) → recuperação (backups testados, RPO/RTO). O provedor oferece os mecanismos, mas <b>quem configura é o cliente</b>.</p>
+
+<details><summary>Estudo de caso: o bucket público (respostas sugeridas)</summary><div>
+<p><b>Cenário:</b> um bucket criado para as imagens do site também guarda relatórios internos, e a política libera leitura pública do bucket inteiro.</p>
+<ol>
+<li><b>O que causou:</b> misturar dados públicos e internos no mesmo bucket e usar uma política ampla (bucket inteiro em vez de um prefixo ou de buckets separados).</li>
+<li><b>Responsabilidade:</b> o provedor garante a infraestrutura e o mecanismo de controle de acesso. A <b>configuração errada é do cliente</b>.</li>
+<li><b>Como evitar que se repita:</b> "Block Public Access" no nível da conta, Policy as Code no pipeline, CSPM detectando buckets públicos, buckets separados por classificação de dado.</li>
+<li><b>Depois do vazamento:</b> fechar o acesso, preservar os logs, avaliar o que foi exposto, notificar conforme a LGPD, revisar o processo.</li>
+</ol>
+</div></details>
+</section>
+
+<!-- ============ 8 GOVERNANÇA ============ -->
+<section class="topic" id="governanca" style="--sc:var(--c8)">
+<div class="topic-head"><div class="num">8</div><div><h2>Governança em nuvem</h2><div class="tag">Aula 22 · ligada ao seminário de Azure Resource Manager</div></div></div>
+
+<p class="lead">A nuvem dá liberdade: alguém cria 30 VMs e esquece, outro abre um banco para a internet, ninguém sabe de quem é cada recurso. A governança evita isso <b>sem exigir aprovação para tudo</b>.</p>
+
+<p><b>Relação com o CMM:</b> nível 3 (<i>Defined</i>: processos padronizados) e nível 4 (<i>Quantitatively Managed</i>: medidos). Primeiro se define o padrão, depois se mede a eficácia.</p>
+
+<div class="vs">
+  <div class="card accent"><h4 style="margin-top:0">Governança</h4>"Define as <b>regras do jogo</b>." Avalia objetivos, estabelece políticas e limites de risco, define quem decide e supervisiona os resultados.</div>
+  <div class="mid">vs</div>
+  <div class="card accent"><h4 style="margin-top:0">Gerenciamento</h4>"<b>Joga o jogo</b>." Planeja, implementa e opera dentro dos limites, monitora e reporta.</div>
+</div>
+
+<div class="grid g2">
+<div class="card"><h4>O que controlar</h4><ul>
+  <li><b>Segurança</b>: quem acessa e modifica.</li>
+  <li><b>Custos</b>: quem consome, quanto e por quê.</li>
+  <li><b>Dados e compliance</b>: LGPD, Marco Civil.</li>
+  <li><b>Arquitetura</b>: serviços e regiões permitidos.</li>
+  <li><b>Operações</b>: detectar e corrigir drift.</li></ul></div>
+<div class="card"><h4>Papéis</h4><ul>
+  <li><b>Negócio</b>: prioriza e <b>aceita riscos</b>.</li>
+  <li><b>Segurança/compliance</b>: define requisitos e verifica.</li>
+  <li><b>Finanças</b>: orçamento.</li>
+  <li><b>Plataforma</b>: implementa padrões e <b>guardrails</b>.</li>
+  <li><b>Times de aplicação</b>: operam e respondem pelo uso.</li></ul></div>
+</div>
+
+<h3>Frameworks</h3>
+<div class="table-wrap"><table>
+<tr><td>COBIT</td><td>Governança e gerenciamento de TI</td></tr>
+<tr><td>ITIL</td><td>Gerenciamento de serviços (destacado pelo professor)</td></tr>
+<tr><td>NIST CSF / RMF</td><td>Cybersecurity Framework e Risk Management Framework</td></tr>
+<tr><td>ISO 27001 / 27005</td><td>Sistema de gestão de segurança (SGSI) / análise de risco</td></tr>
+<tr><td>ISO 27017 / 27018</td><td>Controles para nuvem / dados pessoais em nuvem pública</td></tr>
+<tr><td>CAF</td><td>Cloud Adoption Framework: guia prático de adoção</td></tr>
+</table></div>
+
+<h3>Política → processo → guardrail</h3>
+<div class="steps" style="--sc:var(--c8)">
+  <div class="s"><b>Política</b>"Bancos de produção não podem ter acesso público."</div>
+  <div class="s"><b>Processo</b>Como provisionar, verificar e aprovar exceções.</div>
+  <div class="s"><b>Guardrail</b>Controle técnico que aplica a regra (Policy deny, regra de IAM, firewall).</div>
+</div>
+<p>O objetivo é <b>evitar o erro</b>, não só documentá-lo. Mesmo quem errar não consegue passar do guardrail.</p>
+
+<div class="grid g3">
+  <div class="card accent" style="--sc:var(--c1)"><div class="k">Preventivo</div>Bloqueia a criação de recurso fora do padrão.</div>
+  <div class="card accent" style="--sc:var(--c4)"><div class="k">Detectivo</div>Alerta quando um recurso viola a política.</div>
+  <div class="card accent" style="--sc:var(--c6)"><div class="k">Corretivo</div>Remove a regra indevida. <b>Nem toda correção deve ser automática</b>, porque pode derrubar a disponibilidade.</div>
+</div>
+<p>Ferramentas: <span class="pill">Azure Policy</span><span class="pill">AWS Config</span><span class="pill">SCPs</span><span class="pill">GCP Org Policy</span><span class="pill">Terraform Sentinel</span><span class="pill">OPA</span></p>
+<div class="callout warn"><b class="t">LGPD</b>Quem tem dados pessoais tem obrigação legal de protegê-los, mesmo sem ser o dono deles. A lei não proíbe que um vazamento aconteça, mas exige processos para tentar evitar, mitigar e notificar.</div>
+
+<h3>Mecanismos práticos</h3>
+<div class="grid g3">
+  <div class="card accent"><h4>Landing zone</h4>Ambiente-base padronizado: separa prod, dev e serviços compartilhados, e já vem com identidade, rede, logs, políticas e orçamento. <b>Liberdade com controle.</b></div>
+  <div class="card accent"><h4>IaC × Policy as Code</h4><b>IaC</b> descreve a infraestrutura desejada. <b>PaC</b> descreve <b>regras verificáveis</b>. No pipeline, a política é checada antes do <code>terraform apply</code> (ex.: rejeitar SSH de 0.0.0.0/0). Controles na plataforma continuam necessários para mudanças feitas fora do pipeline.</div>
+  <div class="card accent"><h4>Configuration drift</h4>O Terraform diz "firewall interno", mas alguém mudou pelo portal. <b>Detectar</b>: <code>terraform plan</code> compara o real com o desejado. <b>Corrigir</b>: restaurar o padrão ou aprovar e versionar a mudança.</div>
+</div>
+
+<h3>FinOps</h3>
+<p>Maximizar o <b>valor</b> do consumo com responsabilidade compartilhada. <b>A meta não é gastar o mínimo, e sim gastar com eficiência.</b> Visibilidade (tags de projeto, ambiente e responsável) → controle (orçamentos, alertas, previsão) → otimização (rightsizing, desligar ociosos, compromisso de uso).</p>
+<figure>
+<div style="font-weight:600;margin-bottom:2px">Custo mensal de 20 VMs a US$ 0,20/h</div>
+<div style="color:var(--text-3);font-size:.82rem;margin-bottom:10px">Só computação, cobrança por hora, sem discos</div>
+<svg viewBox="0 0 900 150" role="img" aria-label="Gráfico de barras: ligadas 24 por 7 custam 2880 dólares por mês; só em horário útil custam 704 dólares por mês" id="finopsChart">
+  <line x1="230" y1="10" x2="230" y2="130" stroke="var(--border)"/>
+  <g class="t2" font-size="13">
+    <text x="220" y="44" text-anchor="end">Ligadas 24h × 30 dias</text>
+    <text x="220" y="104" text-anchor="end">Só 8h × 22 dias úteis</text>
+  </g>
+  <path class="fbar" data-tip="24h × 30 dias × 20 VMs × US$ 0,20 = US$ 2.880" d="M230 26 H776 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H230 Z" fill="var(--c1)"/>
+  <path class="fbar" data-tip="8h × 22 dias × 20 VMs × US$ 0,20 = US$ 704" d="M230 86 H360 a4 4 0 0 1 4 4 V110 a4 4 0 0 1 -4 4 H230 Z" fill="var(--c1)"/>
+  <text x="790" y="45" font-size="14" font-weight="700">US$ 2.880</text>
+  <text x="374" y="105" font-size="14" font-weight="700">US$ 704</text>
+  <text x="560" y="105" font-size="13" class="t2">economia de US$ 2.176/mês (≈ 76%)</text>
+</svg>
+</figure>
+
+<div class="grid g2">
+<div class="card"><h4>Dados e conformidade</h4><ul>
+  <li><b>Classificação</b>: público, interno, sensível.</li>
+  <li><b>Ciclo de vida</b>: retenção, backup, descarte.</li>
+  <li><b>Residência</b>: onde fica fisicamente.</li>
+  <li><b>Soberania</b>: que leis se aplicam.</li>
+  <li>LGPD / GDPR.</li></ul>
+  <p>Provedor certificado <b>não torna</b> a aplicação conforme.</p></div>
+<div class="card"><h4>Indicadores</h4><ul>
+  <li>Cobertura de tags (recursos com tag ÷ total).</li>
+  <li>% de conformidade com as políticas.</li>
+  <li>Tempo médio para corrigir violações.</li>
+  <li>Custo por aplicação, transação ou unidade.</li></ul>
+  <p>Cada indicador precisa de responsável, meta e ação.</p></div>
+</div>
+
+<div class="callout exam"><b class="t">Cai na prova: quando a governança atrapalha</b>
+Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os controles não é a resposta.</b> O caminho é um <b>processo de exceção</b>: autorização explícita, <b>escopo e prazo limitados</b>, registro do risco, monitoramento e revisão depois do incidente. Boa governança torna o caminho certo o mais fácil de seguir.</div>
+</section>
+
+<!-- ============ 9 SEMINÁRIOS ============ -->
+<section class="topic" id="seminarios" style="--sc:var(--text-3)">
+<div class="topic-head"><div class="num">9</div><div><h2>Os 12 seminários</h2><div class="tag">Agrupados pelo tema da aula a que cada um se liga</div></div></div>
+
+<h3>Automação e IaC <span class="pill">liga à aula 15</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c2)">
+  <h4>Ansible</h4>
+  <div class="what">Configura várias máquinas a partir de YAML. Projeto open source mantido pela Red Hat.</div>
+  <ul>
+    <li><b>Agentless</b> (SSH + Python nos nós), modelo <b>push</b> (o nó de controle envia).</li>
+    <li><b>Nó de controle</b> (manager: Ansible, inventário, playbooks) × <b>nós gerenciados</b> (workers).</li>
+    <li><b>Inventário</b> <code>hosts.ini</code>: grupos (<code>[workers]</code>), variáveis (<code>[workers:vars]</code>) e o grupo <code>all</code>, que sempre existe.</li>
+    <li><b>Ad-hoc</b>: <code>ansible workers -i hosts.ini -b -m apt -a "name=htop state=present"</code>. <code>-m</code> é o módulo, <code>-a</code> os argumentos, <code>-b</code> o become (sudo).</li>
+    <li>Cada execução: lê o inventário → abre SSH → copia um módulo Python temporário → executa e apaga → devolve <b>ok / changed / failed</b>.</li>
+    <li>Paralelismo padrão de <b>5 forks</b>.</li>
+    <li>Idempotência: a 1ª execução dá <code>changed=2</code>, a 2ª dá <code>changed=0</code>.</li>
+    <li><b>Vagrant cria</b> as VMs e <b>Ansible configura</b>. Na nuvem, só o inventário muda.</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c2)">
+  <h4>Terraform</h4>
+  <div class="what">Descreve a infraestrutura em código. O Terraform mostra o plano e cria o resto.</div>
+  <ul>
+    <li>Problema da infra manual: esquecimento, inconsistência ("na minha máquina funciona"), lentidão.</li>
+    <li>IaC fica <b>versionada, revisada, reprodutível e documentada</b>.</li>
+    <li><b>Imperativo</b> (passo a passo; rodar de novo pode duplicar) × <b>declarativo</b> ("quero 1 container na 8080"; rodar de novo não muda nada).</li>
+    <li><b>Resource</b> (tipo + nome) e <b>provider</b> (adaptador para a API).</li>
+    <li><b>State</b>: código × state × infra real. O <code>plan</code> compara e o <code>apply</code> muda só a diferença.</li>
+    <li><b>Grafo de dependências</b>: ninguém diz a ordem. Como o container cita a imagem e a rede, elas são criadas antes e em paralelo (<code>terraform graph</code>).</li>
+    <li>2023: licença mudou para <b>BSL</b> e surgiu o fork <b>OpenTofu</b> (Linux Foundation).</li>
+    <li>Comparado com <b>Ansible</b> (configura), <b>CloudFormation/Bicep</b> (uma nuvem só) e <b>Pulumi</b> (Python/TS).</li>
+  </ul>
+  <div class="key">"O Terraform é idempotente porque é declarativo e tem state."</div>
+</div>
+</div>
+
+<h3>Testes e CI/CD <span class="pill">liga às aulas 15 e 17</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c4)">
+  <h4>Jenkins</h4>
+  <div class="what">Servidor de automação open source em Java (nome Jenkins desde 2011) que orquestra CI/CD.</div>
+  <ul>
+    <li>CI: integrar várias vezes ao dia. <b>Fail fast</b>: bug achado logo é barato de corrigir.</li>
+    <li>Delivery (alguém decide publicar) × Deployment (vai direto): a diferença é a aprovação humana.</li>
+    <li><b>Controller</b> (o cérebro: agenda, monitora, interface web, não roda build pesado) × <b>agents</b> (os músculos), conectados por <b>SSH, JNLP/inbound ou WebSocket</b>.</li>
+    <li>Agentes <b>Docker</b>: ambiente limpo, idêntico e descartável. No <b>Kubernetes</b>, cada build ganha um pod efêmero, e fila vazia significa zero agentes.</li>
+    <li><b>Pipeline as code</b>: <code>Jenkinsfile</code> no repositório, no lugar dos Freestyle jobs configurados por clique.</li>
+    <li><b>Declarativo</b> (o que fazer, estruturado, validado antes de rodar) × <b>scriptado</b> (Groovy livre, erro só aparece na execução).</li>
+    <li>2.000+ plugins. <b>Polling</b> (Jenkins pergunta) × <b>webhook</b> (GitHub avisa).</li>
+    <li>Contras: <b>plugin hell</b>, pesado, interface datada, ~60% dos plugins desatualizados.</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c4)">
+  <h4>Robot Framework</h4>
+  <div class="what">Framework open source de automação de testes <b>keyword-driven</b>.</div>
+  <ul>
+    <li>Arquivo <code>.robot</code> com seções <code>*** Settings ***</code> (bibliotecas) e <code>*** Test Cases ***</code>.</li>
+    <li>Palavras-chave legíveis → motor + bibliotecas <b>Python</b> → relatório <b>HTML/XML</b> nativo.</li>
+    <li>Por que não só Python: padronização, logs nativos, curva de aprendizado menor.</li>
+    <li>Em cloud: valida infraestrutura dinâmica, roda em <b>pipelines CI/CD</b> e testa a própria IaC (checar os recursos que o Terraform criou).</li>
+    <li>Bibliotecas: RequestsLibrary (APIs), integrações com nuvem.</li>
+    <li><b>Prós</b>: legibilidade, relatórios prontos, ecossistema, reuso de keywords.</li>
+    <li><b>Contras</b>: lógica complexa fica verbosa, mais lento que teste unitário, debug limitado, dependência de bibliotecas.</li>
+  </ul>
+</div>
+</div>
+
+<h3>Monitoramento <span class="pill">liga à aula 16</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c3)">
+  <h4>Prometheus</h4>
+  <div class="what">Monitoramento e alertas open source, baseado em métricas de séries temporais.</div>
+  <ul>
+    <li>Modelo <b>pull</b>: o servidor faz <b>scrape</b> por HTTP em intervalo fixo. Vantagens: controle central da carga, sabe na hora se o alvo caiu, fácil testar no navegador.</li>
+    <li><b>Push</b> é melhor para jobs curtos (batch) e redes com firewall restrito.</li>
+    <li><b>Exporters</b> traduzem sistemas que não expõem métricas. <code>node_exporter</code> fica na porta <b>9100</b>, em <code>/metrics</code>.</li>
+    <li>Métricas: <b>counter</b> (só sobe), <b>gauge</b> (sobe e desce), <b>histogram</b> (faixas, percentil calculado no servidor), <b>summary</b> (percentil calculado na aplicação).</li>
+    <li><b>PromQL</b>: filtro por labels, janelas de tempo, funções (taxa, soma).</li>
+    <li>Service discovery, <b>Alertmanager</b> (agrupa e roteia alertas), <b>Grafana</b> (dashboards). Combina com Kubernetes por causa dos labels e do Operator/CRDs.</li>
+    <li><b>Recording rules</b> (pré-calculam, ex.: <code>cpu_usage_percent</code>) × <b>alert rules</b> (InstanceDown 30 s, HighCPU &gt; 80% por 2 min).</li>
+  </ul>
+  <div class="key">⚠️ <b>Não usar para faturamento</b> (é amostragem, não registra cada evento) <b>nem para logs ou traces</b> (para isso existem Loki e Jaeger). Liga com a diferença entre metering e billing da aula 16.</div>
+</div>
+<div class="sem" style="--sc:var(--c3)">
+  <h4>Como o Prometheus se encaixa na aula 16</h4>
+  <figure style="margin:0;border:none;padding:0">
+  <svg viewBox="0 0 440 280" role="img" aria-label="Arquitetura do Prometheus com exporters, servidor, Alertmanager e Grafana">
+    <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+    <g font-size="11">
+      <rect x="10" y="20" width="120" height="34" rx="7" class="box"/><text x="70" y="41" text-anchor="middle">node_exporter :9100</text>
+      <rect x="10" y="66" width="120" height="34" rx="7" class="box"/><text x="70" y="87" text-anchor="middle">app (prom-client)</text>
+      <rect x="10" y="112" width="120" height="34" rx="7" class="box"/><text x="70" y="133" text-anchor="middle">outros alvos</text>
+      <rect x="180" y="56" width="120" height="56" rx="10" fill="var(--c3)"/><text x="240" y="80" text-anchor="middle" font-weight="700" style="fill:#fff">Prometheus</text><text x="240" y="96" text-anchor="middle" style="fill:#fff">TSDB + regras</text>
+      <path class="ln" d="M176 70 L134 37" marker-end="url(#ar6)"/><path class="ln" d="M176 84 L134 83" marker-end="url(#ar6)"/><path class="ln" d="M176 98 L134 129" marker-end="url(#ar6)"/>
+      <text x="155" y="168" text-anchor="middle" class="t3">scrape (pull) →</text>
+      <rect x="330" y="30" width="100" height="34" rx="7" class="box"/><text x="380" y="51" text-anchor="middle">Grafana</text>
+      <rect x="330" y="104" width="100" height="34" rx="7" class="box"/><text x="380" y="125" text-anchor="middle">Alertmanager</text>
+      <path class="ln" d="M300 72 L326 50" marker-end="url(#ar6)"/><path class="ln" d="M300 96 L326 118" marker-end="url(#ar6)"/>
+      <text x="380" y="160" text-anchor="middle" class="t3">Slack / e-mail</text>
+    </g>
+    <g font-size="11.5">
+      <text x="10" y="200" class="t2">• Alimenta o <tspan font-weight="700">SLA Monitor</tspan> e o failover (detecção de falha)</text>
+      <text x="10" y="222" class="t2">• Métricas de CPU e RPS servem ao <tspan font-weight="700">auto scaling</tspan></text>
+      <text x="10" y="244" class="t2">• <tspan font-weight="700">Não</tspan> substitui o Pay-per-use (precisa de cada evento)</text>
+      <text x="10" y="266" class="t2">• <tspan font-weight="700">Não</tspan> é Audit Monitor (logs ficam no ELK/Loki)</text>
+    </g>
+  </svg>
+  </figure>
+</div>
+</div>
+
+<h3>Serverless (FaaS) <span class="pill">liga aos modelos de serviço e à aula 16</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c1)">
+  <h4>AWS Lambda</h4>
+  <div class="what">Computação serverless orientada a eventos (lançada em 2014). Você manda o código e a AWS cuida do resto.</div>
+  <ul>
+    <li>Evolução: on-prem → IaaS (EC2) → containers → <b>FaaS</b>. A cada etapa, o provedor assume mais.</li>
+    <li>Origens de eventos: API Gateway, upload no S3, SQS/Kinesis, EventBridge (agendamento).</li>
+    <li><code>handler(event, context)</code>. A execution role do IAM define o acesso. Layers são bibliotecas compartilhadas.</li>
+    <li>Ciclo: <b>INIT</b> (microVM <b>Firecracker</b>, código fora do handler) → <b>INVOKE</b> (ambiente "quente" reaproveitado) → <b>SHUTDOWN</b>.</li>
+    <li><b>Cold start</b>: a 1ª chamada paga o INIT. Reduz com pacote menor, <b>Provisioned Concurrency</b> ou <b>SnapStart</b>.</li>
+    <li>Concorrência: <b>1.000 por região</b> (padrão). <b>Reserved</b> garante e limita uma fatia; <b>Provisioned</b> deixa ambientes pré-aquecidos.</li>
+    <li>Cobrança: <b>US$ 0,20 por 1M de requisições + GB-s</b>. Ex.: 10M chamadas × 512 MB × 200 ms ≈ US$ 18,67/mês.</li>
+    <li>Limites: <b>15 min</b>, 128 MB a <b>10 GB</b> de memória, payload de 6 MB. É <b>stateless</b>: estado vai para S3, DynamoDB ou RDS.</li>
+    <li>Boas práticas: funções pequenas, SDK fora do handler, menor privilégio, <b>idempotência</b> (eventos podem repetir).</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c1)">
+  <h4>Azure Functions</h4>
+  <div class="what">Serverless da Microsoft (2016). "O servidor existe, mas não é seu."</div>
+  <ul>
+    <li>Problema: capacidade fixa para uma demanda que oscila (ociosa de madrugada, sobrecarregada no pico).</li>
+    <li>Fluxo: <b>evento → trigger → função → binding → serviço</b>.</li>
+    <li><b>Trigger: exatamente 1 por função.</b> Bindings de entrada e saída são opcionais e dispensam código de conexão.</li>
+    <li><b>Function App</b>: agrupa funções que compartilham configuração e plano.</li>
+    <li>Triggers: <b>HTTP</b> (resposta em até <b>230 s</b>), <b>Timer</b> (CRON), <b>Blob</b> (arquivo novo), <b>fila/Service Bus</b> (tenta de novo se falhar).</li>
+    <li>Planos: <b>Flex Consumption</b> (recomendado, escala a zero), <b>Consumption</b> (legado, <b>10 min</b>), <b>Premium</b> (pré-aquecido, sem cold start), <b>Dedicated</b> (App Service).</li>
+    <li>A demo de miniaturas mostra o valor real: ninguém chama a função, ela <b>reage ao evento</b>, e mil fotos viram mil execuções paralelas.</li>
+  </ul>
+  <div class="key">Regra prática: se o código passa a maior parte do tempo <b>esperando um evento</b>, use Functions. Se passa o tempo todo <b>trabalhando</b>, use container ou VM.</div>
+</div>
+</div>
+<div class="table-wrap"><table>
+<tr><th></th><th>FaaS (Lambda / Functions)</th><th>Containers (ECS, AKS, Container Apps)</th><th>VM (EC2)</th></tr>
+<tr><td>Você gerencia</td><td>Só o código</td><td>Imagem e serviço</td><td>SO completo</td></tr>
+<tr><td>Escala</td><td>Automática por evento, até zero</td><td>Configurável por regras</td><td>Auto Scaling configurado</td></tr>
+<tr><td>Cobrança</td><td>Por requisição + tempo × memória</td><td>vCPU, memória e tempo</td><td>Por instância ligada</td></tr>
+<tr><td>Duração</td><td>Limitada (15 min / 10 min)</td><td>Ilimitada</td><td>Ilimitada</td></tr>
+<tr><td>Ideal para</td><td>Eventos, tráfego variável</td><td>Serviços contínuos, portabilidade</td><td>Controle total, legado, carga 24h</td></tr>
+<tr><td>Contras</td><td>Cold start, lock-in, caro se a carga for constante, debug difícil</td><td>Orquestração é sua</td><td>Ociosidade, patches</td></tr>
+</table></div>
+
+<h3>Gestão de segredos <span class="pill">liga à aula 21</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c7)">
+  <h4>Azure Key Vault</h4>
+  <div class="what">Cofre criptográfico gerenciado pela Microsoft para chaves, segredos e certificados.</div>
+  <ul>
+    <li>O problema: senha removida num commit continua no <b>histórico do git</b>, <code>.env</code> vaza em imagens ou logs, e uma connection string compartilhada impede auditar ou revogar (<b>secret sprawl</b>).</li>
+    <li>O código guarda <b>só a URI do cofre</b>, nunca o valor.</li>
+    <li>Três tipos: <b>Secrets</b> (até 25 KB: senhas, API keys), <b>Keys</b> (RSA/EC; a chave privada <b>nunca sai</b> do cofre, que assina e cifra remotamente) e <b>Certificates</b> (renovação automática com a CA).</li>
+    <li>Identificação: a app usa <b>managed identity</b> e o <b>Entra ID</b> emite o token. Fora do Azure: federação ou certificado X.509.</li>
+    <li>Autorização: <b>RBAC</b> "Key Vault Secrets User" (só leitura). Rede: <b>firewall</b> ou <b>Private Endpoint</b>.</li>
+    <li>Boas práticas: <b>um cofre por ambiente</b>, rotação com data de expiração, <b>soft delete + purge protection</b>, versionamento, menor privilégio, nenhum segredo no Git, IaC ou tfstate.</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c7)">
+  <h4>HashiCorp Vault</h4>
+  <div class="what">Gerenciamento centralizado de segredos baseado em identidade.</div>
+  <ul>
+    <li>Combate o <b>secret sprawl</b>: falta de visibilidade, credenciais eternas, falta de auditoria.</li>
+    <li><b>Estáticos</b> (motor KV, chave-valor cifrado) × <b>dinâmicos</b> (o segredo só é criado quando alguém pede).</li>
+    <li><b>Lease</b>: todo segredo dinâmico tem ID e TTL, com <b>renovação</b> e <b>revogação</b> (em caso de invasão).</li>
+    <li><b>Transit</b>: criptografia como serviço. A app não guarda a chave.</li>
+    <li><b>Seal/unseal</b>: o Vault inicia <b>selado</b> e a chave mestra não fica salva. Para abrir, usa o <b>Shamir Secret Sharing</b> (várias partes da chave).</li>
+    <li><b>Barreira AES-256-GCM</b>: o storage nunca é confiável, tudo passa cifrado. <b>"Tudo é path"</b> (<code>/auth/{metodo}/login</code>).</li>
+    <li>O auth method só valida a identidade, e tudo converge num <b>Vault Token</b>. <b>Service</b> (stateful, renovável, em árvore) × <b>batch</b> (stateless, para escala alta).</li>
+    <li><b>Secret Zero</b>: com que credencial a app entra no Vault? Resposta: <b>AppRole</b> = Role ID (estático, vem no deploy) + Secret ID (uso único, TTL curto, entregue por outro canal).</li>
+    <li>Políticas HCL <b>deny-by-default</b>. <b>Audit device</b> com HMAC, que bloqueia o Vault se o log falhar.</li>
+  </ul>
+</div>
+</div>
+<div class="table-wrap"><table>
+<tr><th></th><th>Azure Key Vault</th><th>HashiCorp Vault</th></tr>
+<tr><td>Modelo</td><td>Serviço gerenciado (só Azure)</td><td>Software que você opera (multi-cloud e on-prem)</td></tr>
+<tr><td>Identidade</td><td>Managed identity + Entra ID</td><td>Auth methods plugáveis (OIDC, K8s, AppRole…) que viram um token</td></tr>
+<tr><td>Segredos dinâmicos</td><td>Não (rotação e versionamento)</td><td>Sim, com lease, renovação e revogação</td></tr>
+<tr><td>Proteção da chave mestra</td><td>Hierarquia de chaves gerenciada (HSM opcional)</td><td>Seal/unseal com Shamir</td></tr>
+<tr><td>Autorização</td><td>Azure RBAC</td><td>Políticas HCL deny-by-default</td></tr>
+</table></div>
+
+<h3>Plataforma, governança e rede <span class="pill">liga às aulas 21, 22 e P1</span></h3>
+<div class="sem-grid">
+<div class="sem" style="--sc:var(--c8)">
+  <h4>Azure Resource Manager (ARM)</h4>
+  <div class="what">Camada de implantação e gestão do Azure (2014). <b>Toda requisição</b> (portal, CLI, SDK, REST) passa por ele.</div>
+  <ul>
+    <li>NIST: gerenciar recursos = <b>provisionar, atribuir, liberar, medir</b>.</li>
+    <li>Substituiu o modelo clássico. Criou o <b>resource group</b> e o suporte a tags.</li>
+    <li>Escopos: <b>management group → subscription → resource group → resource</b>.</li>
+    <li><b>Control plane</b> (passa pelo ARM: criar uma storage account) × <b>data plane</b> (vai direto ao endpoint: ler e gravar blobs).</li>
+    <li><b>Bicep</b> (declarativo) → <b>template ARM (JSON)</b> → <b>what-if</b> (prévia) → deploy <b>incremental</b> (padrão, recomendado) ou <b>completo</b> (apaga o que não está no template).</li>
+    <li>Resource manager de nuvem (o que existe e quem acessa) ≠ <b>gerenciador de cluster</b> (YARN, Mesos, Borg, K8s: quem usa qual CPU).</li>
+    <li>Equivalentes: GCP (org → pastas → projetos), AWS (OUs + SCPs, CloudFormation), OCI (compartments).</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c8)">
+  <h4>Os 4 mecanismos de governança do ARM</h4>
+  <div class="table-wrap" style="margin:6px 0"><table>
+  <tr><th>Mecanismo</th><th>Pergunta</th><th>Herança</th></tr>
+  <tr><td>RBAC</td><td>Quem pode agir?</td><td>Herdado</td></tr>
+  <tr><td>Policy</td><td>Que estado de recurso é aceitável?</td><td>Vale no escopo</td></tr>
+  <tr><td>Lock</td><td>Pode excluir ou modificar?</td><td>Herdado</td></tr>
+  <tr><td>Tag</td><td>Como identificar e organizar?</td><td><b style="color:var(--bad)">Não é herdada</b></td></tr>
+  </table></div>
+  <ul>
+    <li><b>RBAC</b> = principal + role + scope. Modelo <b>aditivo</b>, e deny assignment vence.</li>
+    <li><b>Policy</b> olha <b>como o recurso fica</b>, não quem age. Mesmo um <b>Owner</b> pode ser barrado por ela. Effects: deny, audit, modify, append, deployIfNotExists…</li>
+    <li><b>Lock</b>: <i>CanNotDelete</i> / <i>ReadOnly</i>. Vale para todos, até o Owner, mas <b>só no control plane</b>: um ReadOnly no SQL Server não impede mudar os dados.</li>
+    <li><b>Tag</b>: até 50 pares. Para propagar, usa-se Policy (Modify/Append) ou IaC. Não guarde dado sensível em tag.</li>
+  </ul>
+</div>
+<div class="sem" style="--sc:var(--c6)">
+  <h4>OpenStack</h4>
+  <div class="what">Plataforma open source para <b>montar a própria nuvem</b>, geralmente privada.</div>
+  <ul>
+    <li>Transforma hardware num pool com VMs, redes e discos sob demanda, cotas por projeto e API para tudo.</li>
+    <li>Componentes:
+      <span class="pill">Nova: compute</span><span class="pill">Neutron: rede</span><span class="pill">Keystone: identidade</span><span class="pill">Glance: imagens</span><span class="pill">Cinder: block</span><span class="pill">Swift: objetos</span><span class="pill">Horizon: painel</span><span class="pill">Placement: inventário</span></li>
+    <li>Criar uma VM: <b>Horizon</b> (pedido) → <b>Keystone</b> (autentica) → <b>Nova + Placement</b> (escolhe o host) → <b>Glance</b> (imagem) → <b>Neutron</b> (rede) → VM ativa. O <b>Cinder</b> entra se precisar de volume.</li>
+    <li>× AWS: você opera, sem licença (custo de operação), controle total.</li>
+    <li>Use quando o controle dos dados é requisito, já há hardware e há equipe. Evite com equipe pequena ou demanda muito variável.</li>
+  </ul>
+  <div class="key">Liga com a aula 14: <b>Cinder = block</b>, <b>Swift = object</b>.</div>
+</div>
+<div class="sem" style="--sc:var(--c6)">
+  <h4>VMware NSX</h4>
+  <div class="what">Um "hypervisor para a rede": switch, roteador, firewall, NAT, VPN e LB viram software.</div>
+  <ul>
+    <li>Problema: a VM sobe em minutos e a rede leva dias. Firewall só na borda, regras presas ao IP.</li>
+    <li><b>Três planos</b>: gerenciamento (NSX Manager, API REST, cluster de 3), <b>controle</b> (calcula tabelas e regras), <b>dados</b> (ESXi e Edges encaminham pacotes). Se o controle cai, o tráfego existente continua.</li>
+    <li><b>Underlay</b> (rede física, só precisa entregar IP, <b>MTU ≥ 1600</b>) × <b>overlay</b> (segmentos lógicos com <b>VNI</b>).</li>
+    <li>Encapsulamento <b>Geneve</b> (UDP <b>6081</b>) entre <b>TEPs</b> (Tunnel Endpoints).</li>
+    <li><b>Tier-0</b>: norte-sul, saída do datacenter, <b>BGP</b>, no Edge. <b>Tier-1</b>: um por aplicação ou cliente, leste-oeste distribuído.</li>
+    <li><b>Microssegmentação com DFW</b>: firewall no kernel, na vNIC de cada VM. Regras por <b>tag</b> (VM nova herda as regras). <b>Zero trust</b>, bloqueia movimento lateral.</li>
+    <li><b>NSX VPC</b> (VCF 9): rede self-service, como VPC na AWS.</li>
+    <li>Contras: custo (assinatura VCF), complexidade, lock-in Broadcom.</li>
+  </ul>
+</div>
+</div>
+</section>
+
+<!-- ============ 10 CONEXÕES ============ -->
+<section class="topic" id="conexoes" style="--sc:var(--text-3)">
+<div class="topic-head"><div class="num">10</div><div><h2>Conexões entre temas</h2><div class="tag">Ideias que aparecem em mais de uma aula ou seminário</div></div></div>
+
+<div class="table-wrap"><table>
+<tr><th>Ideia</th><th>Onde aparece</th><th>Resumo</th></tr>
+<tr><td>Idempotência / estado desejado</td><td>Aula 15, Ansible, Terraform, Lambda</td><td>Rodar de novo não muda nada. A ferramenta compara o atual com o desejado. Em serverless, o evento pode chegar duplicado.</td></tr>
+<tr><td>Declarativo × imperativo</td><td>Aula 15, Terraform, ARM/Bicep, Jenkins</td><td>"O que" × "como". Pipeline declarativo × scriptado no Jenkins.</td></tr>
+<tr><td>Drift / state</td><td>Terraform, aula 22</td><td>O real diverge do código. <code>terraform plan</code> detecta.</td></tr>
+<tr><td>Plano de controle × de dados</td><td>Aula 21, ARM, NSX</td><td>Gerenciar o recurso × usar o recurso. Lock do ARM só protege o controle. No NSX, o dado continua fluindo se o controle cair.</td></tr>
+<tr><td>Segredos fora do código</td><td>Aula 21, Key Vault, Vault, Lambda</td><td>Identidade gerenciada + cofre. Secret zero. Nada no Git ou no tfstate.</td></tr>
+<tr><td>Least privilege / identidade de workload</td><td>Aula 21, Key Vault (Secrets User), Vault (políticas), ARM (RBAC), Lambda (execution role)</td><td>Cada automação tem identidade própria com o mínimo de permissão.</td></tr>
+<tr><td>Preventivo / detectivo / corretivo</td><td>Aulas 21 e 22, Azure Policy (deny / audit / modify)</td><td>Bloquear antes, alertar depois, corrigir com cuidado.</td></tr>
+<tr><td>Zero trust / microssegmentação</td><td>Aula 21, NSX DFW</td><td>Ninguém é confiável só por estar "dentro".</td></tr>
+<tr><td>CI/CD e testes</td><td>Aula 17, Jenkins, Robot</td><td>Integrar sempre, testar automaticamente, aprovar (ou não) antes da produção.</td></tr>
+<tr><td>Monitorar × medir × auditar</td><td>Aula 16, Prometheus</td><td>Métricas (Prometheus) ≠ billing (precisa de cada evento) ≠ auditoria (quem fez o quê).</td></tr>
+<tr><td>Tipos de storage</td><td>Aula 14, OpenStack, Lambda</td><td>Cinder/EBS = block · Swift/S3 = object · estado da Lambda vai para S3 ou DynamoDB.</td></tr>
+<tr><td>Escala até zero / elasticidade</td><td>Aula 16, Lambda, Functions, Jenkins no K8s</td><td>Recurso só existe enquanto há trabalho.</td></tr>
+<tr><td>Hierarquia de escopos e herança</td><td>Aula 22 (landing zone), ARM, GCP/AWS/OCI</td><td>Políticas aplicadas no topo valem para tudo abaixo (exceto tags no Azure).</td></tr>
+</table></div>
+</section>
+
+<!-- ============ 11 REVISÃO ============ -->
+<section class="topic" id="revisao" style="--sc:var(--text-3)">
+<div class="topic-head"><div class="num">11</div><div><h2>Perguntas de revisão</h2><div class="tag">Tente responder antes de abrir. As marcadas com ★ são dos slides de revisão do professor.</div></div></div>
+
+<h4>Armazenamento e automação</h4>
+<details><summary>Qual storage usar para o disco de um banco de dados? E para backups?</summary><div>Banco: <b>block</b> (baixa latência, IOPS alto, escrita aleatória). Backups: <b>object</b> (barato por GB, escala, objeto inteiro, versionamento).</div></details>
+<details><summary>Qual a diferença principal entre file e block?</summary><div>O <b>acesso compartilhado</b>: file foi feito para vários clientes acessarem pastas ao mesmo tempo (NFS/SMB). Block é um disco "cru" anexado a uma máquina, mais rápido.</div></details>
+<details><summary>Dê exemplos de operações idempotentes e não idempotentes.</summary><div>Idempotentes: GET, PUT, <code>SET nome='Maria'</code>, trava do carro, <code>apt state=present</code>. Não idempotentes: POST, <code>saldo = saldo + 10</code>, um script imperativo que cria um recurso sem verificar se já existe.</div></details>
+<details><summary>Para que serve o tfstate e por que guardá-lo remotamente com lock?</summary><div>É a memória do Terraform (o que ele criou), usada para comparar com o código e com a infra real. Remoto, a equipe compartilha o mesmo estado. O lock impede duas pessoas aplicando ao mesmo tempo e corrompendo o estado. Não deve ir para o Git, porque pode conter segredos.</div></details>
+
+<h4>Mecanismos especializados</h4>
+<details><summary>Diferencie cooldown e histerese.</summary><div><b>Cooldown</b> é um <i>tempo</i> de espera depois de uma ação de escala. <b>Histerese</b> são <i>limites diferentes</i> para subir e descer (ex.: sobe em 80%, desce em 40%). Os dois evitam oscilação.</div></details>
+<details><summary>Por que balancear por DNS é ruim para failover, mas bom para GeoDNS?</summary><div>O cache de DNS demora a expirar, então clientes continuam indo a um servidor que caiu. Para geolocalização, a resposta muda conforme a origem e manda cada um ao datacenter mais próximo.</div></details>
+<details><summary>RTO × RPO?</summary><div>RTO: tempo máximo para voltar ao ar. RPO: perda máxima de dados, em tempo (ligada à frequência de backup e replicação).</div></details>
+<details><summary>O que é split-brain e como evitar?</summary><div>Dois nós se acham primários e escrevem ao mesmo tempo. Evita-se com <b>quorum</b> (maioria decide), <b>witness</b> (voto de desempate em clusters de 2 nós) e <b>fencing/STONITH</b> (isolar ou desligar o outro nó).</div></details>
+<details><summary>Liveness × readiness?</summary><div>Liveness falhou: o container é <b>reiniciado</b>. Readiness falhou: o pod <b>sai do balanceamento</b>, sem reiniciar.</div></details>
+
+<h4>DevOps, projetos e consultoria</h4>
+<details><summary>Continuous Delivery × Continuous Deployment?</summary><div>Delivery: sempre pronto para publicar, mas a produção pode depender de aprovação manual. Deployment: passou nos testes, vai automaticamente para produção.</div></details>
+<details><summary>WBS × Gantt × caminho crítico?</summary><div>WBS = o que entregar (decomposição). Gantt = cronograma (quando e em que ordem). Caminho crítico = a sequência que define a duração mínima. O Gantt não é exclusivo do Waterfall.</div></details>
+<details><summary>Transforme "o sistema não pode parar" em requisito.</summary><div>"Disponibilidade mensal ≥ 99,9%, com janela de manutenção e exclusões definidas", com critério de aceite medido por monitoramento e relatório mensal.</div></details>
+
+<h4>Segurança e governança</h4>
+<details><summary>★ O que muda na responsabilidade de segurança entre IaaS, PaaS e SaaS?</summary><div>Quanto mais alto o modelo, mais camadas ficam com o provedor. IaaS: o cliente cuida do SO, das aplicações, dos dados e da rede lógica. PaaS: o cliente cuida do código, dos dados, dos acessos e das configurações. SaaS: o cliente ainda responde por usuários, dados e configurações de compartilhamento.</div></details>
+<details><summary>★ Por que multitenancy e hypervisors tornam o isolamento central na nuvem?</summary><div>Vários clientes compartilham o mesmo hardware. Uma falha de isolamento (no hypervisor, no kernel compartilhado dos containers ou no plano de controle) afeta <b>vários clientes ao mesmo tempo</b>.</div></details>
+<details><summary>★ Qual a relação entre APIs, IAM e configurações incorretas?</summary><div>Tudo é criado por API, e o IAM decide quem pode chamar cada uma. Uma credencial com permissão demais, usada por automação ou IaC com erro, replica uma configuração errada (bucket público, porta aberta) em muitos recursos em minutos.</div></details>
+<details><summary>★ Quais controles evitariam a exposição acidental de um bucket?</summary><div>Preventivos: bloqueio de acesso público no nível da conta, Policy as Code no pipeline, buckets separados por classificação. Detectivos: CSPM e alertas de mudança de política. Corretivos: remover o acesso público e revogar credenciais.</div></details>
+<details><summary>★ Governança × gerenciamento?</summary><div>Governança define as regras do jogo (políticas, limites de risco, quem decide) e supervisiona. Gerenciamento joga o jogo: opera dentro desses limites e reporta.</div></details>
+<details><summary>★ Como uma landing zone reduz riscos?</summary><div>Cada conta ou assinatura nova já nasce com identidade, rede, logs, políticas e orçamento padronizados, e com prod separado de dev. As equipes ganham autonomia sem começar do zero nem fora do padrão.</div></details>
+<details><summary>★ IaC × Policy as Code?</summary><div>IaC descreve <b>a infraestrutura</b> desejada. Policy as Code descreve <b>regras</b> que essa infraestrutura precisa cumprir, verificadas automaticamente (ex.: no pipeline, antes do apply).</div></details>
+<details><summary>★ Um alerta de orçamento impede novos gastos?</summary><div><b>Não.</b> É um controle <b>detectivo</b>: avisa, mas não bloqueia. Para bloquear, é preciso um controle preventivo (política, cota, automação que desliga recursos).</div></details>
+<details><summary>★ Como tratar uma exceção de segurança em produção?</summary><div>Com um processo de exceção: autorização explícita de quem pode aceitar o risco, escopo e prazo limitados, registro do risco, monitoramento durante a vigência e revisão depois. Nunca desligando todos os controles.</div></details>
+
+<h4>Seminários</h4>
+<details><summary>Por que o Ansible é agentless e o que os nós precisam ter?</summary><div>Conecta por SSH, envia um módulo Python temporário, executa e apaga. Os nós só precisam de <b>SSH + Python</b>.</div></details>
+<details><summary>O que é cold start e como reduzir na Lambda e no Functions?</summary><div>Latência da primeira chamada, que precisa criar o ambiente (fase INIT). Na Lambda: Provisioned Concurrency, SnapStart, pacote menor. No Functions: plano Premium ou Always Ready no Flex.</div></details>
+<details><summary>Quantos triggers uma Azure Function pode ter?</summary><div><b>Exatamente um.</b> Bindings são opcionais e podem ser vários.</div></details>
+<details><summary>O que é o problema do Secret Zero e como o Vault resolve?</summary><div>Para pegar segredos no Vault, a app precisa de uma credencial inicial. O AppRole divide essa credencial em Role ID (estático, vem no deploy) e Secret ID (efêmero, uso único, entregue por outro canal). Nenhum dos dois autentica sozinho.</div></details>
+<details><summary>Um Owner no Azure pode ser bloqueado? Por quê?</summary><div>Sim. O <b>Policy</b> avalia o estado do recurso, não quem age, e um <b>Lock</b> vale para todos os usuários. RBAC, Policy e Lock são camadas independentes.</div></details>
+<details><summary>Qual mecanismo do ARM não é herdado?</summary><div>A <b>tag</b>. Para propagar, usa-se Policy (Modify/Append), IaC ou tag inheritance do Cost Management (só para relatórios).</div></details>
+<details><summary>Por que não usar Prometheus para faturamento?</summary><div>Ele trabalha com amostragem (scrapes periódicos) e não garante registrar cada evento. Faturamento exige precisão de 100% por evento.</div></details>
+<details><summary>Tier-0 × Tier-1 no NSX?</summary><div>Tier-0: norte-sul (entra e sai do datacenter), faz BGP com o roteador físico e roda no Edge. Tier-1: um por aplicação ou cliente, faz roteamento leste-oeste distribuído no próprio host.</div></details>
+<details><summary>Quais componentes do OpenStack correspondem a block e object storage?</summary><div><b>Cinder</b> = block (volumes persistentes). <b>Swift</b> = object.</div></details>
+<details><summary>Pipeline declarativo × scriptado no Jenkins?</summary><div>Declarativo: estrutura fixa (pipeline, stages, steps), foca no "o que", erros validados antes de rodar. Scriptado: Groovy livre, foca no "como", erros só na execução. Dá para misturar com <code>script { }</code>.</div></details>
+</section>
+
+<p style="color:var(--text-3);font-size:.82rem;margin-top:60px">Fonte: notes-p2.md (aulas 14 a 22), resumo-p2.md e os slides dos 12 seminários em notes/seminarios. Os vídeos de demonstração não foram considerados.</p>
+</main>
+</div>
+<div class="bar-tip" id="tip" role="tooltip"></div>
+<script>
+(function(){
+  // theme toggle
+  var btn=document.getElementById('themeBtn'), root=document.documentElement;
+  try{var saved=localStorage.getItem('p2-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('p2-theme',next);}catch(e){}
+  });
+  // active nav link
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.remove('active')}); var a=map[e.target.id]; if(a)a.classList.add('active');}
+    });},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('section.topic').forEach(function(s){io.observe(s)});
+  }
+  // bar tooltips
+  var tip=document.getElementById('tip');
+  document.querySelectorAll('.fbar').forEach(function(b){
+    b.style.cursor='default';
+    b.addEventListener('mousemove',function(ev){tip.textContent=b.getAttribute('data-tip');tip.style.left=(ev.clientX+12)+'px';tip.style.top=(ev.clientY+12)+'px';tip.style.opacity=1;});
+    b.addEventListener('mouseleave',function(){tip.style.opacity=0;});
+  });
+})();
+</script>
+</body>
+</html>
