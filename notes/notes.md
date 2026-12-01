@@ -35,7 +35,7 @@ Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem
 @import "./aula-13-topicos-avancados-redes-datacenter.md"
 @import "./aula-14-armazenamento.md"
 @import "./aula-15-automacao-em-nuvem.md"
-@import "./aula-15-mecanismos-especializados.md"
+@import "./aula-16-mecanismos-especializados.md"
 
 # Lista para P1
 
