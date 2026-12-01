@@ -4,6 +4,19 @@ Resumo/Transcrição dos slides de aula da disciplina Computação em Nuvem (aul
 
 > **Observação**: caso tenha `[...]` em algum tópico, isso implica que eu não terminei a anotação, sendo necessário olhar os slides diretamente.
 
+## Sumário P2
+
+- [Armazenamento de Dados](#armazenamento-de-dados)
+- [Automação em Nuvem](#automação-em-nuvem)
+- [Mecanismos Especializados](#mecanismos-especializados)
+- [DevOps e CI/CD](#devops-e-cicd)
+- [Gerência de Projetos](#gerência-de-projetos)
+- [Técnicas de Consultoria](#técnicas-de-consultoria)
+- [Segurança em Nuvem](#segurança-em-nuvem)
+- [Governança em Nuvem](#governança-em-nuvem)
+- [Seminários](#seminários)
+- [Resumo para P2](#resumo-para-p2)
+
 # Armazenamento de Dados
 
 @import "./aula-14-armazenamento.md"
