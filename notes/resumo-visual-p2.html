@@ -12,6 +12,7 @@
   --accent:#257de0; --accent-soft:#e3eefb;
   --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600;
   --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; --c8:#ec4647;
+  --k8s:#326ce5;
   --good:#0a7d24; --warn:#b26b00; --bad:#c62d2e;
   --good-soft:#e5f4e8; --warn-soft:#fbf0dc; --bad-soft:#fbe6e6;
   --code-bg:#f3f1ec;
@@ -27,6 +28,7 @@
     --accent:#338ced; --accent-soft:#1c2b3d;
     --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05;
     --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+    --k8s:#5b8def;
     --good:#3cc35a; --warn:#e3a33a; --bad:#f07070;
     --good-soft:#16291b; --warn-soft:#2e2414; --bad-soft:#331a1a;
     --code-bg:#222;
@@ -39,6 +41,7 @@
   --accent:#338ced; --accent-soft:#1c2b3d;
   --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05;
   --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+  --k8s:#5b8def;
   --good:#3cc35a; --warn:#e3a33a; --bad:#f07070;
   --good-soft:#16291b; --warn-soft:#2e2414; --bad-soft:#331a1a;
   --code-bg:#222;
@@ -51,7 +54,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:.
 pre{font-family:var(--mono);font-size:.82rem;background:var(--code-bg);padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.5;margin:12px 0}
 pre code{background:none;padding:0}
 h1,h2,h3,h4{line-height:1.25;margin:0}
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);max-width:1340px;margin:0 auto}
 nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px 28px 24px;border-right:1px solid var(--border)}
 nav.toc .brand{font-weight:700;font-size:1.05rem;margin-bottom:4px}
 nav.toc .sub{color:var(--text-3);font-size:.8rem;margin-bottom:20px}
@@ -126,7 +129,16 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--text-2);margin-top:8px}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lc);margin-right:6px;vertical-align:-1px}
 .bar-tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:.8rem;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:10}
+.nocai{display:inline-block;white-space:nowrap;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--text-3);border:1px solid var(--border);vertical-align:middle;margin-left:6px}
+.aula{display:inline-block;white-space:nowrap;font-size:.7rem;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--text-3);border:1px solid var(--border);margin-left:auto}
+.aula.nao{background:var(--bad-soft);color:var(--bad);border-color:transparent;text-decoration:line-through}
+nav.toc a.off{color:var(--bad)}
+.cai{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--bad-soft);color:var(--bad);vertical-align:middle;margin-left:6px}
+nav.toc a.off{opacity:.75}
+section.topic.off .topic-head .num{opacity:.45}
+.callout.off{border-color:var(--text-3);background:var(--surface-2)}
 .mark{background:linear-gradient(transparent 60%, color-mix(in srgb, var(--c4) 35%, transparent) 60%)}
+.grid > *{min-width:0}
 @media (max-width: 980px){
   .layout{grid-template-columns:1fr}
   nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:18px 16px}
@@ -147,22 +159,26 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
 <div class="layout">
 <nav class="toc" aria-label="Sumário">
   <div class="brand">Cloud Computing · P2</div>
-  <div class="sub">Aulas 14 a 22 + seminários</div>
+  <div class="sub">Aulas 11 e 14 a 22 + seminários</div>
   <ol>
     <li class="group">Aulas</li>
-    <li><a href="#armazenamento"><span class="dot" style="background:var(--c1)"></span>1. Armazenamento</a></li>
-    <li><a href="#automacao"><span class="dot" style="background:var(--c2)"></span>2. Automação</a></li>
-    <li><a href="#mecanismos"><span class="dot" style="background:var(--c3)"></span>3. Mecanismos especializados</a></li>
-    <li><a href="#devops"><span class="dot" style="background:var(--c4)"></span>4. DevOps e CI/CD</a></li>
-    <li><a href="#projetos"><span class="dot" style="background:var(--c5)"></span>5. Gerência de projetos</a></li>
-    <li><a href="#consultoria"><span class="dot" style="background:var(--c6)"></span>6. Técnicas de consultoria</a></li>
-    <li><a href="#seguranca"><span class="dot" style="background:var(--c7)"></span>7. Segurança</a></li>
-    <li><a href="#governanca"><span class="dot" style="background:var(--c8)"></span>8. Governança</a></li>
+    <li><a href="#armazenamento"><span class="dot" style="background:var(--c1)"></span>1. Armazenamento <span class="aula">aula 14</span></a></li>
+    <li><a href="#automacao"><span class="dot" style="background:var(--c2)"></span>2. Automação <span class="aula">aula 15</span></a></li>
+    <li><a href="#kubernetes"><span class="dot" style="background:var(--k8s)"></span>3. Kubernetes <span class="aula">aula 11</span></a></li>
+    <li><a href="#mecanismos"><span class="dot" style="background:var(--c3)"></span>4. Mecanismos especializados <span class="aula">aula 16</span></a></li>
+    <li><a href="#devops"><span class="dot" style="background:var(--c4)"></span>5. DevOps e CI/CD <span class="aula">aula 17</span></a></li>
+    <li><a href="#projetos" class="off"><span class="dot" style="background:var(--c5)"></span>6. Gerência de projetos <span class="aula nao" title="Não cai na prova">aulas 18-19</span></a></li>
+    <li><a href="#consultoria" class="off"><span class="dot" style="background:var(--c6)"></span>7. Técnicas de consultoria <span class="aula nao" title="Não cai na prova">aula 20</span></a></li>
+    <li><a href="#seguranca"><span class="dot" style="background:var(--c7)"></span>8. Segurança <span class="aula">aula 21</span></a></li>
+    <li><a href="#governanca"><span class="dot" style="background:var(--c8)"></span>9. Governança <span class="aula">aula 22</span></a></li>
     <li class="group">Seminários</li>
-    <li><a href="#seminarios"><span class="dot" style="background:var(--text-3)"></span>9. Os 12 seminários</a></li>
+    <li><a href="#seminarios"><span class="dot" style="background:var(--text-3)"></span>10. Os 12 seminários</a></li>
+    <li class="group">Prática</li>
+    <li><a href="#laboratorios"><span class="dot" style="background:var(--c2)"></span>11. Laboratórios práticos</a></li>
     <li class="group">Fechamento</li>
-    <li><a href="#conexoes"><span class="dot" style="background:var(--text-3)"></span>10. Conexões entre temas</a></li>
-    <li><a href="#revisao"><span class="dot" style="background:var(--text-3)"></span>11. Perguntas de revisão</a></li>
+    <li><a href="#ferramentas"><span class="dot" style="background:var(--text-3)"></span>12. Qual ferramenta usar?</a></li>
+    <li><a href="#conexoes"><span class="dot" style="background:var(--text-3)"></span>13. Conexões entre temas</a></li>
+    <li><a href="#revisao"><span class="dot" style="background:var(--text-3)"></span>14. Números e revisão</a></li>
   </ol>
   <button class="theme-btn" id="themeBtn" type="button">Alternar tema</button>
 </nav>
@@ -171,7 +187,7 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
 <header class="hero">
   <div class="eyebrow">Resumo de estudo</div>
   <h1>Computação em Nuvem: conteúdo da P2</h1>
-  <p>Este resumo junta as aulas 14 a 22 e os 12 seminários. A ordem vai da base (onde os dados ficam) até as regras (segurança e governança). Os quadros vermelhos <b>"Cai na prova"</b> marcam o que o professor destacou ou o que aparece em mais de uma aula.</p>
+  <p>Este resumo junta as aulas 14 a 22, a <b>aula 11 (Kubernetes)</b>, que é da P1 mas também cai, e os 12 seminários. As aulas de <b>gerência de projetos</b> e <b>técnicas de consultoria</b> <b>não caem</b>: continuam aqui só como referência, marcadas em cinza no conteúdo e em vermelho (riscadas) no menu. A ordem vai da base (onde os dados ficam) até as regras (segurança e governança). Os quadros vermelhos <b>"Cai na prova"</b> marcam o que o professor destacou ou o que aparece em mais de uma aula.</p>
 </header>
 
 <figure>
@@ -181,16 +197,17 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
   <text x="350" y="22" class="t3" font-size="12" font-weight="600">ENTREGA</text>
   <text x="640" y="22" class="t3" font-size="12" font-weight="600">CONTROLE</text>
   <g font-size="14" font-weight="600">
-    <rect x="20" y="36" width="140" height="48" rx="10" fill="var(--c1)"/><text x="90" y="65" text-anchor="middle" style="fill:#fff">Armazenamento</text>
-    <rect x="180" y="36" width="140" height="48" rx="10" fill="var(--c2)"/><text x="250" y="65" text-anchor="middle" style="fill:#fff">Automação</text>
-    <rect x="20" y="110" width="300" height="48" rx="10" fill="var(--c3)"/><text x="170" y="139" text-anchor="middle" style="fill:#fff">Mecanismos (escala, LB, failover…)</text>
-    <rect x="350" y="36" width="250" height="48" rx="10" fill="var(--c4)"/><text x="475" y="65" text-anchor="middle" style="fill:#fff">DevOps e CI/CD</text>
-    <rect x="350" y="110" width="120" height="48" rx="10" fill="var(--c5)"/><text x="410" y="139" text-anchor="middle" style="fill:#fff">Projetos</text>
-    <rect x="480" y="110" width="120" height="48" rx="10" fill="var(--c6)"/><text x="540" y="139" text-anchor="middle" style="fill:#fff">Consultoria</text>
-    <rect x="640" y="36" width="300" height="48" rx="10" fill="var(--c7)"/><text x="790" y="65" text-anchor="middle" style="fill:#fff">Segurança</text>
-    <rect x="640" y="110" width="300" height="48" rx="10" fill="var(--c8)"/><text x="790" y="139" text-anchor="middle" style="fill:#fff">Governança</text>
+    <rect x="20" y="36" width="140" height="48" rx="10" fill="var(--c1)"/><text x="90" y="58" text-anchor="middle" style="fill:#fff">Armazenamento</text><text x="90" y="75" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 14</text>
+    <rect x="180" y="36" width="140" height="48" rx="10" fill="var(--c2)"/><text x="250" y="58" text-anchor="middle" style="fill:#fff">Automação</text><text x="250" y="75" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 15</text>
+    <rect x="20" y="110" width="110" height="48" rx="10" fill="var(--k8s)"/><text x="75" y="132" text-anchor="middle" style="fill:#fff">Kubernetes</text><text x="75" y="149" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 11</text>
+    <rect x="140" y="110" width="180" height="48" rx="10" fill="var(--c3)"/><text x="230" y="132" text-anchor="middle" style="fill:#fff">Mecanismos</text><text x="230" y="149" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 16</text>
+    <rect x="350" y="36" width="250" height="48" rx="10" fill="var(--c4)"/><text x="475" y="58" text-anchor="middle" style="fill:#fff">DevOps e CI/CD</text><text x="475" y="75" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 17</text>
+    <rect x="350" y="110" width="120" height="48" rx="10" fill="var(--c5)" opacity=".3"/><text x="410" y="132" text-anchor="middle">Projetos</text><text x="410" y="149" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--bad);text-decoration:line-through">AULAS 18-19</text>
+    <rect x="480" y="110" width="120" height="48" rx="10" fill="var(--c6)" opacity=".3"/><text x="540" y="132" text-anchor="middle">Consultoria</text><text x="540" y="149" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--bad);text-decoration:line-through">AULA 20</text>
+    <rect x="640" y="36" width="300" height="48" rx="10" fill="var(--c7)"/><text x="790" y="58" text-anchor="middle" style="fill:#fff">Segurança</text><text x="790" y="75" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 21</text>
+    <rect x="640" y="110" width="300" height="48" rx="10" fill="var(--c8)"/><text x="790" y="132" text-anchor="middle" style="fill:#fff">Governança</text><text x="790" y="149" text-anchor="middle" font-size="11" font-weight="500" style="fill:#fff;opacity:.85">aula 22</text>
   </g>
-  <path class="ln" d="M322 84 L348 110" marker-end="url(#ar)"/>
+  <path class="lnd" d="M322 84 L348 110" marker-end="url(#ar)"/>
   <path class="ln" d="M602 60 L636 60" marker-end="url(#ar)"/>
   <path class="ln" d="M790 86 L790 106" marker-end="url(#ar)"/>
   <g font-size="12">
@@ -406,7 +423,9 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
   <li><b>Idempotente</b>.</li>
   <li>Especializado em configuração. Até provisiona, mas não foi feito para isso.</li>
 </ul>
-<p><b>Módulos comuns:</b> <span class="pill">apt</span><span class="pill">yum</span><span class="pill">template (Jinja2)</span><span class="pill">user</span><span class="pill">git</span><span class="pill">docker_container</span><span class="pill">service</span><span class="pill">copy</span></p>
+<p><b>Módulos comuns:</b> <span class="pill">apt</span><span class="pill">yum</span><span class="pill">template (Jinja2)</span><span class="pill">user</span><span class="pill">git</span><span class="pill">docker_container</span><span class="pill">service</span><span class="pill">copy</span><span class="pill">mount</span><span class="pill">command/shell</span></p>
+<div class="callout warn"><b class="t">Pegadinha: command e shell</b><code>command</code> e <code>shell</code> <b>não são idempotentes por natureza</b>: o Ansible não sabe o que o comando faz, então roda de novo toda vez. Para torná-los idempotentes, use <code>creates: /caminho</code> (só executa se o arquivo ainda não existe) ou prefira um módulo específico.</div>
+<p><b>Na nuvem</b>, o mesmo playbook roda na AWS, Azure ou GCP: só muda o <b>inventário</b>, que pode ser <b>dinâmico</b> (lido da API do provedor).</p>
 </div>
 <pre><code>- name: Configurar servidores web
   hosts: workers        # grupo do inventário
@@ -461,10 +480,12 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
   <li><b>Resource</b>: uma peça da infraestrutura (tipo + nome).</li>
   <li><b>State (<code>terraform.tfstate</code>)</b>: a memória do Terraform. Em equipe, fica em <b>armazenamento remoto</b> (S3, Azure Blob) com <b>lock</b> para evitar edição simultânea.</li>
   <li><b>Módulos</b>: blocos reutilizáveis.</li>
-  <li>Exemplo da aula: VPC + sub-rede + security group + EC2 + volume EBS anexado.</li>
+  <li>Exemplo da aula: VPC 10.0.0.0/16 → sub-rede 10.0.1.0/24 → security group (22 e 80 abertos para 0.0.0.0/0, ruim para segurança) → EC2 t2.micro → volume EBS 10 GB → <code>aws_volume_attachment</code>.</li>
 </ul>
+<div class="callout warn"><b class="t">Cuidado com o state</b>O <code>terraform.tfstate</code> guarda atributos dos recursos, inclusive <b>senhas e segredos em texto puro</b>. Nunca vai para o Git; o remote state deve ser cifrado e ter acesso restrito.</div>
 </div>
 </div>
+<p><b>Comandos extras:</b> <code>terraform fmt</code> (formata), <code>validate</code> (checa a sintaxe), <code>plan -out=arquivo</code> (salva o plano para aplicar exatamente ele), <code>apply -auto-approve</code> (sem perguntar, usado em CI/CD), <code>graph</code> (desenha as dependências). <b>Licença:</b> em 2023 o Terraform passou para BSL e a comunidade criou o fork <b>OpenTofu</b> (Linux Foundation); a IBM comprou a HashiCorp em 2025.</p>
 
 <h3>Ansible × Terraform</h3>
 <div class="table-wrap"><table>
@@ -477,15 +498,279 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
 </table></div>
 <div class="callout tip"><b class="t">Na prática, andam juntos</b>O Terraform cria o servidor e o Ansible configura o que roda dentro dele. No laboratório, o Vagrant fez o papel do Terraform (criar VMs).</div>
 
+<div class="table-wrap"><table>
+<tr><th>Atividade do slide</th><th>Terraform</th><th>Vagrant</th><th>Docker Compose</th></tr>
+<tr><td>O que gerencia</td><td>Qualquer infraestrutura: nuvem, rede, DNS, banco, K8s</td><td>VMs locais de desenvolvimento (VirtualBox)</td><td>Containers, em geral numa única máquina</td></tr>
+<tr><td>Arquivo</td><td><code>.tf</code> (HCL)</td><td><code>Vagrantfile</code> (Ruby)</td><td><code>compose.yaml</code></td></tr>
+<tr><td>State / plan</td><td>Sim / sim</td><td>Não / não</td><td>Não / não</td></tr>
+<tr><td>Configuração interna</td><td>Delega (Ansible, cloud-init)</td><td>Provisioners (shell, Ansible)</td><td>Dockerfile e variáveis</td></tr>
+<tr><td>Uso típico</td><td>Produção multi-cloud</td><td>Laboratório reproduzível</td><td>App + banco na máquina do dev ou no CI</td></tr>
+</table></div>
+
 <div class="grid g2">
   <div class="card"><h4>Benefícios</h4><ul><li>Menos erro manual</li><li>Eficiência operacional</li><li>Escala</li><li>Consistência entre ambientes</li></ul></div>
   <div class="card"><h4>Desafios</h4><ul><li>Gerenciar o estado entre equipes</li><li>Custo, que cresce rápido</li><li>Complexidade da orquestração em infra grande</li></ul></div>
 </div>
 </section>
 
-<!-- ============ 3 MECANISMOS ============ -->
+<!-- ============ 3 KUBERNETES ============ -->
+<section class="topic" id="kubernetes" style="--sc:var(--k8s)">
+<div class="topic-head"><div class="num">3</div><div><h2>Kubernetes</h2><div class="tag">Aula 11 · conteúdo da P1 que <b>também cai na P2</b></div></div></div>
+
+<div class="callout exam"><b class="t">Atenção: cai na P2</b>Esta aula é da P1, mas também entra na P2. Ela se liga à orquestração (aula 15), às probes e ao load balancer (aula 16), ao Jenkins com agentes em pods e à segurança de Kubernetes gerenciado (aula 21).</div>
+
+<h3>Por que orquestrar containers?</h3>
+<p>Containers empacotam o software com bibliotecas e dependências: a mesma <b>imagem</b> roda igual em qualquer ambiente. Mas rodar <b>um</b> container é muito diferente de administrar <b>centenas</b>. Aparecem perguntas:</p>
+<div class="grid g3">
+  <div class="card">Em <b>qual servidor</b> cada container roda?</div>
+  <div class="card">O que acontece quando um container <b>falha</b>?</div>
+  <div class="card">Como <b>distribuir requisições</b>?</div>
+  <div class="card">Como <b>aumentar</b> o número de instâncias?</div>
+  <div class="card">Como <b>atualizar</b> sem derrubar o serviço?</div>
+  <div class="card" style="background:var(--surface-2)">A plataforma de <b>orquestração</b> responde tudo isso de forma automática.</div>
+</div>
+
+<p><b>Kubernetes (K8s)</b> é uma plataforma open source criada pelo Google para executar e gerenciar aplicações em containers espalhadas por várias máquinas. Você <b>não diz em qual servidor</b> cada container roda: você descreve o <b>estado desejado</b>, e o Kubernetes observa o ambiente o tempo todo e age para aproximar o estado real do desejado.</p>
+<p>Conceitos de cloud que ele traz: <span class="pill">automação</span><span class="pill">elasticidade</span><span class="pill">resiliência</span><span class="pill">escalabilidade</span><span class="pill">infraestrutura declarativa</span></p>
+
+<h3>Arquitetura do cluster</h3>
+<p>Um <b>cluster</b> é um conjunto de máquinas que cooperam. Ele tem duas áreas: o <b>Control Plane</b> (ou Master Node), que <b>decide</b>, e os <b>Worker Nodes</b>, que <b>executam</b>. Em produção há vários nós e mecanismos de alta disponibilidade.</p>
+<figure>
+<svg viewBox="0 0 960 400" role="img" aria-label="Arquitetura do Kubernetes: kubectl fala com o API Server no control plane, que coordena etcd, scheduler e controller manager; os worker nodes têm kubelet, kube-proxy, container runtime e pods">
+  <defs><marker id="ark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <rect x="20" y="40" width="110" height="44" rx="8" class="box"/><text x="75" y="67" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="600">kubectl</text>
+  <rect x="160" y="14" width="780" height="110" rx="12" fill="none" stroke="var(--k8s)" stroke-width="2"/>
+  <text x="176" y="34" font-size="12" font-weight="700" style="fill:var(--k8s)">CONTROL PLANE · "o cérebro": decide</text>
+  <g font-size="12">
+    <rect x="180" y="46" width="170" height="62" rx="8" fill="var(--k8s)"/><text x="265" y="72" text-anchor="middle" font-weight="700" style="fill:#fff">kube-apiserver</text><text x="265" y="90" text-anchor="middle" style="fill:#fff">porta de entrada (API)</text>
+    <rect x="370" y="46" width="170" height="62" rx="8" class="box"/><text x="455" y="72" text-anchor="middle" font-weight="700">etcd</text><text x="455" y="90" text-anchor="middle" class="t2">guarda o estado do cluster</text>
+    <rect x="560" y="46" width="170" height="62" rx="8" class="box"/><text x="645" y="72" text-anchor="middle" font-weight="700">kube-scheduler</text><text x="645" y="90" text-anchor="middle" class="t2">escolhe o node do Pod</text>
+    <rect x="750" y="46" width="175" height="62" rx="8" class="box"/><text x="837" y="72" text-anchor="middle" font-weight="700">controller-manager</text><text x="837" y="90" text-anchor="middle" class="t2">mantém o estado desejado</text>
+  </g>
+  <path class="ln" d="M130 62 H176" marker-end="url(#ark)"/>
+  <path class="lnd" d="M265 124 V160"/>
+  <path class="lnd" d="M160 160 H800"/>
+  <path class="lnd" d="M180 160 V184" marker-end="url(#ark)"/><path class="lnd" d="M480 160 V184" marker-end="url(#ark)"/><path class="lnd" d="M780 160 V184" marker-end="url(#ark)"/>
+  <text x="560" y="152" font-size="11" class="t3">instruções</text>
+  <g font-size="11">
+    <g>
+      <rect x="40" y="188" width="280" height="190" rx="12" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="56" y="208" font-weight="700" font-size="12">WORKER NODE 1 · executa</text>
+      <rect x="56" y="218" width="120" height="28" rx="6" class="box"/><text x="116" y="236" text-anchor="middle">kubelet</text>
+      <rect x="184" y="218" width="120" height="28" rx="6" class="box"/><text x="244" y="236" text-anchor="middle">kube-proxy</text>
+      <rect x="56" y="252" width="248" height="28" rx="6" class="box"/><text x="180" y="270" text-anchor="middle">container runtime (ex.: containerd)</text>
+      <rect x="56" y="292" width="118" height="70" rx="8" fill="var(--k8s)" opacity=".85"/><text x="115" y="312" text-anchor="middle" font-weight="700" style="fill:#fff">Pod</text><text x="115" y="328" text-anchor="middle" style="fill:#fff">IP 10.1.1.2</text><rect x="70" y="336" width="90" height="18" rx="4" fill="var(--surface)"/><text x="115" y="349" text-anchor="middle" font-size="10">container</text>
+      <rect x="186" y="292" width="118" height="70" rx="8" fill="var(--k8s)" opacity=".85"/><text x="245" y="312" text-anchor="middle" font-weight="700" style="fill:#fff">Pod</text><text x="245" y="328" text-anchor="middle" style="fill:#fff">IP 10.1.1.3</text><rect x="200" y="336" width="90" height="18" rx="4" fill="var(--surface)"/><text x="245" y="349" text-anchor="middle" font-size="10">container</text>
+    </g>
+    <g>
+      <rect x="340" y="188" width="280" height="190" rx="12" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="356" y="208" font-weight="700" font-size="12">WORKER NODE 2</text>
+      <rect x="356" y="218" width="120" height="28" rx="6" class="box"/><text x="416" y="236" text-anchor="middle">kubelet</text>
+      <rect x="484" y="218" width="120" height="28" rx="6" class="box"/><text x="544" y="236" text-anchor="middle">kube-proxy</text>
+      <rect x="356" y="252" width="248" height="28" rx="6" class="box"/><text x="480" y="270" text-anchor="middle">container runtime</text>
+      <rect x="356" y="292" width="118" height="70" rx="8" fill="var(--k8s)" opacity=".85"/><text x="415" y="312" text-anchor="middle" font-weight="700" style="fill:#fff">Pod</text><text x="415" y="328" text-anchor="middle" style="fill:#fff">2 containers</text><rect x="364" y="336" width="48" height="18" rx="4" fill="var(--surface)"/><rect x="418" y="336" width="48" height="18" rx="4" fill="var(--surface)"/>
+    </g>
+    <g>
+      <rect x="640" y="188" width="280" height="190" rx="12" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="656" y="208" font-weight="700" font-size="12">WORKER NODE 3</text>
+      <rect x="656" y="218" width="120" height="28" rx="6" class="box"/><text x="716" y="236" text-anchor="middle">kubelet</text>
+      <rect x="784" y="218" width="120" height="28" rx="6" class="box"/><text x="844" y="236" text-anchor="middle">kube-proxy</text>
+      <rect x="656" y="252" width="248" height="28" rx="6" class="box"/><text x="780" y="270" text-anchor="middle">container runtime</text>
+      <rect x="656" y="292" width="118" height="70" rx="8" fill="var(--k8s)" opacity=".85"/><text x="715" y="312" text-anchor="middle" font-weight="700" style="fill:#fff">Pod</text><text x="715" y="328" text-anchor="middle" style="fill:#fff">réplica</text><rect x="670" y="336" width="90" height="18" rx="4" fill="var(--surface)"/>
+    </g>
+  </g>
+</svg>
+<figcaption>Separação entre <b>decisão</b> (control plane) e <b>execução</b> (workers). O node nunca decide sozinho onde um Pod roda: ele cumpre o que o control plane manda.</figcaption>
+</figure>
+
+<div class="grid g2">
+<div class="card accent">
+<h4>Control Plane</h4>
+<ul>
+  <li><b>kube-apiserver</b>: expõe a API do Kubernetes. Quase tudo passa por ele, inclusive cada comando <code>kubectl</code>.</li>
+  <li><b>etcd</b>: banco chave-valor com o estado do cluster, a "fonte da verdade".</li>
+  <li><b>kube-scheduler</b>: decide <b>em qual node</b> cada Pod novo vai rodar.</li>
+  <li><b>kube-controller-manager</b>: roda os controladores que mantêm o ambiente no estado desejado.</li>
+</ul>
+</div>
+<div class="card accent">
+<h4>Worker Node</h4>
+<ul>
+  <li>Oferece CPU, memória, armazenamento e rede.</li>
+  <li><b>kubelet</b>: agente em cada node. Recebe instruções do control plane e confere se os containers daquele nó estão rodando de verdade.</li>
+  <li><b>kube-proxy</b>: regras de rede do node, para o tráfego chegar ao Pod certo (base dos Services).</li>
+  <li><b>Container runtime</b>: quem de fato executa os containers.</li>
+</ul>
+</div>
+</div>
+
+<h3>Estado desejado e reconciliação</h3>
+<div class="grid g2">
+<figure style="margin:0">
+<svg viewBox="0 0 440 210" role="img" aria-label="Reconciliação: estado desejado 3 réplicas, estado atual 2, o controlador cria a terceira">
+  <defs><marker id="ark2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <text x="20" y="26" font-weight="700" font-size="13">Desejado: 3 réplicas</text>
+  <rect x="20" y="38" width="56" height="40" rx="7" fill="var(--k8s)"/><rect x="84" y="38" width="56" height="40" rx="7" fill="var(--k8s)"/><rect x="148" y="38" width="56" height="40" rx="7" fill="var(--k8s)"/>
+  <text x="20" y="114" font-weight="700" font-size="13">Atual: 2 réplicas</text>
+  <rect x="20" y="126" width="56" height="40" rx="7" fill="var(--k8s)"/><rect x="84" y="126" width="56" height="40" rx="7" fill="var(--k8s)"/>
+  <rect x="148" y="126" width="56" height="40" rx="7" fill="none" stroke="var(--c8)" stroke-width="2" stroke-dasharray="5 4"/><text x="176" y="151" text-anchor="middle" font-size="16" style="fill:var(--c8)">✕</text>
+  <path class="ln" d="M214 146 H262" marker-end="url(#ark2)"/>
+  <rect x="268" y="112" width="160" height="66" rx="10" class="box"/>
+  <text x="348" y="136" text-anchor="middle" font-size="12" font-weight="700">controlador vê a</text>
+  <text x="348" y="152" text-anchor="middle" font-size="12" font-weight="700">diferença e cria</text>
+  <text x="348" y="168" text-anchor="middle" font-size="12" font-weight="700">1 Pod novo</text>
+  <text x="220" y="200" text-anchor="middle" class="t2" font-size="12">= self-healing (o mesmo "estado desejado" do Ansible/Terraform)</text>
+</svg>
+</figure>
+<div class="card">
+<p><b>Tudo é objeto da API</b>, descrito em YAML: Pod, Deployment, ReplicaSet, Service, ConfigMap, Secret, PersistentVolumeClaim…</p>
+<p>Em vez de uma sequência de comandos ("como"), você declara <b>como o recurso deve existir</b> ("o quê") e aplica com:</p>
+<pre><code>kubectl apply -f manifesto.yaml</code></pre>
+<p>O arquivo YAML é o <b>manifesto</b>. Mesma ideia declarativa e idempotente da aula 15.</p>
+</div>
+</div>
+
+<h3>Os objetos principais</h3>
+<div class="grid g3">
+  <div class="card accent"><div class="k">Pod</div><p><b>Menor unidade de execução.</b> Um ou mais containers que compartilham <b>rede (mesmo IP) e volumes</b>. Normalmente um container principal por Pod. É <b>efêmero</b>: pode morrer e voltar com outro nome e IP, então <b>não guarde dados nele</b>.</p></div>
+  <div class="card accent"><div class="k">Deployment + ReplicaSet</div><p>O <b>Deployment</b> descreve imagem, nº de réplicas e estratégia de atualização (atualizações progressivas). Por dentro, o <b>ReplicaSet</b> mantém o número certo de Pods. Pod sumiu, outro é criado.</p></div>
+  <div class="card accent"><div class="k">Labels + Selectors</div><p>Como Pods mudam de nome e IP, ninguém depende deles. <b>Labels</b> identificam os objetos (<code>app: apache</code>) e <b>selectors</b> os encontram. Deployments e Services usam o mesmo mecanismo.</p></div>
+  <div class="card accent"><div class="k">Service</div><p>Ponto de acesso <b>estável</b> para um grupo de Pods. As instâncias podem ser trocadas sem os clientes saberem os endereços novos.</p></div>
+  <div class="card accent"><div class="k">ConfigMap / Secret</div><p>Configuração <b>fora da imagem</b>. ConfigMap para dados comuns, Secret para senhas e tokens. Cuidado: o Secret é guardado em <b>base64, que não é criptografia</b>.</p></div>
+  <div class="card accent"><div class="k">Volume / PV / PVC</div><p>Pods são descartáveis, então dados importantes vão para <b>volumes</b>. <b>PV</b> = armazenamento oferecido ao cluster. <b>PVC</b> = pedido de armazenamento feito pela aplicação.</p></div>
+</div>
+
+<div class="grid g2">
+<div>
+<h4>Manifesto de um Deployment</h4>
+<pre><code>apiVersion: apps/v1
+kind: Deployment          # (não "Pod")
+metadata:
+  name: minha-aplicacao
+spec:
+  replicas: 3             # estado desejado
+  selector:
+    matchLabels:
+      app: minha-aplicacao   # quais Pods são "meus"
+  template:               # molde de cada Pod
+    metadata:
+      labels:
+        app: minha-aplicacao
+    spec:
+      containers:
+      - name: apache
+        image: httpd
+        ports:
+        - containerPort: 80</code></pre>
+<p style="font-size:.85rem;color:var(--text-3)">Nas suas notas o exemplo estava com <code>kind: Pod</code>. O slide usa <code>kind: Deployment</code>, que é o certo para <code>replicas</code>.</p>
+</div>
+<div>
+<h4>Manifesto de um Service</h4>
+<pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: apache-service
+spec:
+  selector:
+    app: apache        # Pods com essa label
+  ports:
+    - port: 80         # porta do Service
+      targetPort: 80   # porta dos Pods
+  type: ClusterIP      # só dentro do cluster</code></pre>
+<p>Lendo em voz alta: "crie um Service chamado <code>apache-service</code>, que pega os Pods com <code>app: apache</code>, expõe a porta 80 e encaminha para a 80 deles, visível só dentro do cluster".</p>
+</div>
+</div>
+
+<h3>Expondo a aplicação</h3>
+<div class="table-wrap"><table>
+<tr><th>Forma</th><th>Alcance</th><th>Como funciona</th></tr>
+<tr><td>ClusterIP</td><td>Só dentro do cluster (padrão)</td><td>IP interno para a comunicação entre componentes (ex.: backend → banco).</td></tr>
+<tr><td>NodePort</td><td>De fora, por uma porta dos nodes</td><td>Abre a mesma porta em todos os nodes. Simples, comum em laboratório (Minikube). Depende de o IP do worker ser acessível. Chegar no IP de um node leva ao <b>Service</b>, que pode mandar para qualquer Pod.</td></tr>
+<tr><td>LoadBalancer</td><td>Público, em nuvem</td><td>Pede à nuvem um <b>LB externo</b> (ex.: a AWS cria o ELB). O cliente usa o IP/DNS do LB. Por dentro continua havendo um ClusterIP, e o LB pode usar NodePort.</td></tr>
+<tr><td>LB externo</td><td>De fora</td><td>Equipamento ou software fora do K8s (F5, HAProxy, NGINX) mandando tráfego para as portas NodePort dos workers.</td></tr>
+<tr><td>Ingress</td><td>HTTP/HTTPS, ponto único</td><td>Roteia por <b>hostname</b> (<code>app1.exemplo.com</code>) ou <b>caminho</b> (<code>/api</code>, <code>/login</code>). Funciona como um proxy reverso dentro do cluster.</td></tr>
+</table></div>
+
+<figure>
+<svg viewBox="0 0 960 230" role="img" aria-label="Fluxo do Ingress: cliente, Ingress Controller, Services, Pods">
+  <defs><marker id="ark3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <g font-size="12">
+    <rect x="10" y="90" width="110" height="46" rx="8" class="box"/><text x="65" y="118" text-anchor="middle" font-weight="600">Cliente</text>
+    <rect x="160" y="70" width="200" height="86" rx="10" fill="var(--k8s)"/>
+    <text x="260" y="98" text-anchor="middle" font-weight="700" style="fill:#fff">Ingress Controller</text>
+    <text x="260" y="116" text-anchor="middle" style="fill:#fff">(NGINX / HAProxy)</text>
+    <text x="260" y="136" text-anchor="middle" font-size="11" style="fill:#fff">TLS · HTTP→HTTPS · regras</text>
+    <path class="ln" d="M120 113 H156" marker-end="url(#ark3)"/>
+    <text x="440" y="56" class="t2" font-size="11">/api</text>
+    <text x="440" y="186" class="t2" font-size="11">/login</text>
+    <path class="ln" d="M360 100 L486 50" marker-end="url(#ark3)"/>
+    <path class="ln" d="M360 126 L486 176" marker-end="url(#ark3)"/>
+    <rect x="490" y="28" width="160" height="44" rx="8" class="box"/><text x="570" y="55" text-anchor="middle" font-weight="600">Service api</text>
+    <rect x="490" y="154" width="160" height="44" rx="8" class="box"/><text x="570" y="181" text-anchor="middle" font-weight="600">Service login</text>
+    <path class="ln" d="M650 44 L716 28" marker-end="url(#ark3)"/><path class="ln" d="M650 56 L716 74" marker-end="url(#ark3)"/>
+    <path class="ln" d="M650 176 L716 176" marker-end="url(#ark3)"/>
+    <rect x="720" y="10" width="100" height="34" rx="7" fill="var(--k8s)" opacity=".75"/><text x="770" y="32" text-anchor="middle" style="fill:#fff">Pod</text>
+    <rect x="720" y="58" width="100" height="34" rx="7" fill="var(--k8s)" opacity=".75"/><text x="770" y="80" text-anchor="middle" style="fill:#fff">Pod</text>
+    <rect x="720" y="160" width="100" height="34" rx="7" fill="var(--k8s)" opacity=".75"/><text x="770" y="182" text-anchor="middle" style="fill:#fff">Pod</text>
+    <text x="850" y="108" class="t3" font-size="11">Ingress → Service</text>
+    <text x="850" y="124" class="t3" font-size="11">→ Pod</text>
+    <text x="850" y="140" class="t3" font-size="11">(nunca direto</text>
+    <text x="850" y="156" class="t3" font-size="11">ao Pod)</text>
+  </g>
+</svg>
+<figcaption>O objeto <b>Ingress</b> só guarda as regras. Quem recebe as conexões e aplica essas regras é o <b>Ingress Controller</b>, que precisa ser instalado no cluster. É o "HAProxy como Ingress Controller" da aula 15.</figcaption>
+</figure>
+
+<h3>Scheduling e alta disponibilidade</h3>
+<p>Ao criar um Pod, o <b>scheduler</b> escolhe o node pelos <b>recursos disponíveis</b> e pelas <b>restrições</b> da aplicação. Dá para espalhar réplicas por nodes ou zonas diferentes (ex.: <b>Pod Anti-Affinity</b>), para que uma única falha não derrube todas as instâncias. Com réplicas em vários nodes, perder um node <b>não</b> derruba a aplicação inteira, desde que os outros consigam rodar as réplicas.</p>
+
+<h3>Minikube: Kubernetes de laboratório</h3>
+<div class="grid g2">
+<div class="card">
+<ul>
+  <li>Roda um cluster K8s <b>na sua máquina</b>, para aprender, desenvolver e testar.</li>
+  <li><b>Não é outra versão</b> do Kubernetes: tem os mesmos componentes (control plane + workers), só que local e simplificado.</li>
+  <li>Bom para ver na prática: apague um Pod e veja a <b>reconciliação</b> recriá-lo.</li>
+  <li>Não substitui produção.</li>
+</ul>
+</div>
+<div class="card">
+<ul>
+  <li><b>Multi-node</b>: vários nodes simulados. Permite estudar scheduling, afinidade e anti-afinidade, falha de node e distribuição de carga.</li>
+  <li>Limitação: mesmo com vários nodes, <b>tudo depende da mesma máquina física</b>.</li>
+  <li>Passar do Minikube para um cluster real não é complexo, mas algumas peças precisam ser providas à parte (ex.: o Ingress Controller).</li>
+</ul>
+</div>
+</div>
+
+<h4>Comandos kubectl úteis</h4>
+<div class="table-wrap"><table>
+<tr><td><code>kubectl apply -f arq.yaml</code></td><td>Cria ou atualiza recursos a partir do manifesto</td></tr>
+<tr><td><code>kubectl get pods -o wide</code></td><td>Lista os Pods, com IP e node</td></tr>
+<tr><td><code>kubectl describe pod &lt;nome&gt;</code></td><td>Detalhes e eventos</td></tr>
+<tr><td><code>kubectl delete pod &lt;nome&gt;</code></td><td>Remove o Pod (o Deployment recria outro)</td></tr>
+<tr><td><code>kubectl scale deployment &lt;nome&gt; --replicas=4</code></td><td>Muda o número de réplicas</td></tr>
+<tr><td><code>kubectl logs &lt;pod&gt;</code></td><td>Logs do container</td></tr>
+<tr><td><code>kubectl set image deployment/&lt;nome&gt; app=img:v2</code></td><td>Rolling update para uma nova versão</td></tr>
+<tr><td><code>kubectl rollout status | history | undo</code></td><td>Acompanha, lista e <b>desfaz</b> (rollback) uma atualização</td></tr>
+<tr><td><code>kubectl port-forward svc/&lt;nome&gt; 8080:80</code></td><td>Túnel local até <b>um</b> Pod, para teste</td></tr>
+<tr><td><code>kubectl get endpointslices</code></td><td>Mostra os IPs dos Pods que o Service selecionou</td></tr>
+</table></div>
+<p>Outros objetos da API que aparecem nos manifestos: <b>ConfigMap</b> (configuração) e <b>Secret</b> (dados sensíveis), além de Pod, Deployment, ReplicaSet, Service e PVC. O laboratório com Minikube está detalhado na <a href="#laboratorios">seção 11</a>.</p>
+
+<div class="callout tip"><b class="t">Onde o Kubernetes reaparece na P2</b>
+<ul>
+<li><b>Aula 14:</b> o PV é apoiado em block storage (um único escritor) ou file storage (volume compartilhado entre Pods).</li>
+<li><b>Aula 15:</b> é o exemplo de orquestração, integrado com OpenDaylight (CNI) e HAProxy (Ingress).</li>
+<li><b>Aula 16:</b> probes liveness, readiness e startup; Service e Ingress fazem balanceamento; réplicas espalhadas dão alta disponibilidade.</li>
+<li><b>Aula 21:</b> namespaces e cgroups, RBAC, service accounts, Pod Security, NetworkPolicies. Ser gerenciado não deixa os workloads seguros sozinho.</li>
+<li><b>Seminários:</b> Jenkins cria um Pod efêmero por build, e o Prometheus descobre Pods pelas labels.</li>
+</ul></div>
+</section>
+
+<!-- ============ 4 MECANISMOS ============ -->
 <section class="topic" id="mecanismos" style="--sc:var(--c3)">
-<div class="topic-head"><div class="num">3</div><div><h2>Mecanismos especializados</h2><div class="tag">Aula 16 · a aula com mais conteúdo</div></div></div>
+<div class="topic-head"><div class="num">4</div><div><h2>Mecanismos especializados</h2><div class="tag">Aula 16 · a aula com mais conteúdo</div></div></div>
 
 <p class="lead">São peças que dão <b>alta disponibilidade, desempenho e resposta rápida</b> à demanda: escalar, distribuir carga, vigiar SLA, checar saúde, medir uso, auditar e trocar para o reserva quando algo cai.</p>
 
@@ -541,6 +826,7 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
   <li><b>Cooldown</b>: tempo de espera depois de uma ação.</li>
   <li><b>Histerese</b>: limite para subir ≠ limite para descer.</li>
 </ul>
+<p>O problema que esses controles evitam tem nome: <b>flapping</b> (o sistema fica criando e destruindo instâncias sem parar).</p>
 </div>
 </div>
 
@@ -665,6 +951,30 @@ details > div{padding:0 0 12px 18px;color:var(--text-2)}
 <div class="card"><h4>Parâmetros</h4><ul><li><b>Intervalo</b> (ex.: <code>delay_loop 5</code>)</li><li><b>Timeout</b></li><li><b>Limiares</b> de sucesso e falha</li></ul><p>Parâmetros agressivos detectam rápido, mas geram <b>falsos positivos</b>. Checar demais também pesa no serviço.</p></div>
 <div class="card"><h4>Por que falham</h4><ul><li>A porta TCP responde, mas a aplicação não atende.</li><li>Uma falha de rede passageira faz um nó saudável parecer morto.</li><li>Check superficial não vê as dependências.</li></ul></div>
 </div>
+<div class="vs">
+  <div class="card"><h4 style="margin-top:0">Health check ativo</h4>O balanceador <b>sonda periodicamente</b> cada backend, mesmo sem tráfego de usuário. Ex.: Keepalived com <code>TCP_CHECK</code> a cada <code>delay_loop</code>, removendo e reintegrando o servidor na tabela do LVS.</div>
+  <div class="mid">vs</div>
+  <div class="card"><h4 style="margin-top:0">Health check passivo</h4>O balanceador <b>infere a falha pelas requisições reais</b> que deram erro. Ex.: NGINX Open Source com <code>max_fails=1 fail_timeout=10s</code>. A volta do servidor depende de chegar tráfego depois do timeout.</div>
+</div>
+<pre><code># /etc/keepalived/keepalived.conf (exemplo do slide da aula 16)
+virtual_server 192.168.1.100 80 {
+  delay_loop 5            # testa a cada 5 s
+  lvs_sched rr            # algoritmo
+  lvs_method NAT
+  protocol TCP
+  real_server 192.168.1.20 80 {
+    weight 1
+    TCP_CHECK {           # listener: só a porta
+      connect_port 80
+      connect_timeout 3
+    }
+    # integridade estática: troca o TCP_CHECK por
+    # MISC_CHECK {
+    #   misc_path "/usr/local/bin/check_static.sh"
+    #   misc_timeout 5
+    # }                   # script: exit 0 = OK, outro código = falha
+  }
+}</code></pre>
 <div class="callout exam"><b class="t">Cai na prova: probes do Kubernetes</b>
 <b>Liveness</b>: está vivo? Se não, <b>reinicia</b>. · <b>Readiness</b>: está pronto para receber tráfego? Se não, <b>sai do Service</b> sem reiniciar. · <b>Startup</b>: dá tempo para a aplicação subir antes das outras probes.</div>
 
@@ -745,7 +1055,7 @@ O quorum <b>decide</b> quem pode operar. O fencing <b>garante</b> que o outro pa
 
 <!-- ============ 4 DEVOPS ============ -->
 <section class="topic" id="devops" style="--sc:var(--c4)">
-<div class="topic-head"><div class="num">4</div><div><h2>DevOps e CI/CD</h2><div class="tag">Aula 17 · ligada ao seminário de Jenkins</div></div></div>
+<div class="topic-head"><div class="num">5</div><div><h2>DevOps e CI/CD</h2><div class="tag">Aula 17 · ligada ao seminário de Jenkins</div></div></div>
 
 <p class="lead">DevOps é a interseção de <b>Development</b> e <b>Operations</b>: conceitos, ferramentas e boas práticas para entregar software <b>rápido e com qualidade</b>, de forma replicável.</p>
 
@@ -841,6 +1151,7 @@ O quorum <b>decide</b> quem pode operar. O fencing <b>garante</b> que o outro pa
   <li><b>Test Plans</b>: testes</li>
   <li><b>Artifacts</b>: pacotes e dependências</li>
 </ul>
+<p>O pipeline fica em <code>azure-pipelines.yaml</code> (trigger, pool, variables, steps: preparar o agente, linter, testes unitários, script de deploy, publicar resultados). Falhas de deploy são investigadas nos logs do <b>Deployment Center</b>.</p>
 </div>
 </div>
 <pre><code>on: { push: { branches: [main] }, pull_request: {} }
@@ -857,11 +1168,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploy autorizado"</code></pre>
+<p>Um job de integração declara o banco como serviço auxiliar: <code>services: { postgres: { image: postgres:17, options: --health-cmd pg_isready } }</code>. O <code>pg_isready</code> faz o job esperar o banco ficar pronto antes de rodar os testes.</p>
+
+<h4>Pipeline típico, de ponta a ponta</h4>
+<div class="steps">
+  <div class="s"><b>commit</b>push ou PR</div>
+  <div class="s"><b>testes</b>unitários e integração</div>
+  <div class="s"><b>package</b>empacota a app</div>
+  <div class="s"><b>build da imagem</b><code>docker build</code></div>
+  <div class="s"><b>push</b>para o repositório de artefatos</div>
+  <div class="s"><b>deploy</b>automático ou com aprovação</div>
+</div>
 </section>
 
 <!-- ============ 5 PROJETOS ============ -->
-<section class="topic" id="projetos" style="--sc:var(--c5)">
-<div class="topic-head"><div class="num">5</div><div><h2>Gerência de projetos</h2><div class="tag">Aulas 18/19 · Waterfall e requisitos</div></div></div>
+<section class="topic off" id="projetos" style="--sc:var(--c5)">
+<div class="topic-head"><div class="num">6</div><div><h2>Gerência de projetos <span class="nocai">não cai na prova</span></h2><div class="tag">Aulas 18/19 · Waterfall e requisitos</div></div></div>
+<div class="callout off"><b class="t">Esta aula não cai na P2</b>O conteúdo fica aqui só como referência. Se o tempo estiver curto, pule para a <a href="#seguranca">seção 8 (Segurança)</a>.</div>
 
 <div class="vs">
   <div class="card accent"><h4 style="margin-top:0">Waterfall</h4>
@@ -927,8 +1250,9 @@ jobs:
 </section>
 
 <!-- ============ 6 CONSULTORIA ============ -->
-<section class="topic" id="consultoria" style="--sc:var(--c6)">
-<div class="topic-head"><div class="num">6</div><div><h2>Técnicas de consultoria</h2><div class="tag">Aula 20 · entrevistas, coleta de dados e requisitos</div></div></div>
+<section class="topic off" id="consultoria" style="--sc:var(--c6)">
+<div class="topic-head"><div class="num">7</div><div><h2>Técnicas de consultoria <span class="nocai">não cai na prova</span></h2><div class="tag">Aula 20 · entrevistas, coleta de dados e requisitos</div></div></div>
+<div class="callout off"><b class="t">Esta aula não cai na P2</b>O conteúdo fica aqui só como referência. Se o tempo estiver curto, pule para a <a href="#seguranca">seção 8 (Segurança)</a>.</div>
 
 <p class="lead">Papel do arquiteto de soluções: <b>entender a dor do cliente</b>, traduzir em requisitos verificáveis e só então desenhar a solução. Um bom levantamento evita uma solução <b>tecnicamente correta para o problema errado</b>.</p>
 
@@ -1011,7 +1335,7 @@ jobs:
 
 <!-- ============ 7 SEGURANÇA ============ -->
 <section class="topic" id="seguranca" style="--sc:var(--c7)">
-<div class="topic-head"><div class="num">7</div><div><h2>Segurança em nuvem</h2><div class="tag">Aula 21 · ligada aos seminários de Key Vault e Vault</div></div></div>
+<div class="topic-head"><div class="num">8</div><div><h2>Segurança em nuvem</h2><div class="tag">Aula 21 · ligada aos seminários de Key Vault e Vault</div></div></div>
 
 <p class="lead">Políticas, processos e controles para proteger <b>identidades, dados, aplicações e infraestrutura</b>. O que muda na nuvem: APIs públicas, automação, elasticidade e multitenancy.</p>
 
@@ -1154,20 +1478,22 @@ Colar outra foto num RG verdadeiro: <b>autêntico</b> (documento oficial) mas <b
 </div>
 <p><b>Monitoramento e recuperação:</b> visibilidade (logs centralizados) → detecção (permissão nova, acesso público) → contenção (revogar, isolar, preservar evidência) → recuperação (backups testados, RPO/RTO). O provedor oferece os mecanismos, mas <b>quem configura é o cliente</b>.</p>
 
+<div class="callout tip"><b class="t">Checklist para qualquer questão de segurança</b>Quem acessa? O que está público? Como os dados são protegidos? Como detectar um erro? Como recuperar?</div>
+
 <details><summary>Estudo de caso: o bucket público (respostas sugeridas)</summary><div>
 <p><b>Cenário:</b> um bucket criado para as imagens do site também guarda relatórios internos, e a política libera leitura pública do bucket inteiro.</p>
 <ol>
 <li><b>O que causou:</b> misturar dados públicos e internos no mesmo bucket e usar uma política ampla (bucket inteiro em vez de um prefixo ou de buckets separados).</li>
 <li><b>Responsabilidade:</b> o provedor garante a infraestrutura e o mecanismo de controle de acesso. A <b>configuração errada é do cliente</b>.</li>
 <li><b>Como evitar que se repita:</b> "Block Public Access" no nível da conta, Policy as Code no pipeline, CSPM detectando buckets públicos, buckets separados por classificação de dado.</li>
-<li><b>Depois do vazamento:</b> fechar o acesso, preservar os logs, avaliar o que foi exposto, notificar conforme a LGPD, revisar o processo.</li>
+<li><b>Depois do vazamento:</b> fechar o acesso imediatamente; analisar os <b>logs de acesso</b> para saber o que foi lido e por quem; preservar as evidências; avaliar o impacto; se havia dados pessoais, notificar a <b>ANPD e os titulares (LGPD)</b>; rotacionar credenciais expostas; fazer a revisão pós-incidente.</li>
 </ol>
 </div></details>
 </section>
 
 <!-- ============ 8 GOVERNANÇA ============ -->
 <section class="topic" id="governanca" style="--sc:var(--c8)">
-<div class="topic-head"><div class="num">8</div><div><h2>Governança em nuvem</h2><div class="tag">Aula 22 · ligada ao seminário de Azure Resource Manager</div></div></div>
+<div class="topic-head"><div class="num">9</div><div><h2>Governança em nuvem</h2><div class="tag">Aula 22 · ligada ao seminário de Azure Resource Manager</div></div></div>
 
 <p class="lead">A nuvem dá liberdade: alguém cria 30 VMs e esquece, outro abre um banco para a internet, ninguém sabe de quem é cada recurso. A governança evita isso <b>sem exigir aprovação para tudo</b>.</p>
 
@@ -1264,11 +1590,27 @@ Colar outra foto num RG verdadeiro: <b>autêntico</b> (documento oficial) mas <b
 
 <div class="callout exam"><b class="t">Cai na prova: quando a governança atrapalha</b>
 Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os controles não é a resposta.</b> O caminho é um <b>processo de exceção</b>: autorização explícita, <b>escopo e prazo limitados</b>, registro do risco, monitoramento e revisão depois do incidente. Boa governança torna o caminho certo o mais fácil de seguir.</div>
+
+<details><summary>Estudo de caso: 3 equipes, dev e prod misturados, VMs ociosas, acessos excessivos e nada com tag (resposta sugerida)</summary><div>
+<ol>
+<li><b>Organização das contas:</b> um management group (ou Organization) na raiz; contas ou assinaturas <b>separadas por ambiente</b> (prod e dev), se preciso também por equipe; uma conta de <b>serviços compartilhados</b> (rede, logs, identidade). Tudo isso é a landing zone.</li>
+<li><b>Políticas e guardrails:</b>
+  <ul>
+  <li><b>Tags obrigatórias</b> (owner, projeto, ambiente), com <i>deny</i> para recurso criado sem tag.</li>
+  <li>Proibir endpoint e IP público em produção (<i>deny</i>).</li>
+  <li>Menor privilégio: RBAC por equipe, só na própria conta; nada de Owner para todos.</li>
+  <li>VMs de dev com <b>auto-shutdown</b> fora do horário, mais orçamento com alerta por equipe.</li>
+  </ul></li>
+<li><b>Indicadores:</b> cobertura de tags, custo por equipe, % de conformidade, tempo para corrigir violações.</li>
+<li><b>Exceções:</b> processo formal, com aprovação, escopo e prazo.</li>
+<li><b>Autonomia preservada:</b> cada equipe tem self-service dentro da própria conta; os guardrails impedem o erro sem exigir aprovação para tudo.</li>
+</ol>
+</div></details>
 </section>
 
 <!-- ============ 9 SEMINÁRIOS ============ -->
 <section class="topic" id="seminarios" style="--sc:var(--text-3)">
-<div class="topic-head"><div class="num">9</div><div><h2>Os 12 seminários</h2><div class="tag">Agrupados pelo tema da aula a que cada um se liga</div></div></div>
+<div class="topic-head"><div class="num">10</div><div><h2>Os 12 seminários</h2><div class="tag">Agrupados pelo tema da aula a que cada um se liga</div></div></div>
 
 <h3>Automação e IaC <span class="pill">liga à aula 15</span></h3>
 <div class="sem-grid">
@@ -1316,19 +1658,22 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li><b>Pipeline as code</b>: <code>Jenkinsfile</code> no repositório, no lugar dos Freestyle jobs configurados por clique.</li>
     <li><b>Declarativo</b> (o que fazer, estruturado, validado antes de rodar) × <b>scriptado</b> (Groovy livre, erro só aparece na execução).</li>
     <li>2.000+ plugins. <b>Polling</b> (Jenkins pergunta) × <b>webhook</b> (GitHub avisa).</li>
-    <li>Contras: <b>plugin hell</b>, pesado, interface datada, ~60% dos plugins desatualizados.</li>
+    <li>Plugins citados: Git, Docker, <b>SonarQube</b> (qualidade e vulnerabilidades do código), Slack/Teams (avisos).</li>
+    <li>Contras: <b>plugin hell</b> (atualizar um quebra outro), pesado (Java monolítico), interface datada (o Blue Ocean não recebe mais funções novas), ~60% dos plugins sem versão nova desde o início de 2025 (risco de segurança).</li>
+    <li><b>Quando usar:</b> CI/CD <b>self-hosted</b>, muito customizado, com integrações variadas. Se o código já está no GitHub e se quer simplicidade, o GitHub Actions atende melhor.</li>
   </ul>
 </div>
 <div class="sem" style="--sc:var(--c4)">
   <h4>Robot Framework</h4>
   <div class="what">Framework open source de automação de testes <b>keyword-driven</b>.</div>
   <ul>
+    <li>Exemplo: <code>${resposta}= GET https://api.exemplo.com/status</code> seguido de <code>Status Should Be 200 ${resposta}</code>.</li>
     <li>Arquivo <code>.robot</code> com seções <code>*** Settings ***</code> (bibliotecas) e <code>*** Test Cases ***</code>.</li>
     <li>Palavras-chave legíveis → motor + bibliotecas <b>Python</b> → relatório <b>HTML/XML</b> nativo.</li>
     <li>Por que não só Python: padronização, logs nativos, curva de aprendizado menor.</li>
     <li>Em cloud: valida infraestrutura dinâmica, roda em <b>pipelines CI/CD</b> e testa a própria IaC (checar os recursos que o Terraform criou).</li>
     <li>Bibliotecas: RequestsLibrary (APIs), integrações com nuvem.</li>
-    <li><b>Prós</b>: legibilidade, relatórios prontos, ecossistema, reuso de keywords.</li>
+    <li><b>Prós</b>: legibilidade (até para quem não programa), relatórios prontos, ecossistema (Web, APIs, <b>RPA</b>, cloud), reuso de keywords.</li>
     <li><b>Contras</b>: lógica complexa fica verbosa, mais lento que teste unitário, debug limitado, dependência de bibliotecas.</li>
   </ul>
 </div>
@@ -1341,7 +1686,7 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
   <div class="what">Monitoramento e alertas open source, baseado em métricas de séries temporais.</div>
   <ul>
     <li>Modelo <b>pull</b>: o servidor faz <b>scrape</b> por HTTP em intervalo fixo. Vantagens: controle central da carga, sabe na hora se o alvo caiu, fácil testar no navegador.</li>
-    <li><b>Push</b> é melhor para jobs curtos (batch) e redes com firewall restrito.</li>
+    <li><b>Push</b> é melhor para jobs curtos (batch, que terminam antes do scrape) e redes com firewall restrito. Ex.: um job de 10 s envia as métricas para o <b>Pushgateway</b>.</li>
     <li><b>Exporters</b> traduzem sistemas que não expõem métricas. <code>node_exporter</code> fica na porta <b>9100</b>, em <code>/metrics</code>.</li>
     <li>Métricas: <b>counter</b> (só sobe), <b>gauge</b> (sobe e desce), <b>histogram</b> (faixas, percentil calculado no servidor), <b>summary</b> (percentil calculado na aplicação).</li>
     <li><b>PromQL</b>: filtro por labels, janelas de tempo, funções (taxa, soma).</li>
@@ -1389,22 +1734,28 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li><code>handler(event, context)</code>. A execution role do IAM define o acesso. Layers são bibliotecas compartilhadas.</li>
     <li>Ciclo: <b>INIT</b> (microVM <b>Firecracker</b>, código fora do handler) → <b>INVOKE</b> (ambiente "quente" reaproveitado) → <b>SHUTDOWN</b>.</li>
     <li><b>Cold start</b>: a 1ª chamada paga o INIT. Reduz com pacote menor, <b>Provisioned Concurrency</b> ou <b>SnapStart</b>.</li>
-    <li>Concorrência: <b>1.000 por região</b> (padrão). <b>Reserved</b> garante e limita uma fatia; <b>Provisioned</b> deixa ambientes pré-aquecidos.</li>
-    <li>Cobrança: <b>US$ 0,20 por 1M de requisições + GB-s</b>. Ex.: 10M chamadas × 512 MB × 200 ms ≈ US$ 18,67/mês.</li>
-    <li>Limites: <b>15 min</b>, 128 MB a <b>10 GB</b> de memória, payload de 6 MB. É <b>stateless</b>: estado vai para S3, DynamoDB ou RDS.</li>
-    <li>Boas práticas: funções pequenas, SDK fora do handler, menor privilégio, <b>idempotência</b> (eventos podem repetir).</li>
+    <li>Concorrência: cada ambiente atende <b>1 requisição por vez</b>; cota de <b>1.000 simultâneas por região</b> (padrão); escala até 1.000 ambientes novos a cada 10 s por função. <b>Reserved</b> garante e limita uma fatia; <b>Provisioned</b> deixa ambientes pré-aquecidos.</li>
+    <li>Cobrança: <b>US$ 0,20 por 1M de requisições + GB-s</b>. Ex.: 10M chamadas × 512 MB × 200 ms → requisições US$ 2 + 10M × 0,2 s × 0,5 GB = 1M GB-s ≈ US$ 16,67 → <b>≈ US$ 18,67/mês</b>. Free tier: 1M requisições + 400 mil GB-s por mês.</li>
+    <li>Limites: <b>15 min</b>, 128 MB a <b>10 GB</b> de memória (CPU proporcional), payload síncrono de 6 MB, pacote .zip de 250 MB, imagem de container de 10 GB, /tmp até 10 GB. É <b>stateless</b>: estado vai para S3, DynamoDB ou RDS.</li>
+    <li>Boas práticas: funções pequenas, SDK fora do handler, menor privilégio (segredos no Secrets Manager), ajustar memória e usar ARM/Graviton, observabilidade com <b>X-Ray</b>, <b>idempotência</b> (eventos podem repetir).</li>
+    <li>Arquitetura de referência: S3 + CloudFront (front) → API Gateway → Lambda → DynamoDB, com Cognito (login) e CloudWatch (logs).</li>
+    <li>Novidades do re:Invent 2025: <b>Durable Functions</b> (fluxos com estado, pausas de até 1 ano sem pagar computação) e <b>Managed Instances</b> (funções em EC2 gerenciado, bom para carga constante).</li>
   </ul>
 </div>
 <div class="sem" style="--sc:var(--c1)">
   <h4>Azure Functions</h4>
-  <div class="what">Serverless da Microsoft (2016). "O servidor existe, mas não é seu."</div>
+  <div class="what">Serverless da Microsoft (2016, construído sobre WebJobs e App Service). "O servidor existe, mas não é seu." Analogia: um <b>interruptor de luz</b>, que só gasta quando alguém aciona.</div>
   <ul>
     <li>Problema: capacidade fixa para uma demanda que oscila (ociosa de madrugada, sobrecarregada no pico).</li>
     <li>Fluxo: <b>evento → trigger → função → binding → serviço</b>.</li>
     <li><b>Trigger: exatamente 1 por função.</b> Bindings de entrada e saída são opcionais e dispensam código de conexão.</li>
     <li><b>Function App</b>: agrupa funções que compartilham configuração e plano.</li>
-    <li>Triggers: <b>HTTP</b> (resposta em até <b>230 s</b>), <b>Timer</b> (CRON), <b>Blob</b> (arquivo novo), <b>fila/Service Bus</b> (tenta de novo se falhar).</li>
-    <li>Planos: <b>Flex Consumption</b> (recomendado, escala a zero), <b>Consumption</b> (legado, <b>10 min</b>), <b>Premium</b> (pré-aquecido, sem cold start), <b>Dedicated</b> (App Service).</li>
+    <li>Quem cuida do quê: VM (IaaS) → você cuida do SO, da escala e do código; App Service (PaaS) → você configura a escala; Functions (FaaS) → <b>só o código</b>.</li>
+    <li>Triggers: <b>HTTP</b> (resposta em até <b>230 s</b>), <b>Timer</b> (CRON, ex.: <code>0 0 6 * * *</code>), <b>Blob</b> (arquivo novo; no Flex, via Event Grid), <b>fila/Service Bus</b> (tenta de novo se falhar).</li>
+    <li>Planos: <b>Flex Consumption</b> (recomendado, escala a zero), <b>Consumption</b> (legado, <b>10 min</b>), <b>Premium</b> (pré-aquecido, sem cold start), <b>Dedicated</b> (App Service com capacidade sobrando), <b>Container Apps</b> (para quem já usa containers). Flex: 30 min por padrão, cold start reduzido com <b>Always Ready</b> (pago).</li>
+    <li>Cota gratuita: Flex 250 mil execuções + 100 mil GB-s; Consumption 1M + 400 mil GB-s.</li>
+    <li>Histórico: 2016 lançamento → 2018 Durable Functions → 2019 plano Premium → 2024 Flex Consumption → 2026 fim do runtime 1.x.</li>
+    <li>Contras: cold start, custo imprevisível com carga alta e constante, limites de tempo, observabilidade exige Application Insights, dependência do Azure.</li>
     <li>A demo de miniaturas mostra o valor real: ninguém chama a função, ela <b>reage ao evento</b>, e mil fotos viram mil execuções paralelas.</li>
   </ul>
   <div class="key">Regra prática: se o código passa a maior parte do tempo <b>esperando um evento</b>, use Functions. Se passa o tempo todo <b>trabalhando</b>, use container ou VM.</div>
@@ -1431,6 +1782,8 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li>Três tipos: <b>Secrets</b> (até 25 KB: senhas, API keys), <b>Keys</b> (RSA/EC; a chave privada <b>nunca sai</b> do cofre, que assina e cifra remotamente) e <b>Certificates</b> (renovação automática com a CA).</li>
     <li>Identificação: a app usa <b>managed identity</b> e o <b>Entra ID</b> emite o token. Fora do Azure: federação ou certificado X.509.</li>
     <li>Autorização: <b>RBAC</b> "Key Vault Secrets User" (só leitura). Rede: <b>firewall</b> ou <b>Private Endpoint</b>.</li>
+    <li>Proteção das chaves: software ou <b>HSM</b>; uma chave-folha por cofre e isolamento entre cofres. As Keys permitem <b>envelope encryption</b>. Certificados integrados com CAs (DigiCert, GlobalSign).</li>
+    <li>Papéis RBAC: <b>Secrets User</b> (só lê, para a app) × <b>Secrets Officer</b> (administra).</li>
     <li>Boas práticas: <b>um cofre por ambiente</b>, rotação com data de expiração, <b>soft delete + purge protection</b>, versionamento, menor privilégio, nenhum segredo no Git, IaC ou tfstate.</li>
   </ul>
 </div>
@@ -1443,7 +1796,8 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li><b>Lease</b>: todo segredo dinâmico tem ID e TTL, com <b>renovação</b> e <b>revogação</b> (em caso de invasão).</li>
     <li><b>Transit</b>: criptografia como serviço. A app não guarda a chave.</li>
     <li><b>Seal/unseal</b>: o Vault inicia <b>selado</b> e a chave mestra não fica salva. Para abrir, usa o <b>Shamir Secret Sharing</b> (várias partes da chave).</li>
-    <li><b>Barreira AES-256-GCM</b>: o storage nunca é confiável, tudo passa cifrado. <b>"Tudo é path"</b> (<code>/auth/{metodo}/login</code>).</li>
+    <li><b>Barreira AES-256-GCM</b>: o storage nunca é confiável, tudo passa cifrado. <b>"Tudo é path"</b> (<code>/auth/{metodo}/login</code>). Storage mais comum: <b>Raft</b> (nativo, com HA); também Consul, S3, disco.</li>
+    <li>Caminho de uma requisição: autenticação → validação de políticas → execução no motor → auditoria e armazenamento.</li>
     <li>O auth method só valida a identidade, e tudo converge num <b>Vault Token</b>. <b>Service</b> (stateful, renovável, em árvore) × <b>batch</b> (stateless, para escala alta).</li>
     <li><b>Secret Zero</b>: com que credencial a app entra no Vault? Resposta: <b>AppRole</b> = Role ID (estático, vem no deploy) + Secret ID (uso único, TTL curto, entregue por outro canal).</li>
     <li>Políticas HCL <b>deny-by-default</b>. <b>Audit device</b> com HMAC, que bloqueia o Vault se o log falhar.</li>
@@ -1469,9 +1823,12 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li>Substituiu o modelo clássico. Criou o <b>resource group</b> e o suporte a tags.</li>
     <li>Escopos: <b>management group → subscription → resource group → resource</b>.</li>
     <li><b>Control plane</b> (passa pelo ARM: criar uma storage account) × <b>data plane</b> (vai direto ao endpoint: ler e gravar blobs).</li>
-    <li><b>Bicep</b> (declarativo) → <b>template ARM (JSON)</b> → <b>what-if</b> (prévia) → deploy <b>incremental</b> (padrão, recomendado) ou <b>completo</b> (apaga o que não está no template).</li>
+    <li><b>Bicep</b> (declarativo) → <b>template ARM (JSON)</b> → <b>what-if</b> (prévia) → deploy <b>incremental</b> (padrão, recomendado) ou <b>completo</b> (apaga o que não está no template) → <b>deployment stack</b> (gerencia o conjunto como uma unidade).</li>
+    <li>Exemplo: o RG tem <b>A, B, C</b> e o template tem <b>A, B, D</b>. Incremental → A, B, C, D. Completo → A, B, D (o C é excluído).</li>
+    <li><b>What-if</b> mostra 7 tipos de mudança: Create, Delete, Ignore, NoChange, NoEffect, Modify, Deploy (o Delete só aparece no modo completo). <b>Rollback on error</b> reimplanta a última implantação bem-sucedida.</li>
+    <li>Cuidados: Bicep só serve para Azure (lock-in); o what-if tem limites; uma policy no management group raiz vale para tudo abaixo; o <b>Blueprints</b> será aposentado em 31/01/2027.</li>
     <li>Resource manager de nuvem (o que existe e quem acessa) ≠ <b>gerenciador de cluster</b> (YARN, Mesos, Borg, K8s: quem usa qual CPU).</li>
-    <li>Equivalentes: GCP (org → pastas → projetos), AWS (OUs + SCPs, CloudFormation), OCI (compartments).</li>
+    <li>Equivalentes: GCP (org → pastas → projetos; Infrastructure Manager, que é Terraform gerenciado; prévia = <i>preview</i>), AWS (Organizations + OUs + <b>SCPs</b>; CloudFormation; prévia = <b>change set</b>), OCI (compartments; Resource Manager com Terraform; prévia = job de plan).</li>
   </ul>
 </div>
 <div class="sem" style="--sc:var(--c8)">
@@ -1484,10 +1841,10 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
   <tr><td>Tag</td><td>Como identificar e organizar?</td><td><b style="color:var(--bad)">Não é herdada</b></td></tr>
   </table></div>
   <ul>
-    <li><b>RBAC</b> = principal + role + scope. Modelo <b>aditivo</b>, e deny assignment vence.</li>
+    <li><b>RBAC</b> = security principal (usuário, grupo, service principal, managed identity) + role definition (Owner, Contributor, Reader) + scope = <i>role assignment</i>. Modelo <b>aditivo</b>, e deny assignment vence. Limite de 5.000 assignments por assinatura.</li>
     <li><b>Policy</b> olha <b>como o recurso fica</b>, não quem age. Mesmo um <b>Owner</b> pode ser barrado por ela. Effects: deny, audit, modify, append, deployIfNotExists…</li>
-    <li><b>Lock</b>: <i>CanNotDelete</i> / <i>ReadOnly</i>. Vale para todos, até o Owner, mas <b>só no control plane</b>: um ReadOnly no SQL Server não impede mudar os dados.</li>
-    <li><b>Tag</b>: até 50 pares. Para propagar, usa-se Policy (Modify/Append) ou IaC. Não guarde dado sensível em tag.</li>
+    <li><b>Lock</b>: <i>CanNotDelete</i> / <i>ReadOnly</i>. Vale para todos, até o Owner, mas <b>só no control plane</b>: um ReadOnly no SQL Server não impede mudar os dados. Efeitos colaterais: o ReadOnly bloqueia operações POST (listar as chaves da storage account, reiniciar uma VM); um lock de exclusão impede limpar o histórico de 800 implantações. Limite de 20 locks por escopo; vale o mais restritivo.</li>
+    <li><b>Tag</b>: até 50 pares (nome até 512 caracteres, valor até 256), em texto puro. Policy é avaliada na criação, na atualização e <b>a cada 24 h</b>. Para propagar, usa-se Policy (Modify/Append) ou IaC. Não guarde dado sensível em tag.</li>
   </ul>
 </div>
 <div class="sem" style="--sc:var(--c6)">
@@ -1498,14 +1855,15 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li>Componentes:
       <span class="pill">Nova: compute</span><span class="pill">Neutron: rede</span><span class="pill">Keystone: identidade</span><span class="pill">Glance: imagens</span><span class="pill">Cinder: block</span><span class="pill">Swift: objetos</span><span class="pill">Horizon: painel</span><span class="pill">Placement: inventário</span></li>
     <li>Criar uma VM: <b>Horizon</b> (pedido) → <b>Keystone</b> (autentica) → <b>Nova + Placement</b> (escolhe o host) → <b>Glance</b> (imagem) → <b>Neutron</b> (rede) → VM ativa. O <b>Cinder</b> entra se precisar de volume.</li>
-    <li>× AWS: você opera, sem licença (custo de operação), controle total.</li>
+    <li><b>Flavor</b> = combinação de CPU, RAM e disco da VM. <b>Security groups</b> controlam o tráfego.</li>
+    <li>× AWS: o OpenStack é <b>software</b> para montar a nuvem, que você opera, sem licença (mas com custo de operação, hardware e energia) e com controle total. A AWS é <b>provedor</b>, pago por uso, com controle limitado ao que ela oferece.</li>
     <li>Use quando o controle dos dados é requisito, já há hardware e há equipe. Evite com equipe pequena ou demanda muito variável.</li>
   </ul>
   <div class="key">Liga com a aula 14: <b>Cinder = block</b>, <b>Swift = object</b>.</div>
 </div>
 <div class="sem" style="--sc:var(--c6)">
   <h4>VMware NSX</h4>
-  <div class="what">Um "hypervisor para a rede": switch, roteador, firewall, NAT, VPN e LB viram software.</div>
+  <div class="what">Um "hypervisor para a rede": switch, roteador, firewall, NAT, VPN e LB viram software com API REST. Veio da compra da Nicira pela VMware (2012); hoje faz parte do VCF 9 (Broadcom).</div>
   <ul>
     <li>Problema: a VM sobe em minutos e a rede leva dias. Firewall só na borda, regras presas ao IP.</li>
     <li><b>Três planos</b>: gerenciamento (NSX Manager, API REST, cluster de 3), <b>controle</b> (calcula tabelas e regras), <b>dados</b> (ESXi e Edges encaminham pacotes). Se o controle cai, o tráfego existente continua.</li>
@@ -1513,20 +1871,179 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
     <li>Encapsulamento <b>Geneve</b> (UDP <b>6081</b>) entre <b>TEPs</b> (Tunnel Endpoints).</li>
     <li><b>Tier-0</b>: norte-sul, saída do datacenter, <b>BGP</b>, no Edge. <b>Tier-1</b>: um por aplicação ou cliente, leste-oeste distribuído.</li>
     <li><b>Microssegmentação com DFW</b>: firewall no kernel, na vNIC de cada VM. Regras por <b>tag</b> (VM nova herda as regras). <b>Zero trust</b>, bloqueia movimento lateral.</li>
-    <li><b>NSX VPC</b> (VCF 9): rede self-service, como VPC na AWS.</li>
+    <li><b>NSX VPC</b> (VCF 9): rede self-service. VPC → NSX VPC; subnet → segmento; security group → regra do DFW; internet gateway → Tier-0.</li>
+    <li>Vantagens: rede criada em minutos via API, segurança leste-oeste, a VM migra (<b>vMotion</b>) levando IP e regras, independe do fabricante do switch.</li>
+    <li>Exemplo ilustrativo de regras do DFW para a arquitetura Web → App → DB do slide (as portas não estão no slide): Internet → web:443; web → app:8080; app → db:3306; por último, qualquer → qualquer: <b>bloquear</b>.</li>
     <li>Contras: custo (assinatura VCF), complexidade, lock-in Broadcom.</li>
   </ul>
 </div>
 </div>
 </section>
 
-<!-- ============ 10 CONEXÕES ============ -->
+<!-- ============ 11 LABORATÓRIOS ============ -->
+<section class="topic" id="laboratorios" style="--sc:var(--c2)">
+<div class="topic-head"><div class="num">11</div><div><h2>Laboratórios práticos</h2><div class="tag">Exercícios feitos em aula · aplicam as aulas 11 (Kubernetes), 14 (NFS), 15 (Ansible) e 16 (balanceamento e health check)</div></div></div>
+
+<p class="lead">As perguntas dos exercícios cobram os mesmos conceitos da teoria, só que com nomes de comandos. Vale saber o <b>porquê</b> de cada passo.</p>
+
+<h3>Vagrant: a base de todos os labs</h3>
+<p>O <code>Vagrantfile</code> (Ruby) define o box (<code>bento/ubuntu-22.04</code>), hostname, <code>private_network</code> (IP fixo), <code>forwarded_port</code> (porta da VM → porta do host), provider (memória e CPU) e <code>provision "shell"</code>. Um laço <code>(1..3).each</code> cria vários workers. Comandos: <code>vagrant up</code>, <code>ssh &lt;vm&gt;</code>, <code>halt</code>, <code>halt -f</code>, <code>destroy</code>.</p>
+
+<h3>Exercício 4: Docker Compose <span class="pill">Apache/PHP + MySQL</span></h3>
+<p>Um único <code>compose.yaml</code> substitui vários <code>docker run</code>, <code>network create</code> e <code>volume create</code>. Elementos: <code>services</code>, <code>build</code> / <code>image</code>, <code>ports: "8080:80"</code>, <code>environment</code>, <code>depends_on</code>, <code>volumes</code>, <code>networks</code>, <code>healthcheck</code>.</p>
+<details><summary>docker run × Compose?</summary><div>O Compose é <b>declarativo</b>: um arquivo versionável descreve a aplicação inteira (serviços, rede, volumes, dependências) e sobe com um comando. O <code>docker run</code> exige vários comandos manuais.</div></details>
+<details><summary>O compose.yaml substitui o Dockerfile?</summary><div><b>Não.</b> O Dockerfile diz <b>como construir uma imagem</b>; o compose diz <b>como executar e ligar vários containers</b>. O compose aponta para o Dockerfile com <code>build:</code>.</div></details>
+<details><summary><code>build</code> × <code>up</code>?</summary><div><code>build</code> só constrói as imagens. <code>up</code> cria rede e volumes e inicia os containers (constrói se a imagem não existir; <code>--build</code> força reconstruir).</div></details>
+<details><summary>Por que o PHP acha o banco pelo nome <code>db</code>?</summary><div>O Compose cria uma rede padrão (<code>&lt;projeto&gt;_default</code>) com <b>DNS interno</b>: o nome do serviço resolve para o IP do container. Os nomes têm como prefixo o nome do projeto (o diretório), ex.: <code>lab-compose_mysql-data</code>.</div></details>
+<details><summary>O que o <code>depends_on</code> garante?</summary><div>Só a <b>ordem de inicialização</b>. Com <code>service_started</code> (padrão), espera o container iniciar; com <code>service_healthy</code>, espera o <b>healthcheck passar</b> (banco realmente pronto). Não recupera falhas depois. No healthcheck, <code>$$</code> escapa o <code>$</code> para a variável ser lida dentro do container.</div></details>
+<details><summary><code>down</code> × <code>down -v</code>?</summary><div><code>down</code> remove containers e rede, mas <b>mantém volumes (os dados) e imagens</b>. <code>-v</code> apaga também os volumes. Por isso o registro gravado sobrevive a um <code>down</code> + <code>up</code>.</div></details>
+<details><summary>O <code>.env</code> protege as senhas?</summary><div>Tira a senha do arquivo versionado e permite variar por ambiente, mas <b>continua em texto puro</b>. Em produção, o certo é um cofre (Vault, Key Vault).</div></details>
+<details><summary>Editei o index.php e nada mudou. Por quê?</summary><div>O arquivo foi <b>copiado para dentro da imagem</b> (<code>COPY</code>). É preciso reconstruir (<code>up -d --build</code>). Um bind mount evitaria isso.</div></details>
+<details><summary>Como rodar 3 instâncias do web?</summary><div>A porta 8080 do host só serve uma. Tira-se a publicação fixa, coloca-se um <b>proxy reverso/LB</b> (NGINX) na frente e roda-se <code>docker compose up --scale web=3</code>. Se o <code>db</code> parar, o Apache continua no ar, mas as consultas falham.</div></details>
+
+<h3>Exercício 5: Ansible + NFS + AutoFS</h3>
+<figure>
+<svg viewBox="0 0 960 180" role="img" aria-label="Manager com NFS e Ansible configurando três workers que montam o diretório do manager">
+  <defs><marker id="arL1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="40" width="260" height="100" rx="12" fill="var(--c2)"/>
+    <text x="150" y="68" text-anchor="middle" font-weight="700" style="fill:#fff">manager 192.168.56.10</text>
+    <text x="150" y="90" text-anchor="middle" font-size="12" style="fill:#fff">servidor NFS: /srv/www/html, /home/users</text>
+    <text x="150" y="110" text-anchor="middle" font-size="12" style="fill:#fff">Ansible (configurado à mão)</text>
+    <rect x="600" y="14" width="340" height="44" rx="10" class="box"/><text x="770" y="41" text-anchor="middle">worker1 (.11) · Apache · host:8081</text>
+    <rect x="600" y="68" width="340" height="44" rx="10" class="box"/><text x="770" y="95" text-anchor="middle">worker2 (.12) · Apache · host:8082</text>
+    <rect x="600" y="122" width="340" height="44" rx="10" class="box"/><text x="770" y="149" text-anchor="middle">worker3 (.13) · Apache · host:8083</text>
+    <path class="ln" d="M282 70 L596 36" marker-end="url(#arL1)"/><path class="ln" d="M282 90 L596 90" marker-end="url(#arL1)"/><path class="ln" d="M282 110 L596 144" marker-end="url(#arL1)"/>
+    <text x="440" y="82" text-anchor="middle" class="t2" font-size="12">playbooks (SSH)</text>
+    <text x="440" y="172" text-anchor="middle" class="t3" font-size="11">os workers montam o mesmo diretório via NFS</text>
+  </g>
+</svg>
+<figcaption>O Ansible automatizou a configuração; o NFS centralizou os dados. O manager é um <b>ponto único de falha</b>: se cair, site e homes ficam inacessíveis.</figcaption>
+</figure>
+<div class="grid g3">
+  <div class="card"><h4>Playbook 01</h4><code>apt</code> (apache2, nfs-common) + <code>service</code> para iniciar e habilitar.</div>
+  <div class="card"><h4>Playbook 02</h4>Módulo <code>mount</code>: <code>manager:/srv/www/html</code> → <code>/var/www/html</code>, <code>fstype: nfs</code>, <code>opts: ro,_netdev</code>, <code>state: mounted</code> (grava no fstab e monta).</div>
+  <div class="card"><h4>Playbook 03</h4><code>group</code> e <code>user</code> com <code>loop</code> (mesmo UID/GID em todos) + AutoFS: <code>/etc/auto.master.d/users.autofs</code> e <code>/etc/auto.users</code> com <code>--timeout=60</code>.</div>
+</div>
+<p>No manager: <code>/etc/exports</code> com <code>/srv/www/html 192.168.56.0/24(ro,sync,no_subtree_check)</code>, aplicado com <code>exportfs -ra</code> e conferido com <code>exportfs -v</code>. O <code>ansible.cfg</code> usa <code>host_key_checking=False</code> (só em laboratório).</p>
+<div class="vs">
+  <div class="card"><h4 style="margin-top:0">NFS no fstab</h4>Montagem <b>permanente</b>, feita no boot. Usada para o conteúdo do Apache.</div>
+  <div class="mid">vs</div>
+  <div class="card"><h4 style="margin-top:0">AutoFS</h4>Monta <b>sob demanda</b>, quando alguém acessa (ex.: login no home), e <b>desmonta após o timeout</b>. Menos montagens ativas, e falha do NFS afeta menos o boot.</div>
+</div>
+<details><summary>Por que o Ansible só nos workers?</summary><div>São máquinas <b>repetidas e idênticas</b>, onde automatizar em lote compensa. O manager é único e configurado uma vez.</div></details>
+<details><summary>Por que uma alteração no manager aparece nos 3 sites?</summary><div>Os workers não têm cópia: todos montam <b>o mesmo diretório</b> do manager via NFS.</div></details>
+<details><summary>Por que o usuário precisa ter o mesmo UID em todas as máquinas?</summary><div>O NFS controla permissão por <b>UID/GID numérico</b>, não pelo nome. Com UIDs diferentes, o usuário não seria dono dos próprios arquivos.</div></details>
+<details><summary>Cenários reais para essa arquitetura?</summary><div>(1) <b>Web farm</b> atrás de um LB, com vários Apaches servindo o mesmo conteúdo: um deploy num lugar atualiza todos. (2) <b>Laboratório ou cluster</b> (salas da faculdade, HPC) em que o usuário entra em qualquer máquina e encontra o mesmo home.</div></details>
+
+<h3>Exercício: LVS/IPVS + Keepalived (balanceamento L4)</h3>
+<p>Caminho: host <code>localhost:8080</code> → NAT do VirtualBox → manager (director LVS, <code>10.0.2.15:80</code>) → worker1/worker2 (Apache configurado por Ansible).</p>
+<ul>
+  <li>O <b>IPVS fica no kernel</b> (módulos <code>ip_vs</code>, <code>ip_vs_rr</code>, <code>ip_vs_wrr</code>, <code>ip_vs_lc</code>). O <code>ipvsadm</code> <b>só configura as tabelas</b>: <code>-A -t VIP:80 -s rr</code> cria o serviço; <code>-a ... -r real:80 -m -w 1</code> adiciona um servidor (<code>-m</code> = NAT, <code>-w</code> = peso); <code>-Ln</code> lista; <code>--stats</code> mostra estatísticas.</li>
+  <li><b>LVS-NAT:</b> o director reescreve o destino na ida e desfaz a tradução na volta, então <b>a resposta tem que passar pelo director</b>. Por isso: <code>ip_forward=1</code>, gateway padrão dos workers = manager, e a eth0 (NAT) dos workers desligada. Sem a eth0, some a rota direta para 10.0.2.0/24 e a resposta sai pelo director, sem precisar de SNAT.</li>
+  <li><b>WRR 3:1</b> dá uma proporção aproximada (cerca de 30/10 em 40 requisições), não exata.</li>
+  <li><b>LC parece RR</b> com páginas rápidas: as conexões terminam quase na hora e os dois servidores ficam quase sempre com 0 conexões ativas.</li>
+  <li><b>O IPVS sozinho não faz health check.</b> O Keepalived faz <code>TCP_CHECK</code> a cada <code>delay_loop</code> (3 s) e remove ou reintegra o backend: verificação <b>ativa</b>, independe de tráfego.</li>
+  <li>Para encerrar: <code>vagrant halt -f</code>, porque o Vagrant perde o SSH dos workers quando a eth0 é desligada.</li>
+</ul>
+
+<h3>Exercício 7: NGINX como balanceador L7</h3>
+<pre><code>upstream apaches {
+  # least_conn;                          # LC (padrão é RR)
+  server 192.168.56.11:80 weight=3 max_fails=1 fail_timeout=10s;
+  server 192.168.56.12:80 weight=1 max_fails=1 fail_timeout=10s;
+}
+server {
+  listen 80 default_server;
+  location / {
+    proxy_pass http://apaches;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_next_upstream error timeout http_502;   # tenta outro backend
+  }
+}</code></pre>
+<p>Remover o site <code>default</code> (também declara <code>default_server</code> na porta 80 e daria conflito). Validar com <code>nginx -t</code> e aplicar com <code>systemctl reload nginx</code>. <code>least_conn</code> olha conexões ativas, <b>não</b> CPU. Health check <b>passivo</b>: 1 falha real tira o backend por 10 s.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>NGINX (proxy reverso L7)</th><th>LVS/IPVS-NAT (L4, kernel)</th></tr>
+<tr><td>Camada</td><td>Aplicação: entende URL, host, cabeçalhos</td><td>Transporte: só IP e porta</td></tr>
+<tr><td>Conexão</td><td><b>Encerra</b> a conexão do cliente e <b>abre outra</b> até o backend</td><td>Não encerra: reescreve endereços (NAT) e encaminha pacotes</td></tr>
+<tr><td>Retorno</td><td>O backend responde ao NGINX (vê o NGINX como origem). Não precisa mexer em rotas</td><td>A resposta <b>precisa voltar pelo director</b> (gateway = director, eth0 desligada)</td></tr>
+<tr><td>Health check</td><td><b>Passivo</b> (falhas nas requisições reais)</td><td><b>Ativo</b> via Keepalived (sondagem periódica)</td></tr>
+<tr><td>Desempenho</td><td>Mais processamento (TLS, cache, reescrita)</td><td>Muito rápido, poucos recursos</td></tr>
+</table></div>
+
+<h3>Exercício 8: Kubernetes com Minikube</h3>
+<div class="steps" style="--sc:var(--k8s)">
+  <div class="s"><b>VM com Docker</b>criada pelo Vagrant</div>
+  <div class="s"><b>minikube + kubectl</b>o kubectl é só o cliente, não cria cluster</div>
+  <div class="s"><b>docker build</b><code>FROM httpd:2.4</code> + <code>COPY index.html</code></div>
+  <div class="s"><b>minikube start</b><code>--driver=docker</code></div>
+  <div class="s"><b>image load</b><code>minikube image load apache-lab:v1</code></div>
+  <div class="s"><b>Deployment + Service</b>2 réplicas, ClusterIP, <code>port-forward</code></div>
+</div>
+<details><summary>Imagem × container?</summary><div>A <b>imagem</b> é o modelo imutável (camadas, sistema de arquivos, configuração). O <b>container</b> é uma instância em execução dela, com camada gravável e processo. O index.html aparece sem volume porque o <code>COPY</code> o embutiu na imagem.</div></details>
+<details><summary>Por que o <code>minikube image load</code>?</summary><div>A imagem foi construída no Docker <b>da VM</b>, mas o nó do Minikube tem <b>runtime e cache de imagens próprios</b>. Sem o load, o cluster não enxerga a imagem.</div></details>
+<details><summary>O que faz <code>imagePullPolicy: Never</code>?</summary><div>Proíbe baixar de um registry; usa só a imagem local. Se ela não tivesse sido carregada, o Pod ficaria em <b><code>ErrImageNeverPull</code></b>.</div></details>
+<details><summary>Como o Service acha os Pods?</summary><div>Pelo <b>selector</b> de labels (<code>app: apache-web</code>). Os IPs dos Pods escolhidos aparecem nos <b>EndpointSlices</b>.</div></details>
+<details><summary>Por que o ClusterIP não abre no navegador do host?</summary><div>É um IP <b>virtual interno do cluster</b>, sem rota de fora. Para acesso externo: NodePort, LoadBalancer, Ingress ou <code>port-forward</code>.</div></details>
+<details><summary>Apaguei um Pod e apareceu outro. O que aconteceu?</summary><div><b>Reconciliação do estado desejado</b>: o ReplicaSet viu 2 de 3 e criou um Pod <b>novo</b> (outro nome, outro IP). Não é a recuperação do mesmo processo.</div></details>
+<details><summary>O port-forward prova o balanceamento?</summary><div><b>Não.</b> Ele aponta para <b>um único Pod</b>; não mostra a distribuição entre réplicas.</div></details>
+<details><summary>Esse cluster tem alta disponibilidade?</summary><div>Não. Com <b>um nó só</b>, se a VM cair, todas as réplicas caem: ponto único de falha.</div></details>
+<p><b>Rolling update:</b> <code>kubectl set image deployment/apache-web apache=apache-lab:v2</code> → <code>rollout status</code> → <code>rollout history</code> → se der errado, <code>rollout undo</code>.</p>
+</section>
+
+<!-- ============ 12 QUAL FERRAMENTA ============ -->
+<section class="topic" id="ferramentas" style="--sc:var(--text-3)">
+<div class="topic-head"><div class="num">12</div><div><h2>Qual ferramenta usar?</h2><div class="tag">O professor descreve um cenário e pede a ferramenta: use esta tabela para treinar</div></div></div>
+
+<div class="table-wrap"><table>
+<tr><th>Cenário</th><th>Ferramenta</th><th>Por quê</th></tr>
+<tr><td>Criar infraestrutura versionada, <b>multi-cloud</b></td><td>Terraform / OpenTofu</td><td>Declarativo, state, <code>plan</code> antes de aplicar, providers para qualquer nuvem</td></tr>
+<tr><td>IaC só no Azure</td><td>Template ARM / Bicep</td><td>Nativo, com what-if (mas lock-in)</td></tr>
+<tr><td>IaC só na AWS</td><td>CloudFormation</td><td>Nativo, com change sets (prévia)</td></tr>
+<tr><td>IaC em linguagem de programação comum</td><td>Pulumi</td><td>Python/TypeScript em vez de HCL</td></tr>
+<tr><td><b>Configurar</b> máquinas que já existem, em lote</td><td>Ansible</td><td>Agentless (SSH + Python), YAML, idempotente</td></tr>
+<tr><td>Laboratório local de VMs reproduzível</td><td>Vagrant</td><td>Cria VMs (VirtualBox) a partir do Vagrantfile; sem state nem multi-cloud</td></tr>
+<tr><td>Vários containers em <b>uma máquina</b> (web + banco)</td><td>Docker Compose</td><td>Um arquivo com serviços, rede, volumes e dependências</td></tr>
+<tr><td>Containers em <b>escala</b>, autorrecuperação, rolling update</td><td>Kubernetes (Minikube no lab)</td><td>Estado desejado + reconciliação</td></tr>
+<tr><td>CI/CD self-hosted, muito customizável</td><td>Jenkins</td><td>Controller + agents, Jenkinsfile, 2.000+ plugins</td></tr>
+<tr><td>CI/CD integrado ao GitHub</td><td>GitHub Actions</td><td>YAML em <code>.github/workflows</code>, runners hospedados</td></tr>
+<tr><td>CI/CD + boards + repo + artefatos da Microsoft</td><td>Azure DevOps</td><td>Suíte completa, SaaS ou on-prem</td></tr>
+<tr><td>Testes de aceitação legíveis por quem não programa; validar APIs e infra</td><td>Robot Framework</td><td>Keyword-driven, relatório HTML nativo</td></tr>
+<tr><td>Monitorar métricas e alertar</td><td>Prometheus + Grafana + Alertmanager</td><td>Pull, séries temporais, PromQL</td></tr>
+<tr><td>Logs e traces</td><td>Loki, Jaeger, ELK</td><td>O Prometheus <b>não</b> serve para isso</td></tr>
+<tr><td>Faturamento exato por evento</td><td>Pay-per-use monitor (metering + banco)</td><td>O Prometheus amostra; billing precisa de cada evento</td></tr>
+<tr><td>Rastrear quem fez o quê (compliance)</td><td>Audit monitor (ELK + banco)</td><td>Log de auditoria íntegro e retido</td></tr>
+<tr><td>Segredos <b>dinâmicos</b>, cripto como serviço, multi-cloud/on-prem</td><td>HashiCorp Vault</td><td>Lease, Transit, Shamir; você opera</td></tr>
+<tr><td>Segredos, chaves e certificados <b>no Azure</b></td><td>Azure Key Vault</td><td>Gerenciado, managed identity + RBAC, HSM</td></tr>
+<tr><td>Código que reage a eventos, carga esporádica</td><td>Lambda / Azure Functions</td><td>Escala a zero, paga por uso</td></tr>
+<tr><td>Carga pesada e constante 24 h, processo longo, controle do SO, legado</td><td>VM (EC2, Azure VM)</td><td>Serverless sai caro e tem limite de tempo</td></tr>
+<tr><td>Vários serviços contínuos, portabilidade</td><td>Containers (ECS/Fargate, AKS, Container Apps)</td><td>Sem limite de duração, sem gerenciar SO</td></tr>
+<tr><td>Nuvem privada própria, com hardware e equipe</td><td>OpenStack</td><td>Controle e soberania dos dados</td></tr>
+<tr><td>Equipe pequena, começar rápido, demanda variável</td><td>Nuvem pública (AWS, Azure)</td><td>Sem operar hardware</td></tr>
+<tr><td>Virtualizar a rede do datacenter, microssegmentação leste-oeste</td><td>VMware NSX</td><td>Overlay Geneve, Distributed Firewall</td></tr>
+<tr><td>Governar recursos no Azure (quem pode, que estado, travar exclusão)</td><td>ARM: RBAC, Policy, Locks, Tags</td><td>Camadas independentes e complementares</td></tr>
+<tr><td>Balancear HTTP (L7): rotear por URL/host, terminar TLS</td><td>NGINX, HAProxy, Envoy, Traefik</td><td>Entendem a aplicação</td></tr>
+<tr><td>Balancear L4 de alta performance</td><td>LVS/IPVS + Keepalived</td><td>No kernel; o Keepalived faz o health check</td></tr>
+<tr><td>Balanceamento geográfico</td><td>DNS / GeoDNS</td><td>Simples, mas lento para failover (cache)</td></tr>
+<tr><td>Datacenter grande com hardware dedicado</td><td>F5, Citrix ADC, Cisco</td><td>Alta performance</td></tr>
+<tr><td>LB gerenciado na nuvem</td><td>AWS ELB, Azure LB, Google Cloud LB</td><td>Sem operar o balanceador</td></tr>
+<tr><td>Entrada HTTP no Kubernetes</td><td>Ingress + Ingress Controller (NGINX, HAProxy)</td><td>Roteia por host e caminho para Services</td></tr>
+<tr><td>Mesmo diretório em vários servidores</td><td>NFS (file storage)</td><td>Todos acessam a mesma cópia</td></tr>
+<tr><td>Montar diretório remoto só quando alguém acessa</td><td>AutoFS + NFS</td><td>Monta sob demanda e desmonta por timeout</td></tr>
+<tr><td>Disco de banco de dados / backups</td><td>Block storage / object storage</td><td>IOPS e latência baixa / barato por GB e versionado</td></tr>
+<tr><td>Detectar drift</td><td><code>terraform plan</code>, AWS Config, CSPM</td><td>Compara o real com o declarado</td></tr>
+<tr><td>Bloquear configuração fora do padrão antes de criar</td><td>Azure Policy (deny), AWS SCP, Policy as Code no pipeline</td><td>Guardrail preventivo</td></tr>
+</table></div>
+</section>
+
+<!-- ============ 13 CONEXÕES ============ -->
 <section class="topic" id="conexoes" style="--sc:var(--text-3)">
-<div class="topic-head"><div class="num">10</div><div><h2>Conexões entre temas</h2><div class="tag">Ideias que aparecem em mais de uma aula ou seminário</div></div></div>
+<div class="topic-head"><div class="num">13</div><div><h2>Conexões entre temas</h2><div class="tag">Ideias que aparecem em mais de uma aula ou seminário</div></div></div>
 
 <div class="table-wrap"><table>
 <tr><th>Ideia</th><th>Onde aparece</th><th>Resumo</th></tr>
-<tr><td>Idempotência / estado desejado</td><td>Aula 15, Ansible, Terraform, Lambda</td><td>Rodar de novo não muda nada. A ferramenta compara o atual com o desejado. Em serverless, o evento pode chegar duplicado.</td></tr>
+<tr><td>Idempotência / estado desejado</td><td>Aula 15, Kubernetes, Ansible, Terraform, Lambda</td><td>Rodar de novo não muda nada. A ferramenta compara o atual com o desejado. Em serverless, o evento pode chegar duplicado.</td></tr>
 <tr><td>Declarativo × imperativo</td><td>Aula 15, Terraform, ARM/Bicep, Jenkins</td><td>"O que" × "como". Pipeline declarativo × scriptado no Jenkins.</td></tr>
 <tr><td>Drift / state</td><td>Terraform, aula 22</td><td>O real diverge do código. <code>terraform plan</code> detecta.</td></tr>
 <tr><td>Plano de controle × de dados</td><td>Aula 21, ARM, NSX</td><td>Gerenciar o recurso × usar o recurso. Lock do ARM só protege o controle. No NSX, o dado continua fluindo se o controle cair.</td></tr>
@@ -1537,14 +2054,34 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
 <tr><td>CI/CD e testes</td><td>Aula 17, Jenkins, Robot</td><td>Integrar sempre, testar automaticamente, aprovar (ou não) antes da produção.</td></tr>
 <tr><td>Monitorar × medir × auditar</td><td>Aula 16, Prometheus</td><td>Métricas (Prometheus) ≠ billing (precisa de cada evento) ≠ auditoria (quem fez o quê).</td></tr>
 <tr><td>Tipos de storage</td><td>Aula 14, OpenStack, Lambda</td><td>Cinder/EBS = block · Swift/S3 = object · estado da Lambda vai para S3 ou DynamoDB.</td></tr>
+<tr><td>Orquestração com Kubernetes</td><td>Aula 11, aulas 15, 16 e 21, Jenkins, Prometheus</td><td>Estado desejado + reconciliação; probes; Ingress como LB L7; RBAC e Pod Security; Pod efêmero por build; descoberta de Pods por labels.</td></tr>
 <tr><td>Escala até zero / elasticidade</td><td>Aula 16, Lambda, Functions, Jenkins no K8s</td><td>Recurso só existe enquanto há trabalho.</td></tr>
 <tr><td>Hierarquia de escopos e herança</td><td>Aula 22 (landing zone), ARM, GCP/AWS/OCI</td><td>Políticas aplicadas no topo valem para tudo abaixo (exceto tags no Azure).</td></tr>
 </table></div>
 </section>
 
-<!-- ============ 11 REVISÃO ============ -->
+<!-- ============ 14 REVISÃO ============ -->
 <section class="topic" id="revisao" style="--sc:var(--text-3)">
-<div class="topic-head"><div class="num">11</div><div><h2>Perguntas de revisão</h2><div class="tag">Tente responder antes de abrir. As marcadas com ★ são dos slides de revisão do professor.</div></div></div>
+<div class="topic-head"><div class="num">14</div><div><h2>Números e perguntas de revisão</h2><div class="tag">Tente responder antes de abrir. As marcadas com ★ são dos slides de revisão do professor.</div></div></div>
+
+<h3>Números e siglas que costumam cair</h3>
+<div class="table-wrap"><table>
+<tr><th>Assunto</th><th>Valores</th></tr>
+<tr><td>Escala (aula 16)</td><td>Exemplo: CPU &gt; 80% por 60 s · limite de 3 instâncias no exemplo do livro</td></tr>
+<tr><td>SLA (aula 16)</td><td>99,95% de disponibilidade</td></tr>
+<tr><td>FinOps (aula 22)</td><td>20 VMs × US$ 0,20/h: US$ 2.880 (24×30) × US$ 704 (8 h × 22 dias) → economia de US$ 2.176 (~76%)</td></tr>
+<tr><td>Ansible</td><td>5 forks por padrão · <code>changed=0</code> na 2ª execução</td></tr>
+<tr><td>Terraform</td><td>HashiCorp 2014 · BSL em 2023 → OpenTofu · IBM comprou em 2025 · init / plan / apply / destroy</td></tr>
+<tr><td>Jenkins</td><td>Nome desde 2011 · 2.000+ plugins · ~60% sem versão nova desde 2025</td></tr>
+<tr><td>Prometheus</td><td>node_exporter na porta 9100, <code>/metrics</code> · InstanceDown 30 s · HighCPU &gt; 80% por 2 min</td></tr>
+<tr><td>Lambda</td><td>2014 · 15 min · 1.000 simultâneas por região · US$ 0,20 por 1M requisições · 128 MB a 10 GB · payload 6 MB · exemplo ≈ US$ 18,67/mês</td></tr>
+<tr><td>Azure Functions</td><td>2016 · HTTP 230 s · Consumption 10 min · Flex 30 min padrão · 1 trigger por função</td></tr>
+<tr><td>Key Vault</td><td>Secret até 25 KB</td></tr>
+<tr><td>Vault</td><td>AES-256-GCM · Shamir · Raft · deny-by-default · AppRole = Role ID + Secret ID</td></tr>
+<tr><td>ARM</td><td>2014 (resource group) · 50 tags · 20 locks por escopo · 5.000 role assignments por assinatura · Policy reavaliada a cada 24 h · Blueprints aposentado em 31/01/2027</td></tr>
+<tr><td>NSX</td><td>Geneve UDP 6081 · MTU ≥ 1600 · Manager em cluster de 3 nós</td></tr>
+</table></div>
+<div class="callout warn"><b class="t">Revise direto nos slides</b>O exercício "encontre o erro" do slide <i>Exemplo de Playbook: Configuração de Servidor</i> (aula 15) e alguns diagramas só existem como imagem nos PDFs originais.</div>
 
 <h4>Armazenamento e automação</h4>
 <details><summary>Qual storage usar para o disco de um banco de dados? E para backups?</summary><div>Banco: <b>block</b> (baixa latência, IOPS alto, escrita aleatória). Backups: <b>object</b> (barato por GB, escala, objeto inteiro, versionamento).</div></details>
@@ -1559,8 +2096,30 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
 <details><summary>O que é split-brain e como evitar?</summary><div>Dois nós se acham primários e escrevem ao mesmo tempo. Evita-se com <b>quorum</b> (maioria decide), <b>witness</b> (voto de desempate em clusters de 2 nós) e <b>fencing/STONITH</b> (isolar ou desligar o outro nó).</div></details>
 <details><summary>Liveness × readiness?</summary><div>Liveness falhou: o container é <b>reiniciado</b>. Readiness falhou: o pod <b>sai do balanceamento</b>, sem reiniciar.</div></details>
 
-<h4>DevOps, projetos e consultoria</h4>
+<h4>Kubernetes (aula 11)</h4>
+<details><summary>Quais são os componentes do control plane e o que cada um faz?</summary><div><b>kube-apiserver</b>: porta de entrada, expõe a API (o kubectl fala com ele). <b>etcd</b>: guarda o estado do cluster. <b>kube-scheduler</b>: escolhe em qual node o Pod roda. <b>kube-controller-manager</b>: roda os controladores que mantêm o estado desejado.</div></details>
+<details><summary>O que roda em cada worker node?</summary><div><b>kubelet</b> (recebe ordens do control plane e confere se os containers estão rodando), <b>kube-proxy</b> (regras de rede, base dos Services) e o <b>container runtime</b> (executa os containers).</div></details>
+<details><summary>O que é reconciliação? Dê um exemplo.</summary><div>Os controladores comparam o estado desejado com o atual e agem para igualar. Deployment com 3 réplicas e só 2 rodando: o controlador cria a terceira. Isso é o self-healing.</div></details>
+<details><summary>Por que não guardar dados em um Pod? Onde guardar?</summary><div>Pods são efêmeros: podem ser destruídos e recriados com outro nome e IP. Dados que precisam persistir vão para <b>volumes</b> persistentes: <b>PV</b> (armazenamento oferecido ao cluster) pedido via <b>PVC</b> (pedido da aplicação).</div></details>
+<details><summary>Deployment × ReplicaSet × Pod?</summary><div>O Pod é a menor unidade (um ou mais containers com o mesmo IP e volumes). O ReplicaSet mantém N Pods rodando. O Deployment descreve a aplicação (imagem, réplicas, estratégia de atualização) e usa ReplicaSets por dentro.</div></details>
+<details><summary>Para que servem labels e selectors?</summary><div>Como o nome e o IP do Pod mudam, os objetos se acham por <b>labels</b>. O Deployment usa um selector para saber quais Pods são seus, e o Service usa um selector para saber para quais Pods mandar tráfego.</div></details>
+<details><summary>ClusterIP × NodePort × LoadBalancer × Ingress?</summary><div><b>ClusterIP</b>: só dentro do cluster. <b>NodePort</b>: abre uma porta em cada node (bom para laboratório). <b>LoadBalancer</b>: pede à nuvem um LB externo com IP/DNS público. <b>Ingress</b>: ponto único HTTP/HTTPS que roteia por host ou caminho para Services, e precisa de um Ingress Controller (NGINX, HAProxy).</div></details>
+<details><summary>O Ingress encaminha direto para os Pods?</summary><div><b>Não.</b> Ingress → Service → Pods. E o objeto Ingress sozinho não faz nada: quem recebe as conexões é o <b>Ingress Controller</b>.</div></details>
+<details><summary>Como reduzir o risco de uma falha derrubar todas as réplicas?</summary><div>Espalhar as réplicas por nodes ou zonas diferentes com regras de scheduling como <b>Pod Anti-Affinity</b>. Se um node cair, as réplicas nos outros continuam atendendo.</div></details>
+<details><summary>Qual a limitação do Minikube multi-node?</summary><div>Mesmo com vários nodes, todos rodam na <b>mesma máquina física</b>: serve para estudar o scheduling, mas não dá alta disponibilidade real.</div></details>
+
+<h4>DevOps</h4>
+<details><summary>Que testes rodar em PR, na main e antes da produção? Por que usar containers no pipeline?</summary><div>PR/feature: unitários e integração relevantes. develop/main: completos, com E2E. Antes da produção: verificações extras de segurança e qualidade. Containers dão isolamento, reprodutibilidade, flexibilidade de versões e feedback rápido.</div></details>
 <details><summary>Continuous Delivery × Continuous Deployment?</summary><div>Delivery: sempre pronto para publicar, mas a produção pode depender de aprovação manual. Deployment: passou nos testes, vai automaticamente para produção.</div></details>
+<h4>Mecanismos (complemento)</h4>
+<details><summary>Quando usar L7 em vez de L4?</summary><div>Quando é preciso rotear por URL ou host (microsserviços), terminar TLS ou reescrever cabeçalhos. L4 é melhor para desempenho puro ou protocolos que não são HTTP.</div></details>
+<details><summary>Qual algoritmo usar em cada caso?</summary><div>Servidores de capacidades diferentes: <b>Weighted RR</b>. Requisições de duração muito variável: <b>Least Connections</b>. Sessão guardada na instância: <b>IP Hash</b> ou sticky session.</div></details>
+<details><summary>Por que um TCP check pode ser insuficiente?</summary><div>A porta pode responder com a aplicação ou o banco quebrados. Um check dinâmico (<code>/health</code> que consulta o banco) testa a dependência.</div></details>
+<details><summary>Health check ativo × passivo?</summary><div>Ativo: sonda periódica, mesmo sem tráfego (Keepalived). Passivo: infere a falha pelas requisições reais que falharam (NGINX Open Source, <code>max_fails</code>).</div></details>
+<details><summary>Por que no LVS-NAT a resposta precisa passar pelo director?</summary><div>É o director que desfaz a tradução de endereço. Se o worker respondesse direto, o cliente receberia a resposta de um IP que ele não contatou e descartaria o pacote.</div></details>
+<details><summary>Metering × billing? Log operacional × log de auditoria?</summary><div>Metering mede o consumo; billing aplica preço e contrato. Log operacional registra erros e desempenho; log de auditoria registra quem fez o quê, quando e em qual recurso.</div></details>
+
+<h4>Projetos e consultoria <span class="nocai">não cai</span></h4>
 <details><summary>WBS × Gantt × caminho crítico?</summary><div>WBS = o que entregar (decomposição). Gantt = cronograma (quando e em que ordem). Caminho crítico = a sequência que define a duração mínima. O Gantt não é exclusivo do Waterfall.</div></details>
 <details><summary>Transforme "o sistema não pode parar" em requisito.</summary><div>"Disponibilidade mensal ≥ 99,9%, com janela de manutenção e exclusões definidas", com critério de aceite medido por monitoramento e relatório mensal.</div></details>
 
@@ -1576,6 +2135,13 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
 <details><summary>★ Como tratar uma exceção de segurança em produção?</summary><div>Com um processo de exceção: autorização explícita de quem pode aceitar o risco, escopo e prazo limitados, registro do risco, monitoramento durante a vigência e revisão depois. Nunca desligando todos os controles.</div></details>
 
 <h4>Seminários</h4>
+<details><summary>Pull ou push para um job batch de 10 s?</summary><div><b>Push</b>, via Pushgateway: o job termina antes do próximo scrape.</div></details>
+<details><summary>Quando NÃO usar serverless?</summary><div>Carga pesada e constante, processo longo (mais de 15 min na Lambda), latência crítica sem orçamento para pré-aquecimento, necessidade de controlar o SO.</div></details>
+<details><summary>Jenkins ou GitHub Actions?</summary><div>Jenkins para CI/CD self-hosted, muito customizado e com integrações variadas. GitHub Actions quando o código já está no GitHub e se quer simplicidade.</div></details>
+<details><summary>Segredo estático × dinâmico no Vault? Service × batch token?</summary><div>Estático: gravado e lido como está (KV). Dinâmico: criado sob demanda com lease e TTL, revogável. Service token: stateful, renovável, em árvore. Batch token: stateless, TTL curto, para alta escala.</div></details>
+<details><summary>Modo incremental × completo no ARM? Para que serve o what-if?</summary><div>O completo exclui do resource group o que não está no template; o incremental mantém. O what-if mostra antes o que será criado, alterado ou excluído.</div></details>
+<details><summary>OpenStack ou AWS?</summary><div>Empresa com datacenter próprio, dados sensíveis e equipe de infraestrutura: OpenStack. Startup pequena com demanda variável: nuvem pública.</div></details>
+<details><summary>Norte-sul × leste-oeste no NSX?</summary><div>Norte-sul entra ou sai do datacenter (Tier-0, BGP). Leste-oeste é entre VMs internas (roteamento distribuído e DFW).</div></details>
 <details><summary>Por que o Ansible é agentless e o que os nós precisam ter?</summary><div>Conecta por SSH, envia um módulo Python temporário, executa e apaga. Os nós só precisam de <b>SSH + Python</b>.</div></details>
 <details><summary>O que é cold start e como reduzir na Lambda e no Functions?</summary><div>Latência da primeira chamada, que precisa criar o ambiente (fase INIT). Na Lambda: Provisioned Concurrency, SnapStart, pacote menor. No Functions: plano Premium ou Always Ready no Flex.</div></details>
 <details><summary>Quantos triggers uma Azure Function pode ter?</summary><div><b>Exatamente um.</b> Bindings são opcionais e podem ser vários.</div></details>
@@ -1588,7 +2154,7 @@ Produção caiu e o pipeline bloqueia a correção urgente. <b>Desligar todos os
 <details><summary>Pipeline declarativo × scriptado no Jenkins?</summary><div>Declarativo: estrutura fixa (pipeline, stages, steps), foca no "o que", erros validados antes de rodar. Scriptado: Groovy livre, foca no "como", erros só na execução. Dá para misturar com <code>script { }</code>.</div></details>
 </section>
 
-<p style="color:var(--text-3);font-size:.82rem;margin-top:60px">Fonte: notes-p2.md (aulas 14 a 22), resumo-p2.md e os slides dos 12 seminários em notes/seminarios. Os vídeos de demonstração não foram considerados.</p>
+<p style="color:var(--text-3);font-size:.82rem;margin-top:60px">Fonte: notes-p2.md (aulas 14 a 22), aula-11-introducao-kubernetes.md + materials/Cloud - Kubernetes - 11.pdf, resumo-p2.md e os slides dos 12 seminários em notes/seminarios. Os vídeos de demonstração não foram considerados.</p>
 </main>
 </div>
 <div class="bar-tip" id="tip" role="tooltip"></div>
